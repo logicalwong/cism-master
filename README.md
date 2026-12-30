@@ -1,6 +1,6 @@
 # CISM Master — Daily Revision Studio
 
-[![CI — Validate, Lint & Build](https://github.com/YOUR_USERNAME/cism-master/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR_USERNAME/cism-master/actions/workflows/ci.yml)
+[![CI — Validate, Lint & Build](https://github.com/logicalwong/cism-master/actions/workflows/ci.yml/badge.svg)](https://github.com/logicalwong/cism-master/actions/workflows/ci.yml)
 ![Next.js 15](https://img.shields.io/badge/Next.js-15-black?logo=next.js)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)
 ![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%2B%20RLS-3FCF8E?logo=supabase&logoColor=white)
@@ -68,7 +68,7 @@ flowchart LR
 
 ### 1. Clone & Install
 ```bash
-git clone https://github.com/YOUR_USERNAME/cism-master.git
+git clone https://github.com/logicalwong/cism-master.git
 cd cism-master
 npm install
 ```
