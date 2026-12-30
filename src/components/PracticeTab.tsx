@@ -10,6 +10,8 @@ import type {
   StudioState,
 } from '@/types/cism';
 
+import { AiCoachPanel } from './AiCoachPanel';
+
 const LETTERS = ['A', 'B', 'C', 'D'] as const;
 
 interface PracticeTabProps {
@@ -160,9 +162,15 @@ export function PracticeTab({
                     <span className="text-xs font-medium text-slate-500 px-2.5 py-1 bg-slate-100 rounded-full">
                       {currentQ.topic}
                     </span>
-                    {currentQ.source === 'custom' && (
-                      <span className="text-xs font-medium text-indigo-700 px-2 py-0.5 bg-indigo-50 border border-indigo-200 rounded-full">
-                        Custom
+                    {(currentQ.source === 'custom' || currentQ.source === 'ai') && (
+                      <span
+                        className={`text-xs font-medium px-2 py-0.5 border rounded-full ${
+                          currentQ.source === 'ai'
+                            ? 'text-violet-700 bg-violet-50 border-violet-200'
+                            : 'text-indigo-700 bg-indigo-50 border-indigo-200'
+                        }`}
+                      >
+                        {currentQ.source === 'ai' ? '✨ AI Generated' : 'Custom'}
                       </span>
                     )}
                   </div>
@@ -270,6 +278,7 @@ export function PracticeTab({
                         )
                       )}
                     </div>
+                    <AiCoachPanel question={currentQ} answerRecord={saved} />
                   </div>
                 )}
 

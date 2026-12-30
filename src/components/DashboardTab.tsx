@@ -5,6 +5,7 @@ import { DOMAIN_IDS, DOMAINS } from '@/data/domains';
 import { FLASHCARDS } from '@/data/flashcards';
 import { getTodayStr } from '@/lib/storage';
 import type { CismQuestion, DomainId, MockExamRecord, StudioState } from '@/types/cism';
+import { AiStudyPlanCard } from './AiStudyPlanCard';
 
 interface DashboardTabProps {
   state: StudioState;
@@ -272,6 +273,9 @@ export function DashboardTab({
           </div>
         </div>
       </div>
+
+      {/* Adaptive AI Study Plan */}
+      <AiStudyPlanCard state={state} questions={questions} topWeaknesses={topWeaknesses} />
 
       {/* Recent Mock Scores */}
       <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
