@@ -1,12 +1,7 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
-import {
-  checkRateLimit,
-  DEFAULT_GEMINI_MODEL,
-  extractInteractionText,
-  getClientIdentifier,
-  getGeminiClient,
-} from '@/lib/gemini';
+import { getActiveAiStatus, runAiCompletion } from '@/lib/ai';
+import { checkRateLimit, getClientIdentifier } from '@/lib/gemini';
 
 const StudyPlanRequestSchema = z.object({
   totalAnswered: z.number().int().min(0),
@@ -58,12 +53,11 @@ export async function POST(request: Request) {
     );
   }
 
-  const ai = getGeminiClient();
-  if (!ai) {
+  if (!getActiveAiStatus().configured) {
     return NextResponse.json(
       {
         error:
-          'GEMINI_API_KEY is not configured yet. Add GEMINI_API_KEY to .env.local (server-side only) and restart the dev server.',
+          'No AI API key configured yet. Add OPENROUTER_API_KEY (or GEMINI_API_KEY) to .env.local and restart the dev server.',
         code: 'MISSING_API_KEY',
       },
       { status: 503 }
@@ -115,31 +109,21 @@ export async function POST(request: Request) {
   ].join('\n');
 
   try {
-    const interaction = await ai.interactions.create({
-      model: DEFAULT_GEMINI_MODEL,
-      system_instruction: SYSTEM_INSTRUCTION,
-      input: prompt,
-      generation_config: {
-        temperature: 0.4,
-        max_output_tokens: 950,
-      },
+    const result = await runAiCompletion({
+      systemInstruction: SYSTEM_INSTRUCTION,
+      messages: [{ role: 'user', content: prompt }],
+      temperature: 0.4,
+      maxOutputTokens: 950,
     });
-
-    const plan = extractInteractionText(interaction);
-    if (!plan) {
-      return NextResponse.json(
-        { error: 'Gemini returned an empty study plan. Please try again.' },
-        { status: 502 }
-      );
-    }
 
     return NextResponse.json({
-      plan,
+      plan: result.text,
       generatedAt: new Date().toISOString(),
-      model: DEFAULT_GEMINI_MODEL,
+      provider: result.provider,
+      model: result.model,
     });
   } catch (err) {
-    const message = err instanceof Error ? err.message : 'Gemini API call failed.';
+    const message = err instanceof Error ? err.message : 'AI Study Plan call failed.';
     return NextResponse.json({ error: message }, { status: 502 });
   }
 }

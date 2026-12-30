@@ -140,7 +140,7 @@ export function RadarTab({ onAddCustomQuestion }: RadarTabProps) {
         <div>
           <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-indigo-600">
             <span>✨</span>
-            <span>Gemini AI Scenario Studio</span>
+            <span>AI Scenario Studio</span>
           </div>
           <h3 className="font-bold text-slate-900 text-base mt-0.5">
             Generate Original CISM Exam Scenario
@@ -195,7 +195,7 @@ export function RadarTab({ onAddCustomQuestion }: RadarTabProps) {
             disabled={aiLoading}
             className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition shadow-sm cursor-pointer disabled:opacity-50"
           >
-            {aiLoading ? 'Generating Scenario with Gemini...' : '✨ Generate CISM Question'}
+            {aiLoading ? 'Generating Scenario with AI...' : '✨ Generate CISM Question'}
           </button>
         </form>
 

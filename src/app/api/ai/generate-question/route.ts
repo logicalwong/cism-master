@@ -1,13 +1,8 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { DOMAINS } from '@/data/domains';
-import {
-  checkRateLimit,
-  DEFAULT_GEMINI_MODEL,
-  extractInteractionText,
-  getClientIdentifier,
-  getGeminiClient,
-} from '@/lib/gemini';
+import { getActiveAiStatus, runAiCompletion } from '@/lib/ai';
+import { checkRateLimit, getClientIdentifier } from '@/lib/gemini';
 import type { CismQuestion, DomainId } from '@/types/cism';
 
 const GenerateRequestSchema = z.object({
@@ -30,7 +25,11 @@ const JSON_SCHEMA = {
   type: 'object',
   properties: {
     topic: { type: 'string', description: 'Concise 2-4 word CISM sub-topic' },
-    q: { type: 'string', description: 'Realistic enterprise CISM scenario question ending with a clear managerial qualifier (FIRST, BEST, MOST, PRIMARY)' },
+    q: {
+      type: 'string',
+      description:
+        'Realistic enterprise CISM scenario question ending with a clear managerial qualifier (FIRST, BEST, MOST, PRIMARY)',
+    },
     options: {
       type: 'array',
       items: { type: 'string' },
@@ -44,13 +43,17 @@ const JSON_SCHEMA = {
       maximum: 3,
       description: '0-based index of the single best CISM managerial option',
     },
-    whyRight: { type: 'string', description: 'Concise CISM manager-mindset explanation for why the correct option wins' },
+    whyRight: {
+      type: 'string',
+      description: 'Concise CISM manager-mindset explanation for why the correct option wins',
+    },
     whyWrong: {
       type: 'array',
       items: { type: 'string' },
       minItems: 3,
       maxItems: 3,
-      description: 'Exactly 3 explanations corresponding in order to the 3 incorrect options (excluding the answer index)',
+      description:
+        'Exactly 3 explanations corresponding in order to the 3 incorrect options (excluding the answer index)',
     },
   },
   required: ['topic', 'q', 'options', 'answer', 'whyRight', 'whyWrong'],
@@ -58,9 +61,16 @@ const JSON_SCHEMA = {
 
 const SYSTEM_INSTRUCTION = `You author 100% original, exam-grade ISACA CISM practice questions aligned to the Nov 3, 2026 CISM Exam Content Outline.
 Write realistic managerial scenarios with plausible distractors (including tempting technical "Doer Trap" options).
-Randomize which index (0, 1, 2, or 3) is correct.
-Ensure whyWrong contains EXACTLY 3 entries corresponding in exact index order to the 3 incorrect options (options excluding the correct answer index).
-Return strictly valid JSON matching the schema with no markdown code fences.`;
+Return ONLY a single raw JSON object (no markdown fences, no extra prose) with these exact keys:
+{
+  "topic": "2-4 word sub-topic",
+  "q": "Enterprise scenario question ending with FIRST/BEST/MOST/PRIMARY",
+  "options": ["Option A", "Option B", "Option C", "Option D"],
+  "answer": 0,
+  "whyRight": "Why the correct option wins from a CISM manager perspective",
+  "whyWrong": ["Why 1st incorrect option is wrong", "Why 2nd incorrect option is wrong", "Why 3rd incorrect option is wrong"]
+}
+Ensure whyWrong contains EXACTLY 3 entries corresponding in exact index order to the 3 options that are NOT answer.`;
 
 export async function POST(request: Request) {
   const rate = checkRateLimit(`genq:${getClientIdentifier(request)}`, 20, 10 * 60 * 1000);
@@ -71,12 +81,11 @@ export async function POST(request: Request) {
     );
   }
 
-  const ai = getGeminiClient();
-  if (!ai) {
+  if (!getActiveAiStatus().configured) {
     return NextResponse.json(
       {
         error:
-          'GEMINI_API_KEY is not configured yet. Add GEMINI_API_KEY to .env.local (server-side only) and restart the dev server.',
+          'No AI API key configured yet. Add OPENROUTER_API_KEY (or GEMINI_API_KEY) to .env.local and restart the dev server.',
         code: 'MISSING_API_KEY',
       },
       { status: 503 }
@@ -107,33 +116,35 @@ export async function POST(request: Request) {
     topic?.trim() ? `Target sub-topic: ${topic.trim()}` : 'Pick a high-yield 2026 CISM sub-topic.',
     focusNote?.trim() ? `Additional focus: ${focusNote.trim()}` : '',
     `Place the correct option at index ${preferredSlot} (0=A, 1=B, 2=C, 3=D) and make all 3 distractors realistic.`,
+    `Return ONLY valid JSON matching the required keys.`,
   ]
     .filter(Boolean)
     .join('\n');
 
   try {
-    const interaction = await ai.interactions.create({
-      model: DEFAULT_GEMINI_MODEL,
-      system_instruction: SYSTEM_INSTRUCTION,
-      input: prompt,
-      response_mime_type: 'application/json',
-      response_format: JSON_SCHEMA,
-      generation_config: {
-        temperature: 0.7,
-        max_output_tokens: 900,
-      },
+    const result = await runAiCompletion({
+      systemInstruction: SYSTEM_INSTRUCTION,
+      messages: [{ role: 'user', content: prompt }],
+      temperature: 0.7,
+      maxOutputTokens: 1000,
+      jsonMode: true,
+      jsonSchema: JSON_SCHEMA,
     });
 
-    const rawText = extractInteractionText(interaction);
-    const cleaned = rawText
+    const cleaned = result.text
       .replace(/^```json\s*/i, '')
       .replace(/^```\s*/i, '')
       .replace(/\s*```$/i, '')
       .trim();
 
+    const firstBrace = cleaned.indexOf('{');
+    const lastBrace = cleaned.lastIndexOf('}');
+    const jsonSlice =
+      firstBrace !== -1 && lastBrace > firstBrace ? cleaned.slice(firstBrace, lastBrace + 1) : cleaned;
+
     let json: unknown;
     try {
-      json = JSON.parse(cleaned);
+      json = JSON.parse(jsonSlice);
     } catch {
       return NextResponse.json(
         { error: 'AI returned non-JSON output. Please try generating again.' },
@@ -161,9 +172,13 @@ export async function POST(request: Request) {
       source: 'ai',
     };
 
-    return NextResponse.json({ question, model: DEFAULT_GEMINI_MODEL });
+    return NextResponse.json({
+      question,
+      provider: result.provider,
+      model: result.model,
+    });
   } catch (err) {
-    const message = err instanceof Error ? err.message : 'Gemini API call failed.';
+    const message = err instanceof Error ? err.message : 'AI scenario generation failed.';
     return NextResponse.json({ error: message }, { status: 502 });
   }
 }

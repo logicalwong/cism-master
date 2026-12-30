@@ -36,6 +36,7 @@ export function AiCoachPanel({ question, answerRecord }: AiCoachPanelProps) {
     setLoading(true);
     setError(null);
 
+    const priorMessages = [...messages];
     if (customFollowUp) {
       setMessages((prev) => [...prev, { role: 'user', text: customFollowUp }]);
     }
@@ -53,7 +54,7 @@ export function AiCoachPanel({ question, answerRecord }: AiCoachPanelProps) {
           selected: answerRecord.selected,
           confidence: answerRecord.confidence,
           whyRight: question.whyRight,
-          ...(customFollowUp ? { followUp: customFollowUp } : {}),
+          ...(customFollowUp ? { followUp: customFollowUp, history: priorMessages } : {}),
           ...(interactionId ? { previousInteractionId: interactionId } : {}),
         }),
       });
@@ -94,7 +95,7 @@ export function AiCoachPanel({ question, answerRecord }: AiCoachPanelProps) {
         <div className="flex items-center gap-2">
           <span className="text-sm">✨</span>
           <span className="text-xs font-bold uppercase tracking-wide text-indigo-300">
-            Gemini AI CISM Coach
+            AI CISM Coach
           </span>
         </div>
         <button

@@ -1,9 +1,6 @@
 import { NextResponse } from 'next/server';
-import { DEFAULT_GEMINI_MODEL, isGeminiConfigured } from '@/lib/gemini';
+import { getActiveAiStatus } from '@/lib/ai';
 
 export async function GET() {
-  return NextResponse.json({
-    configured: isGeminiConfigured(),
-    model: DEFAULT_GEMINI_MODEL,
-  });
+  return NextResponse.json(getActiveAiStatus());
 }

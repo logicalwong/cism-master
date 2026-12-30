@@ -85,7 +85,7 @@ export function AiStudyPlanCard({ state, questions, topWeaknesses }: AiStudyPlan
         <div>
           <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-indigo-600">
             <span>✨</span>
-            <span>Gemini AI Study Coach</span>
+            <span>AI Study Coach</span>
           </div>
           <h2 className="font-bold text-slate-900 text-base mt-0.5">
             Adaptive 7-Day CISM Revision Plan

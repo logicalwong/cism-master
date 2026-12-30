@@ -1,13 +1,8 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { DOMAINS } from '@/data/domains';
-import {
-  checkRateLimit,
-  DEFAULT_GEMINI_MODEL,
-  extractInteractionText,
-  getClientIdentifier,
-  getGeminiClient,
-} from '@/lib/gemini';
+import { getActiveAiStatus, runAiCompletion, type AiChatMessage } from '@/lib/ai';
+import { checkRateLimit, getClientIdentifier } from '@/lib/gemini';
 import type { DomainId } from '@/types/cism';
 
 const CoachRequestSchema = z.object({
@@ -20,6 +15,15 @@ const CoachRequestSchema = z.object({
   confidence: z.enum(['low', 'med', 'high']).optional(),
   whyRight: z.string().max(1000).optional(),
   followUp: z.string().min(1).max(600).optional(),
+  history: z
+    .array(
+      z.object({
+        role: z.enum(['user', 'assistant']),
+        text: z.string().max(4000),
+      })
+    )
+    .max(12)
+    .optional(),
   previousInteractionId: z.string().max(200).optional(),
 });
 
@@ -42,12 +46,11 @@ export async function POST(request: Request) {
     );
   }
 
-  const ai = getGeminiClient();
-  if (!ai) {
+  if (!getActiveAiStatus().configured) {
     return NextResponse.json(
       {
         error:
-          'GEMINI_API_KEY is not configured yet. Add GEMINI_API_KEY to .env.local (server-side only) and restart the dev server.',
+          'No AI API key configured yet. Add OPENROUTER_API_KEY (or GEMINI_API_KEY) to .env.local and restart the dev server.',
         code: 'MISSING_API_KEY',
       },
       { status: 503 }
@@ -72,53 +75,49 @@ export async function POST(request: Request) {
   const data = parsed.data;
   const domainMeta = DOMAINS[data.domain as DomainId];
 
-  const prompt = data.followUp
-    ? `Follow-up question from the CISM candidate about this scenario (${domainMeta.full} · ${data.topic}):\n${data.followUp}`
-    : [
-        `Domain: ${domainMeta.full} (${domainMeta.weightLabel})`,
-        `Topic: ${data.topic}`,
-        `Question: ${data.q}`,
-        `Options:`,
-        ...data.options.map((opt, idx) => `  ${LETTERS[idx]}. ${opt}`),
-        `Correct Answer: ${LETTERS[data.answer]}`,
-        data.selected !== undefined
-          ? `Candidate Selected: ${LETTERS[data.selected]} (${data.selected === data.answer ? 'CORRECT' : 'MISSED'}${data.confidence ? `, confidence: ${data.confidence}` : ''})`
-          : 'Candidate has not selected yet.',
-        data.whyRight ? `Base rationale: ${data.whyRight}` : '',
-        `\nCoach the candidate on this question using the CISM Manager Mindset.`,
-      ]
-        .filter(Boolean)
-        .join('\n');
+  const initialPrompt = [
+    `Domain: ${domainMeta.full} (${domainMeta.weightLabel})`,
+    `Topic: ${data.topic}`,
+    `Question: ${data.q}`,
+    `Options:`,
+    ...data.options.map((opt, idx) => `  ${LETTERS[idx]}. ${opt}`),
+    `Correct Answer: ${LETTERS[data.answer]}`,
+    data.selected !== undefined
+      ? `Candidate Selected: ${LETTERS[data.selected]} (${data.selected === data.answer ? 'CORRECT' : 'MISSED'}${data.confidence ? `, confidence: ${data.confidence}` : ''})`
+      : 'Candidate has not selected yet.',
+    data.whyRight ? `Base rationale: ${data.whyRight}` : '',
+    `\nCoach the candidate on this question using the CISM Manager Mindset.`,
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  const messages: AiChatMessage[] = [{ role: 'user', content: initialPrompt }];
+  if (data.history?.length) {
+    for (const h of data.history) {
+      messages.push({ role: h.role, content: h.text });
+    }
+  }
+  if (data.followUp) {
+    messages.push({ role: 'user', content: data.followUp });
+  }
 
   try {
-    const interaction = await ai.interactions.create({
-      model: DEFAULT_GEMINI_MODEL,
-      system_instruction: SYSTEM_INSTRUCTION,
-      input: prompt,
-      ...(data.previousInteractionId
-        ? { previous_interaction_id: data.previousInteractionId }
-        : {}),
-      generation_config: {
-        temperature: 0.4,
-        max_output_tokens: 700,
-      },
+    const result = await runAiCompletion({
+      systemInstruction: SYSTEM_INSTRUCTION,
+      messages,
+      temperature: 0.4,
+      maxOutputTokens: 750,
+      previousInteractionId: data.previousInteractionId,
     });
-
-    const reply = extractInteractionText(interaction);
-    if (!reply) {
-      return NextResponse.json(
-        { error: 'Gemini returned an empty response. Please try again.' },
-        { status: 502 }
-      );
-    }
 
     return NextResponse.json({
-      reply,
-      interactionId: interaction.id,
-      model: DEFAULT_GEMINI_MODEL,
+      reply: result.text,
+      interactionId: result.interactionId ?? null,
+      provider: result.provider,
+      model: result.model,
     });
   } catch (err) {
-    const message = err instanceof Error ? err.message : 'Gemini API call failed.';
+    const message = err instanceof Error ? err.message : 'AI Coach call failed.';
     return NextResponse.json({ error: message }, { status: 502 });
   }
 }
