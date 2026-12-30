@@ -1,7 +1,20 @@
 'use client';
 
+import type { User } from '@supabase/supabase-js';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { SEED_QUESTIONS } from '@/data/questions';
+import {
+  cloudDeleteAnswer,
+  cloudInsertMockExam,
+  cloudResetProgress,
+  cloudSetFlag,
+  cloudUpsertAnswer,
+  cloudUpsertCustomQuestion,
+  cloudUpsertFlashcard,
+  fetchCloudState,
+  mergeLocalAndCloudState,
+  syncFullStateToCloud,
+} from '@/lib/cloudSync';
 import {
   bumpStreak,
   defaultState,
@@ -10,6 +23,7 @@ import {
   sanitizeImportedState,
   saveLocalState,
 } from '@/lib/storage';
+import { getSupabaseBrowserClient, isSupabaseConfigured } from '@/lib/supabase/client';
 import type {
   CardMasteryStatus,
   CismQuestion,
@@ -20,6 +34,7 @@ import type {
   StudioState,
   StudioTab,
 } from '@/types/cism';
+import { AuthModal } from './AuthModal';
 import { DashboardTab } from './DashboardTab';
 import { FlashcardsTab } from './FlashcardsTab';
 import { MockExamTab } from './MockExamTab';
@@ -38,9 +53,14 @@ export function CismStudio() {
   const [state, setState] = useState<StudioState>(defaultState);
   const [hydrated, setHydrated] = useState(false);
   const [activeTab, setActiveTab] = useState<StudioTab>('dashboard');
-  const [saveLabel, setSaveLabel] = useState('Auto-saved');
+  const [saveLabel, setSaveLabel] = useState('Local Sync');
   const [toast, setToast] = useState<string | null>(null);
   const [resetOpen, setResetOpen] = useState(false);
+  const [authOpen, setAuthOpen] = useState(false);
+  const [user, setUser] = useState<User | null>(null);
+  const [syncingCloud, setSyncingCloud] = useState(false);
+
+  const supabaseEnabled = isSupabaseConfigured();
 
   // Practice filters lifted here so Dashboard buttons can deep-link into Practice
   const [practiceDomain, setPracticeDomain] = useState<string>('all');
@@ -50,11 +70,8 @@ export function CismStudio() {
   const [inspectedMock, setInspectedMock] = useState<MockExamRecord | null>(null);
 
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => {
-    setState(loadLocalState());
-    setHydrated(true);
-  }, []);
+  const stateRef = useRef<StudioState>(state);
+  stateRef.current = state;
 
   const showToast = useCallback((msg: string) => {
     setToast(msg);
@@ -62,17 +79,92 @@ export function CismStudio() {
     toastTimerRef.current = setTimeout(() => setToast(null), 2600);
   }, []);
 
-  const updateState = useCallback((updater: (prev: StudioState) => StudioState) => {
-    setState((prev) => {
-      const next = updater(prev);
-      if (saveLocalState(next)) {
-        setSaveLabel(
-          `Saved ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`
-        );
-      }
-      return next;
-    });
+  // Hydrate local storage first
+  useEffect(() => {
+    const local = loadLocalState();
+    setState(local);
+    setHydrated(true);
   }, []);
+
+  // Subscribe to Supabase Auth and merge/sync cloud data on sign-in
+  useEffect(() => {
+    const supabase = getSupabaseBrowserClient();
+    if (!supabase) return;
+
+    let mounted = true;
+
+    const hydrateCloudForUser = async (signedInUser: User) => {
+      setSyncingCloud(true);
+      try {
+        const cloud = await fetchCloudState(supabase, signedInUser.id);
+        const merged = mergeLocalAndCloudState(stateRef.current, cloud);
+        if (!mounted) return;
+        setState(merged);
+        saveLocalState(merged);
+        await syncFullStateToCloud(supabase, signedInUser.id, merged);
+        if (mounted) {
+          setSaveLabel('Cloud Synced');
+        }
+      } catch {
+        if (mounted) {
+          setSaveLabel('Local Fallback');
+          showToast('Cloud sync failed — using local storage');
+        }
+      } finally {
+        if (mounted) setSyncingCloud(false);
+      }
+    };
+
+    supabase.auth.getUser().then(({ data }) => {
+      if (!mounted) return;
+      if (data.user) {
+        setUser(data.user);
+        void hydrateCloudForUser(data.user);
+      }
+    });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!mounted) return;
+      const nextUser = session?.user ?? null;
+      setUser(nextUser);
+      if (nextUser) {
+        void hydrateCloudForUser(nextUser);
+      } else {
+        setSaveLabel('Local Sync');
+      }
+    });
+
+    return () => {
+      mounted = false;
+      subscription.unsubscribe();
+    };
+  }, [showToast]);
+
+  const updateState = useCallback(
+    (updater: (prev: StudioState) => StudioState) => {
+      setState((prev) => {
+        const next = updater(prev);
+        if (saveLocalState(next)) {
+          const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          setSaveLabel(user ? `Cloud · ${time}` : `Saved ${time}`);
+        }
+        return next;
+      });
+    },
+    [user]
+  );
+
+  const runCloudOp = useCallback(
+    (fn: () => Promise<void>) => {
+      if (!user) return;
+      fn().catch(() => {
+        setSaveLabel('Sync pending');
+      });
+    },
+    [user]
+  );
 
   const allQuestions = useMemo(
     () => [...SEED_QUESTIONS, ...state.customQuestions],
@@ -81,35 +173,46 @@ export function CismStudio() {
 
   const handleAnswer = useCallback(
     (questionId: string, selected: number, correct: boolean, confidence: ConfidenceLevel) => {
+      const record = {
+        selected,
+        correct,
+        confidence,
+        ts: new Date().toISOString(),
+        day: getTodayStr(),
+      };
+      const nextStreak = bumpStreak(stateRef.current.streak);
       updateState((prev) => ({
         ...prev,
         answers: {
           ...prev.answers,
-          [questionId]: {
-            selected,
-            correct,
-            confidence,
-            ts: new Date().toISOString(),
-            day: getTodayStr(),
-          },
+          [questionId]: record,
         },
-        streak: bumpStreak(prev.streak),
+        streak: nextStreak,
       }));
+      const supabase = getSupabaseBrowserClient();
+      if (supabase && user) {
+        runCloudOp(() => cloudUpsertAnswer(supabase, user.id, questionId, record, nextStreak));
+      }
     },
-    [updateState]
+    [updateState, user, runCloudOp]
   );
 
   const handleToggleFlag = useCallback(
     (questionId: string) => {
+      const nextFlagged = !stateRef.current.flagged[questionId];
       updateState((prev) => ({
         ...prev,
         flagged: {
           ...prev.flagged,
-          [questionId]: !prev.flagged[questionId],
+          [questionId]: nextFlagged,
         },
       }));
+      const supabase = getSupabaseBrowserClient();
+      if (supabase && user) {
+        runCloudOp(() => cloudSetFlag(supabase, user.id, questionId, nextFlagged));
+      }
     },
-    [updateState]
+    [updateState, user, runCloudOp]
   );
 
   const handleClearAnswer = useCallback(
@@ -119,8 +222,12 @@ export function CismStudio() {
         delete nextAnswers[questionId];
         return { ...prev, answers: nextAnswers };
       });
+      const supabase = getSupabaseBrowserClient();
+      if (supabase && user) {
+        runCloudOp(() => cloudDeleteAnswer(supabase, user.id, questionId));
+      }
     },
-    [updateState]
+    [updateState, user, runCloudOp]
   );
 
   const handleSetMastery = useCallback(
@@ -133,20 +240,29 @@ export function CismStudio() {
         },
       }));
       showToast(status === 'mastered' ? 'Marked mastered!' : 'Kept in review queue');
+      const supabase = getSupabaseBrowserClient();
+      if (supabase && user) {
+        runCloudOp(() => cloudUpsertFlashcard(supabase, user.id, cardId, status));
+      }
     },
-    [updateState, showToast]
+    [updateState, showToast, user, runCloudOp]
   );
 
   const handleCompleteMock = useCallback(
     (record: MockExamRecord) => {
+      const nextStreak = bumpStreak(stateRef.current.streak);
       updateState((prev) => ({
         ...prev,
         mockHistory: [record, ...prev.mockHistory],
-        streak: bumpStreak(prev.streak),
+        streak: nextStreak,
       }));
       showToast(`Mock scored: ${record.pct}%`);
+      const supabase = getSupabaseBrowserClient();
+      if (supabase && user) {
+        runCloudOp(() => cloudInsertMockExam(supabase, user.id, record, nextStreak));
+      }
     },
-    [updateState, showToast]
+    [updateState, showToast, user, runCloudOp]
   );
 
   const handleAddCustomQuestion = useCallback(
@@ -156,8 +272,12 @@ export function CismStudio() {
         customQuestions: [...prev.customQuestions, q],
       }));
       showToast('Custom question saved!');
+      const supabase = getSupabaseBrowserClient();
+      if (supabase && user) {
+        runCloudOp(() => cloudUpsertCustomQuestion(supabase, user.id, q));
+      }
     },
-    [updateState, showToast]
+    [updateState, showToast, user, runCloudOp]
   );
 
   const handleExport = useCallback(() => {
@@ -179,14 +299,18 @@ export function CismStudio() {
           const parsed = JSON.parse(String(reader.result));
           const clean = sanitizeImportedState(parsed);
           updateState(() => clean);
-          showToast('Backup restored!');
+          const supabase = getSupabaseBrowserClient();
+          if (supabase && user) {
+            runCloudOp(() => syncFullStateToCloud(supabase, user.id, clean));
+          }
+          showToast(user ? 'Backup restored & synced to cloud!' : 'Backup restored!');
         } catch {
           showToast('Invalid JSON backup file');
         }
       };
       reader.readAsText(file);
     },
-    [updateState, showToast]
+    [updateState, showToast, user, runCloudOp]
   );
 
   const handleConfirmReset = useCallback(() => {
@@ -196,7 +320,20 @@ export function CismStudio() {
     }));
     setResetOpen(false);
     showToast('Progress cleared');
-  }, [updateState, showToast]);
+    const supabase = getSupabaseBrowserClient();
+    if (supabase && user) {
+      runCloudOp(() => cloudResetProgress(supabase, user.id));
+    }
+  }, [updateState, showToast, user, runCloudOp]);
+
+  const handleSignOut = async () => {
+    const supabase = getSupabaseBrowserClient();
+    if (!supabase) return;
+    await supabase.auth.signOut();
+    setUser(null);
+    setSaveLabel('Local Sync');
+    showToast('Signed out — local mode active');
+  };
 
   return (
     <>
@@ -213,7 +350,7 @@ export function CismStudio() {
                   CISM Master
                 </div>
                 <div className="text-[11px] text-slate-500 leading-tight hidden sm:block">
-                  Nov 3, 2026 Outline · {allQuestions.length} Qs · Local Sync
+                  Nov 3, 2026 Outline · {allQuestions.length} Qs · {user ? 'Cloud Sync' : 'Local'}
                 </div>
               </div>
             </div>
@@ -241,11 +378,38 @@ export function CismStudio() {
               })}
             </nav>
 
-            <div className="hidden md:flex items-center gap-2 shrink-0">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-medium border border-emerald-200">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                {hydrated ? saveLabel : 'Loading...'}
+            <div className="flex items-center gap-2 shrink-0">
+              <span className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-medium border border-emerald-200">
+                <span
+                  className={`w-1.5 h-1.5 rounded-full ${
+                    syncingCloud ? 'bg-amber-500 animate-pulse' : 'bg-emerald-500'
+                  }`}
+                />
+                {!hydrated ? 'Loading...' : syncingCloud ? 'Syncing...' : saveLabel}
               </span>
+
+              {user ? (
+                <button
+                  type="button"
+                  onClick={handleSignOut}
+                  title={`Signed in as ${user.email}`}
+                  className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer"
+                >
+                  Sign Out
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setAuthOpen(true)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                    supabaseEnabled
+                      ? 'bg-slate-900 hover:bg-slate-800 text-white'
+                      : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                  }`}
+                >
+                  {supabaseEnabled ? 'Sign In' : 'Cloud Sync'}
+                </button>
+              )}
             </div>
           </div>
         </div>
@@ -325,6 +489,13 @@ export function CismStudio() {
         </div>
       )}
 
+      {/* Auth Modal */}
+      <AuthModal
+        open={authOpen}
+        onClose={() => setAuthOpen(false)}
+        onSuccess={(msg) => showToast(msg)}
+      />
+
       {/* Reset Confirmation Modal */}
       {resetOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
@@ -332,7 +503,8 @@ export function CismStudio() {
             <h3 className="font-bold text-slate-900 text-lg">Reset all saved progress?</h3>
             <p className="text-sm text-slate-600 mt-2">
               This clears your saved answers, confidence ratings, flags, flashcard mastery, and mock
-              exam history. Custom questions are preserved.
+              exam history{user ? ' from both this browser and your Supabase account' : ''}. Custom
+              questions are preserved.
             </p>
             <div className="mt-5 flex justify-end gap-2">
               <button
