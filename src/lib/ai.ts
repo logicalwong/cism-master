@@ -84,7 +84,7 @@ async function callOpenRouter(opts: AiCallOptions): Promise<AiCallResult> {
       Authorization: `Bearer ${apiKey}`,
       'Content-Type': 'application/json',
       'HTTP-Referer': appUrl,
-      'X-Title': 'CISM Master — Daily Revision Studio',
+      'X-Title': 'CISM Master - Daily Revision Studio',
     },
     body: JSON.stringify(body),
   });
