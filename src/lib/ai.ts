@@ -28,6 +28,13 @@ export interface AiCallResult {
 const DEFAULT_OPENROUTER_MODEL = process.env.OPENROUTER_MODEL?.trim() || 'openrouter/free';
 const DEFAULT_GEMINI_MODEL = process.env.GEMINI_MODEL?.trim() || 'gemini-helium';
 
+const FREE_FALLBACK_MODELS = [
+  'meta-llama/llama-3.3-70b-instruct:free',
+  'google/gemma-3-27b-it:free',
+  'mistralai/mistral-small-3.1-24b-instruct:free',
+  'openrouter/free',
+];
+
 function hasValidKey(val: string | undefined): boolean {
   const trimmed = val?.trim();
   return Boolean(trimmed && !trimmed.startsWith('your-'));
@@ -59,10 +66,44 @@ export function getActiveAiStatus(): {
   };
 }
 
-async function callOpenRouter(opts: AiCallOptions): Promise<AiCallResult> {
-  const apiKey = process.env.OPENROUTER_API_KEY!.trim();
-  const model = DEFAULT_OPENROUTER_MODEL;
+interface OpenRouterPayload {
+  choices?: Array<{
+    finish_reason?: string;
+    message?: {
+      content?: string | Array<{ type?: string; text?: string }> | null;
+      reasoning?: string | null;
+    };
+  }>;
+  model?: string;
+  error?: { message?: string; code?: number | string };
+}
+
+function extractOpenRouterText(payload: OpenRouterPayload | null): string {
+  const rawContent = payload?.choices?.[0]?.message?.content;
+  if (typeof rawContent === 'string' && rawContent.trim()) {
+    return rawContent.trim();
+  }
+  if (Array.isArray(rawContent)) {
+    const joined = rawContent
+      .map((part) => (typeof part?.text === 'string' ? part.text : ''))
+      .join('\n')
+      .trim();
+    if (joined) return joined;
+  }
+  return '';
+}
+
+async function callSingleOpenRouterModel(
+  apiKey: string,
+  model: string,
+  opts: AiCallOptions,
+  useJsonFormat: boolean
+): Promise<{ text: string; model: string; retryableError?: string }> {
   const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
+
+  // Use a generous token ceiling so reasoning-capable models routed by openrouter/free
+  // have room to finish internal thinking AND emit the visible answer in `content`.
+  const maxTokens = Math.max(opts.maxOutputTokens ?? 1600, 2500);
 
   const body: Record<string, unknown> = {
     model,
@@ -71,10 +112,10 @@ async function callOpenRouter(opts: AiCallOptions): Promise<AiCallResult> {
       ...opts.messages.map((m) => ({ role: m.role, content: m.content })),
     ],
     temperature: opts.temperature ?? 0.4,
-    max_tokens: opts.maxOutputTokens ?? 900,
+    max_tokens: maxTokens,
   };
 
-  if (opts.jsonMode) {
+  if (useJsonFormat && opts.jsonMode) {
     body.response_format = { type: 'json_object' };
   }
 
@@ -89,37 +130,63 @@ async function callOpenRouter(opts: AiCallOptions): Promise<AiCallResult> {
     body: JSON.stringify(body),
   });
 
-  const payload = (await res.json().catch(() => null)) as {
-    choices?: Array<{ message?: { content?: string | Array<{ type?: string; text?: string }> } }>;
-    model?: string;
-    error?: { message?: string };
-  } | null;
+  const payload = (await res.json().catch(() => null)) as OpenRouterPayload | null;
 
   if (!res.ok) {
-    const errMsg = payload?.error?.message || `OpenRouter error (HTTP ${res.status})`;
-    throw new Error(errMsg);
+    const errMsg = payload?.error?.message || `OpenRouter HTTP ${res.status}`;
+    // Retry without response_format if the selected upstream model rejects json_object
+    if (res.status === 400 && useJsonFormat && opts.jsonMode) {
+      return callSingleOpenRouterModel(apiKey, model, opts, false);
+    }
+    // Auth / insufficient credits errors shouldn't be masked by fallbacks
+    if (res.status === 401 || res.status === 402 || res.status === 403) {
+      throw new Error(errMsg);
+    }
+    return { text: '', model, retryableError: errMsg };
   }
 
-  const rawContent = payload?.choices?.[0]?.message?.content;
-  let text = '';
-  if (typeof rawContent === 'string') {
-    text = rawContent.trim();
-  } else if (Array.isArray(rawContent)) {
-    text = rawContent
-      .map((part) => (typeof part?.text === 'string' ? part.text : ''))
-      .join('\n')
-      .trim();
-  }
-
+  const text = extractOpenRouterText(payload);
   if (!text) {
-    throw new Error('OpenRouter returned an empty response. Please try again.');
+    const finishReason = payload?.choices?.[0]?.finish_reason || 'empty';
+    return {
+      text: '',
+      model: payload?.model || model,
+      retryableError: `Model ${payload?.model || model} returned empty content (${finishReason})`,
+    };
   }
 
   return {
     text,
-    provider: 'openrouter',
     model: payload?.model || model,
   };
+}
+
+async function callOpenRouter(opts: AiCallOptions): Promise<AiCallResult> {
+  const apiKey = process.env.OPENROUTER_API_KEY!.trim();
+  const primary = DEFAULT_OPENROUTER_MODEL;
+
+  const candidates =
+    primary === 'openrouter/free' || primary.endsWith(':free')
+      ? [...new Set([primary, ...FREE_FALLBACK_MODELS])]
+      : [primary];
+
+  let lastErr = 'OpenRouter returned an empty response. Please try again.';
+
+  for (const candidate of candidates) {
+    const attempt = await callSingleOpenRouterModel(apiKey, candidate, opts, true);
+    if (attempt.text) {
+      return {
+        text: attempt.text,
+        provider: 'openrouter',
+        model: attempt.model,
+      };
+    }
+    if (attempt.retryableError) {
+      lastErr = attempt.retryableError;
+    }
+  }
+
+  throw new Error(`${lastErr}. Please try again in a few seconds.`);
 }
 
 async function callGeminiDirect(opts: AiCallOptions): Promise<AiCallResult> {
@@ -142,7 +209,7 @@ async function callGeminiDirect(opts: AiCallOptions): Promise<AiCallResult> {
       : {}),
     generation_config: {
       temperature: opts.temperature ?? 0.4,
-      max_output_tokens: opts.maxOutputTokens ?? 900,
+      max_output_tokens: opts.maxOutputTokens ?? 1200,
     },
   });
 
