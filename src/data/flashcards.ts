@@ -1,6 +1,7 @@
 import type { CismFlashcard } from '@/types/cism';
+import extraFlashcards from './flashcards_extra.json';
 
-export const FLASHCARDS: CismFlashcard[] = [
+const BASE_FLASHCARDS: CismFlashcard[] = [
   {
     id: 'fc1',
     domain: 1,
@@ -97,4 +98,9 @@ export const FLASHCARDS: CismFlashcard[] = [
     mindset: 'Progress from low-cost, safe walkthroughs before running full interruption tests.',
     source: 'seed',
   },
+];
+
+export const FLASHCARDS: CismFlashcard[] = [
+  ...BASE_FLASHCARDS,
+  ...(extraFlashcards as CismFlashcard[]),
 ];

@@ -1,0 +1,902 @@
+[
+  {
+    "id": "d2q11",
+    "domain": 2,
+    "topic": "ISO 31000 & 27005 Alignment",
+    "q": "An enterprise already uses ISO 31000 for enterprise risk management (ERM) and wants to formalize its information security risk process. Why is adopting ISO/IEC 27005 MOST advantageous in this context?",
+    "options": [
+      "It provides a prescriptive list of firewall and encryption configurations required for regulatory certification.",
+      "It eliminates the need for business unit participation by centralizing risk decisions within IT security.",
+      "It is specifically designed to align information security risk management processes and criteria with ISO 31000 ERM.",
+      "It guarantees quantitative financial loss accuracy without requiring historical incident data."
+    ],
+    "answer": 2,
+    "whyRight": "ISO/IEC 27005 provides information security risk management guidance structured directly around ISO 31000 concepts, enabling consistent risk criteria, aggregation, and executive reporting into ERM.",
+    "whyWrong": [
+      "ISO/IEC 27005 is a risk management standard, not a prescriptive technical control catalog or certifiable specification.",
+      "Effective risk management requires active business stakeholder and risk owner participation, never isolated IT decision-making.",
+      "ISO/IEC 27005 is methodology-agnostic regarding qualitative versus quantitative analysis and cannot bypass data limitations."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q12",
+    "domain": 2,
+    "topic": "FAIR Methodology",
+    "q": "The CFO rejects qualitative 'Red/Amber/Green' cyber risk reports and asks for probabilistic financial loss ranges to compare cyber exposure directly against credit and market risk. Which methodology is BEST suited to meet this requirement?",
+    "options": [
+      "Factor Analysis of Information Risk (FAIR).",
+      "OCTAVE Allegro.",
+      "Common Vulnerability Scoring System (CVSS).",
+      "NIST SP 800-53 control baseline assessment."
+    ],
+    "answer": 0,
+    "whyRight": "FAIR is a standard quantitative risk model that decomposes loss event frequency and loss magnitude into probabilistic financial loss distributions executives can compare with other enterprise financial risks.",
+    "whyWrong": [
+      "OCTAVE Allegro is a streamlined, workshop-based qualitative methodology focused on operational assets rather than financial loss distributions.",
+      "CVSS measures technical vulnerability severity, not threat frequency or probabilistic financial business impact.",
+      "NIST SP 800-53 is a catalog of security and privacy controls, not a financial risk quantification methodology."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q13",
+    "domain": 2,
+    "topic": "OCTAVE Methodology",
+    "q": "A regional hospital network lacks actuarial loss data and outside consulting budget, yet needs a self-directed, workshop-driven risk assessment focused on operational threats to critical patient-care assets. Which methodology is MOST appropriate?",
+    "options": [
+      "Monte Carlo financial loss simulation.",
+      "PCI DSS Self-Assessment Questionnaire.",
+      "Automated external penetration testing.",
+      "Operationally Critical Threat, Asset, and Vulnerability Evaluation (OCTAVE)."
+    ],
+    "answer": 3,
+    "whyRight": "OCTAVE is specifically designed as a self-directed, organizational-context, workshop-based methodology that prioritizes operational risks to critical information assets without requiring deep quantitative data.",
+    "whyWrong": [
+      "Monte Carlo simulation requires calibrated quantitative input ranges and modeling expertise the hospital currently lacks.",
+      "PCI DSS SAQs assess payment card compliance controls rather than comprehensive operational risk to clinical assets.",
+      "Penetration testing identifies exploitable technical flaws at a point in time, not holistic organizational asset risk."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q14",
+    "domain": 2,
+    "topic": "NIST RMF Categorize Step",
+    "q": "When implementing the NIST Risk Management Framework (RMF), what is the PRIMARY purpose of the 'Categorize' step before selecting security controls?",
+    "options": [
+      "Deploy continuous monitoring sensors across all production endpoints.",
+      "Determine the potential adverse impact on organizational operations, assets, and individuals if confidentiality, integrity, or availability is compromised.",
+      "Issue a formal Authority to Operate (ATO) so project delivery stays on schedule.",
+      "Execute automated vulnerability scans to rank open software patches."
+    ],
+    "answer": 1,
+    "whyRight": "System categorization establishes impact levels (Low/Moderate/High) across CIA based on business mission criticality, which drives proportionate baseline control selection.",
+    "whyWrong": [
+      "Continuous monitoring occurs later in the RMF lifecycle after controls are selected, implemented, and authorized.",
+      "Authorization (ATO) occurs only after controls are implemented and assessed for residual risk.",
+      "Vulnerability scanning is a technical assessment activity and does not define mission impact or control baselines."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q15",
+    "domain": 2,
+    "topic": "Framework Selection Criteria",
+    "q": "Following a multinational merger, an Information Security Manager must select a single risk assessment framework for all subsidiaries. What should be the PRIMARY selection criterion?",
+    "options": [
+      "Selecting the framework with the largest number of prescriptive technical controls.",
+      "Adopting whichever framework is bundled with the company's existing SIEM platform.",
+      "Alignment with organizational maturity, business culture, regulatory obligations, and existing ERM practices.",
+      "Mandating a purely quantitative framework immediately regardless of available loss data."
+    ],
+    "answer": 2,
+    "whyRight": "A risk framework succeeds only when it fits organizational maturity, culture, regulatory context, and enterprise governance so stakeholders adopt it consistently.",
+    "whyWrong": [
+      "More controls do not equal better risk management and can create excessive bureaucracy and control fatigue.",
+      "Tool vendors should support the governance framework, not dictate enterprise risk methodology.",
+      "Forcing full quantification without mature data yields false precision and undermines executive trust."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q16",
+    "domain": 2,
+    "topic": "Asset Inventory Foundation",
+    "q": "A newly hired Information Security Manager finds that prior risk assessments repeatedly missed rogue cloud databases and decommissioned servers still containing regulated customer data. What must be established FIRST to improve risk assessment accuracy?",
+    "options": [
+      "A comprehensive, continuously maintained information asset inventory linked to accountable asset owners.",
+      "A next-generation intrusion prevention system at the corporate network perimeter.",
+      "An external cyber-rating subscription to benchmark the company against industry peers.",
+      "Full-disk encryption on all newly provisioned employee laptops."
+    ],
+    "answer": 0,
+    "whyRight": "An organization cannot assess, value, or protect what it does not know exists; an accurate, owner-linked asset inventory is the prerequisite foundation of risk management.",
+    "whyWrong": [
+      "Perimeter IPS appliances cannot uncover unmanaged cloud databases or establish ownership of legacy data.",
+      "External cyber ratings inspect perimeter signals and miss internal shadow repositories and business context.",
+      "Laptop encryption addresses one endpoint threat but does not fix blind spots in enterprise asset visibility."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q17",
+    "domain": 2,
+    "topic": "Asset Valuation Scope",
+    "q": "A finance team values a proprietary pricing algorithm solely at the replacement cost of its server hardware and software licenses ($45,000). What is the PRIMARY deficiency in this valuation for risk management?",
+    "options": [
+      "It fails to account for the physical depreciation rate of the server rack.",
+      "It overstates the asset value by including annual software support fees.",
+      "It ignores the salary cost of the security analyst conducting the assessment.",
+      "It omits critical business value factors such as intellectual property, competitive advantage, revenue impact, and legal liability."
+    ],
+    "answer": 3,
+    "whyRight": "Information asset valuation must reflect total business impact of compromise—including IP loss, lost revenue, competitive erosion, and regulatory penalties—not merely hardware replacement cost.",
+    "whyWrong": [
+      "Accounting depreciation further reduces book value and worsens the understatement of business criticality.",
+      "Support fees are minor compared to the omitted strategic value of proprietary intellectual property.",
+      "Risk assessment labor is an administrative overhead cost, not a component of the target asset's value."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q18",
+    "domain": 2,
+    "topic": "Critical Asset Prioritization",
+    "q": "Two Linux servers have identical hardware costs ($12,000) and identical unpatched vulnerabilities. Server A processes real-time wire settlements, while Server B hosts archived internal cafeteria menus. What should PRIMARILY drive the difference in risk prioritization between them?",
+    "options": [
+      "The total number of installed software packages on each server.",
+      "The criticality of the supported business processes and the potential business impact of compromise or disruption.",
+      "The physical age of the hardware warranties for each server.",
+      "The preference of the system administration team for patching order."
+    ],
+    "answer": 1,
+    "whyRight": "Risk prioritization is driven by business criticality and consequence of compromise—disrupting or tampering with wire settlements carries vastly greater enterprise impact than cafeteria menus.",
+    "whyWrong": [
+      "Package count is a technical metric that ignores the value of the underlying business function.",
+      "Hardware warranty age reflects IT lifecycle maintenance, not information risk exposure.",
+      "Operational convenience must never override business impact in prioritizing risk treatment."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q19",
+    "domain": 2,
+    "topic": "Regulatory Asset Valuation",
+    "q": "After acquiring a clinic, an organization inherits a legacy patient-records system whose hardware is fully depreciated to zero book value. How should the Information Security Manager guide asset valuation for this system?",
+    "options": [
+      "Accept the zero accounting book value and assign the system to the lowest risk tier.",
+      "Value the asset based on data sensitivity, breach notification costs, regulatory fines, legal liability, and reputational impact.",
+      "Base valuation strictly on the projected fee to migrate the database to a cloud provider.",
+      "Defer valuation until an external compliance auditor cites a formal deficiency."
+    ],
+    "answer": 1,
+    "whyRight": "Financial depreciation does not reduce the sensitivity or legal liability of regulated health records; valuation must capture breach, compliance, and reputational consequences.",
+    "whyWrong": [
+      "Treating zero-book-value systems holding PHI as low risk creates severe regulatory and reputational exposure.",
+      "Migration cost measures project expense, not the loss exposure if patient records are breached or corrupted.",
+      "Waiting for audit findings is reactive and leaves high-impact assets underprotected."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q20",
+    "domain": 2,
+    "topic": "Orphaned Asset Ownership",
+    "q": "During an enterprise discovery exercise, 300 legacy network file shares are uncovered with no recorded owner. What is the MOST appropriate governance action to address this risk?",
+    "options": [
+      "Engage executive and business unit leaders to assign accountable business owners who will determine value, classification, and retention.",
+      "Delete all 300 file shares immediately after 48 hours to eliminate unmanaged exposure.",
+      "Assign permanent data ownership of all orphaned shares to the IT infrastructure team.",
+      "Enable encryption on every share and close the risk register entry as mitigated."
+    ],
+    "answer": 0,
+    "whyRight": "Business accountability is essential to decide whether orphaned data is vital, regulated, or obsolete; security facilitates ownership assignment with leadership rather than destroying unknown business records.",
+    "whyWrong": [
+      "Deleting unreviewed shares risks destroying legally required records or active business data.",
+      "IT serves as custodian, not business owner, and lacks authority to decide data classification or retention.",
+      "Encrypting unknown data does not resolve ownership, over-retention, or unauthorized access rights."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q21",
+    "domain": 2,
+    "topic": "Classification Scheme Design",
+    "q": "A security architect proposes a 12-level data classification taxonomy to capture minor departmental nuances. Why should the Information Security Manager recommend simplifying it to 3 or 4 tiers?",
+    "options": [
+      "Privacy statutes strictly prohibit enterprises from defining more than four classification labels.",
+      "Data Loss Prevention (DLP) platforms are technically incapable of reading more than four metadata tags.",
+      "Overly granular schemes cause inconsistent employee labeling, operational friction, and high overhead without proportionate risk reduction.",
+      "Using fewer tiers eliminates the requirement to enforce role-based access controls."
+    ],
+    "answer": 2,
+    "whyRight": "Practical classification schemes (e.g., Public, Internal, Confidential, Restricted) maximize consistent user adoption and enforceable handling controls without creating unnecessary complexity.",
+    "whyWrong": [
+      "Regulations mandate appropriate protection of sensitive data, not a fixed numerical limit on internal tiers.",
+      "Modern DLP tools support many custom labels; the failure point is human usability and governance overhead.",
+      "Access controls must still map cleanly to each classification tier regardless of how many tiers exist."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q22",
+    "domain": 2,
+    "topic": "Data Owner Accountability",
+    "q": "Within an enterprise data classification program, who holds PRIMARY accountability for determining the classification level of a new customer analytics dataset and approving access criteria?",
+    "options": [
+      "The Database Administrator managing the analytics warehouse.",
+      "The Information Security Manager.",
+      "The automated Data Loss Prevention classification engine.",
+      "The designated Business / Data Owner."
+    ],
+    "answer": 3,
+    "whyRight": "The Data Owner—typically a senior business manager responsible for the business process—understands the data's business sensitivity and holds formal accountability for its classification and access rules.",
+    "whyWrong": [
+      "The Database Administrator is a data custodian responsible for implementing controls defined by the owner.",
+      "The Information Security Manager provides the framework and advisory oversight, not unilateral ownership of business data.",
+      "Automated tools assist with discovery and tagging, but tools cannot hold governance accountability."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q23",
+    "domain": 2,
+    "topic": "Data Lifecycle Destruction",
+    "q": "An organization is retiring solid-state drives (SSDs) that stored 'Restricted' merger-and-acquisition records. Which control is MOST critical during the destruction phase of the data lifecycle?",
+    "options": [
+      "Using classification-appropriate sanitization—such as verified cryptographic erasure or physical destruction—backed by auditable certificates of destruction.",
+      "Performing a quick operating system format so the drives can be resold to offset IT costs.",
+      "Storing the retired drives indefinitely in an unlocked IT storeroom until budgets allow disposal.",
+      "Accepting verbal assurance from a general electronics recycler that the drives will be wiped."
+    ],
+    "answer": 0,
+    "whyRight": "End-of-life media sanitization must match the highest data classification stored on the media—especially on SSDs where wear-leveling defeats simple overwrites—with auditable proof of destruction.",
+    "whyWrong": [
+      "A quick OS format only clears file pointers, leaving Restricted M&A data easily recoverable.",
+      "Indefinite insecure storage retains breach liability and physical theft risk without business benefit.",
+      "Verbal assurance provides zero evidentiary audit trail or contractual accountability."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q24",
+    "domain": 2,
+    "topic": "Data Labeling & Handling",
+    "q": "Employees routinely email 'Confidential' product roadmaps to personal webmail accounts to finish work over weekends because documents carry no markings and handling expectations are unclear. Which approach MOST effectively addresses the root cause?",
+    "options": [
+      "Reclassifying product roadmaps as 'Public' to eliminate policy exceptions.",
+      "Blocking all outbound email across the entire enterprise immediately.",
+      "Implementing consistent document labeling paired with clear tier-based handling standards, targeted awareness, and aligned DLP rules.",
+      "Purchasing faster corporate laptops without updating classification or remote-access procedures."
+    ],
+    "answer": 2,
+    "whyRight": "Addressing root causes requires visible labeling so users recognize sensitivity, practical handling standards (and secure work alternatives), awareness training, and detective/preventive DLP aligned to policy.",
+    "whyWrong": [
+      "Downgrading truly confidential IP to avoid policy violations hides severe business risk.",
+      "Blocking all outbound email halts legitimate business operations disproportionately.",
+      "Hardware upgrades do not solve missing labels, unclear rules, or unmanaged personal email transfers."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q25",
+    "domain": 2,
+    "topic": "Data Over-Retention Risk",
+    "q": "A risk assessment discovers that twelve years of expired customer loan applications remain in active production databases 'in case marketing needs them.' What is the PRIMARY risk management reason to enforce archival and disposition schedules?",
+    "options": [
+      "To transfer all statutory privacy liability to the archival cloud vendor.",
+      "To eliminate the need to encrypt active customer loan records.",
+      "To boost database query speed exclusively during end-of-month payroll runs.",
+      "To minimize breach exposure surface, compliance scope, and regulatory liability from holding sensitive data beyond business or legal necessity."
+    ],
+    "answer": 3,
+    "whyRight": "Data minimization and timely disposition shrink the volume of regulated data exposed in a breach and prevent violations of privacy retention limits.",
+    "whyWrong": [
+      "Regulatory accountability for personal data cannot be transferred away to a storage provider.",
+      "Current production records still require strong protection commensurate with their classification.",
+      "While storage performance may improve, the primary risk driver is reducing breach impact and regulatory exposure."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q26",
+    "domain": 2,
+    "topic": "Nation-State Threat Actors",
+    "q": "An aerospace defense supplier is modeling threat scenarios for its classified R&D repository. Compared with opportunistic cybercrime gangs, why do nation-state (APT) threat actors require fundamentally different risk assumptions?",
+    "options": [
+      "Nation-state actors operate exclusively through physical facility break-ins rather than cyber intrusions.",
+      "Nation-state actors possess sustained funding, advanced bespoke capabilities, patience for long stealthy dwell times, and strategic espionage objectives.",
+      "Nation-state actors only exploit vulnerabilities that are already older than five years.",
+      "Nation-state risk is fully neutralized by purchasing higher cyber insurance coverage limits."
+    ],
+    "answer": 1,
+    "whyRight": "APTs have high capability, persistence, and strategic IP-theft motives that bypass commodity defenses, demanding defense-in-depth, threat hunting, and strong containment assumptions.",
+    "whyWrong": [
+      "Nation-state groups rely heavily on sophisticated cyber tradecraft, supply-chain compromise, and social engineering.",
+      "Well-resourced APTs frequently develop zero-day exploits or rapidly weaponize newly disclosed flaws.",
+      "Insurance cannot recover stolen defense IP or mitigate national security and contractual sanctions."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q27",
+    "domain": 2,
+    "topic": "Human Error & Insider Threats",
+    "q": "A two-year incident review reveals that 68% of data exposures resulted from accidental staff misconfigurations and misdirected emails, while 4% stemmed from malicious insiders. How should the Information Security Manager reflect this in the risk register?",
+    "options": [
+      "Model unintentional human error and malicious insider misuse as distinct threat sources requiring tailored preventive, detective, and fault-tolerant controls.",
+      "Remove accidental errors from the risk register because they lack adversarial intent.",
+      "Allocate the entire risk mitigation budget to external perimeter DDoS appliances.",
+      "Mandate polygraph examinations for all administrative staff immediately."
+    ],
+    "answer": 0,
+    "whyRight": "Risk management addresses all credible sources of loss—both unintentional human error (mitigated by guardrails, automation, training) and malicious insiders (mitigated by least privilege, segregation of duties, monitoring).",
+    "whyWrong": [
+      "Unintentional human errors are among the most frequent and costly threat events regardless of intent.",
+      "Perimeter DDoS tools do not address internal misconfigurations or misdirected data disclosures.",
+      "Polygraphs are intrusive, legally restricted in many jurisdictions, and do not fix accidental human errors."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q28",
+    "domain": 2,
+    "topic": "STRIDE Threat Modeling",
+    "q": "An engineering team is building a new external partner API platform. At which stage is applying a structured threat modeling method like STRIDE MOST cost-effective for reducing information risk?",
+    "options": [
+      "After production launch, during the annual external penetration test.",
+      "Only after a confirmed API security incident exposes customer data.",
+      "During system architecture and design before coding begins, enabling structural threats to be engineered out early.",
+      "During final system decommissioning to document historical lessons learned."
+    ],
+    "answer": 2,
+    "whyRight": "Identifying Spoofing, Tampering, Repudiation, Information Disclosure, DoS, and Elevation of Privilege during design allows inexpensive architectural fixes compared to post-production rework.",
+    "whyWrong": [
+      "Post-launch remediation requires expensive code refactoring and leaves the system exposed in the interim.",
+      "Waiting for a breach is reactive and incurs preventable business and regulatory damage.",
+      "Decommissioning is too late to reduce operational risk over the system's life."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q29",
+    "domain": 2,
+    "topic": "Actionable Threat Intelligence",
+    "q": "An organization subscribes to five commercial threat intelligence feeds delivering 40,000 raw indicators of compromise (IOCs) weekly, yet leadership notes risk prioritization has not improved. What is the PRIMARY deficiency?",
+    "options": [
+      "The organization must double its subscription count to achieve statistical relevance.",
+      "The raw feeds are not filtered and contextualized against the organization's industry, critical assets, and relevant adversary TTPs to produce actionable intelligence.",
+      "Raw IP and hash lists are not being forwarded directly to the Board of Directors each week.",
+      "Threat intelligence is strictly an incident response input and has no role in risk assessments."
+    ],
+    "answer": 1,
+    "whyRight": "Actionable threat intelligence translates raw data into contextualized insight on which adversaries target the firm's sector and assets, directly informing likelihood estimates and control priorities.",
+    "whyWrong": [
+      "Adding more unfiltered feeds increases analyst noise without improving decision quality.",
+      "Boards require strategic threat trends and business impact, never raw IOC lists.",
+      "Contextualized threat intelligence is vital for accurate threat identification and likelihood assessment in Domain 2."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q30",
+    "domain": 2,
+    "topic": "MITRE ATT&CK Risk Mapping",
+    "q": "How does mapping existing security controls against the MITRE ATT&CK framework MOST effectively strengthen enterprise information risk management?",
+    "options": [
+      "It automatically computes precise Annualized Loss Expectancy (ALE) values in local currency.",
+      "It eliminates the need to conduct business impact analyses or asset valuation.",
+      "It serves as a standalone substitute for ISO/IEC 27001 certification audits.",
+      "It systematically reveals prevention and detection coverage gaps against realistic adversary tactics, techniques, and procedures (TTPs) relevant to the business."
+    ],
+    "answer": 3,
+    "whyRight": "MITRE ATT&CK provides an empirical adversary behavior taxonomy that helps managers prioritize risk treatments where real-world attack techniques lack effective preventive or detective controls.",
+    "whyWrong": [
+      "MITRE ATT&CK maps adversary techniques, not financial loss calculations.",
+      "Knowing adversary techniques still requires asset value and business impact context to prioritize risk.",
+      "ATT&CK is a knowledge base for threat-informed defense, not an ISMS certification standard."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q31",
+    "domain": 2,
+    "topic": "Vulnerability vs Contextual Risk",
+    "q": "A vulnerability scanner reports a CVSS 9.8 remote code execution flaw on a physically isolated, air-gapped manufacturing controller with strict badge-and-escort room access. How should the Information Security Manager assess this risk?",
+    "options": [
+      "Assess actual threat likelihood, exploit path, and business exposure in context—effective risk may be substantially lower than the raw CVSS severity implies.",
+      "Halt manufacturing operations immediately solely because the CVSS score exceeds 9.0.",
+      "Permanently dismiss the finding because air-gapped systems are mathematically immune to attack.",
+      "Request that the vulnerability scanner vendor lower the CVE's base score."
+    ],
+    "answer": 0,
+    "whyRight": "CVSS measures theoretical technical severity, not organizational risk; risk managers weigh compensating isolation, credible threat paths (such as maintenance USBs), and outage impact before acting.",
+    "whyWrong": [
+      "Triggering an unplanned plant shutdown based on raw CVSS without assessing exposure can cause greater business harm than the vulnerability.",
+      "Air-gapped systems can still be compromised via removable media, supply chains, or insiders, so findings should be evaluated rather than dismissed.",
+      "Altering a generic CVE score does not manage or document the enterprise's actual exposure."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q32",
+    "domain": 2,
+    "topic": "Risk Components Relationship",
+    "q": "Which statement MOST accurately explains the relationship among assets, vulnerabilities, threats, and risk?",
+    "options": [
+      "Any unpatched vulnerability automatically constitutes high enterprise risk regardless of asset value or exposure.",
+      "Risk arises from the likelihood that a threat will exploit a vulnerability to cause adverse business impact to an asset.",
+      "A threat is a weakness inside software code, while a vulnerability is an external attacker attempting intrusion.",
+      "Risk is calculated by subtracting annual security control cost from asset replacement value."
+    ],
+    "answer": 1,
+    "whyRight": "Information risk requires the convergence of an asset of value, a vulnerability, and a credible threat capable of exploiting it to produce negative business impact.",
+    "whyWrong": [
+      "A flaw on a valueless or inaccessible asset with no credible threat path represents minimal risk.",
+      "This reverses the definitions: a vulnerability is a weakness, while a threat is a potential cause of an unwanted incident.",
+      "Control cost minus asset replacement value is neither a risk definition nor a valid formula."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q33",
+    "domain": 2,
+    "topic": "Gap Analysis Objective",
+    "q": "An Information Security Manager leads a gap analysis comparing current security practices against a target NIST Cybersecurity Framework (CSF) profile. What is the PRIMARY risk management value of this exercise?",
+    "options": [
+      "Producing a guaranteed list of all zero-day vulnerabilities across production systems.",
+      "Obtaining legal immunity from data-breach class action lawsuits.",
+      "Generating automated firewall rule scripts for network engineers.",
+      "Identifying disparities between current control maturity and target state so remediation can be prioritized by risk."
+    ],
+    "answer": 3,
+    "whyRight": "A gap analysis highlights where current controls fall short of target risk-aligned baselines, enabling structured, risk-prioritized remediation roadmaps and budget requests.",
+    "whyWrong": [
+      "Gap analyses evaluate governance and control maturity rather than discovering unknown zero-day code flaws.",
+      "Self-assessments inform risk decisions but do not grant statutory immunity from breach liability.",
+      "Gap analysis produces strategic remediation priorities, not low-level technical firewall scripts."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q34",
+    "domain": 2,
+    "topic": "Control Baseline Tailoring",
+    "q": "Why should an adopted industry control baseline (such as CIS Critical Security Controls) be treated as a starting point rather than a complete risk management solution?",
+    "options": [
+      "Industry baselines apply exclusively to on-premises physical servers and ignore cloud environments.",
+      "Adopting an industry baseline automatically increases inherent risk across business units.",
+      "Baselines cover common foundational hygiene but must be tailored via risk assessment to reflect unique business processes, threats, and risk appetite.",
+      "External auditors reject any control baseline not authored entirely in-house."
+    ],
+    "answer": 2,
+    "whyRight": "Baselines establish efficient minimum hygiene, yet risk-based tailoring is required to add stronger controls for crown-jewel assets and avoid over-controlling low-value systems.",
+    "whyWrong": [
+      "Modern baselines such as CIS Controls and NIST SP 800-53 explicitly address cloud, SaaS, and hybrid architectures.",
+      "Baselines reduce baseline exposure; they do not increase inherent risk.",
+      "Auditors generally welcome recognized industry baselines tailored through documented risk assessments."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q35",
+    "domain": 2,
+    "topic": "Exposure & Attack Surface",
+    "q": "To accelerate remote recruiting, an HR team moves a previously internal applicant portal onto the public internet without adding multifactor authentication or a web application firewall. Which risk component has MOST directly increased?",
+    "options": [
+      "Exposure and threat likelihood, due to expanding the attack surface accessible to external threat actors.",
+      "The statutory retention period required for rejected job applications.",
+      "The physical replacement value of the data center hardware hosting the portal.",
+      "The organization's board-approved enterprise risk capacity."
+    ],
+    "answer": 0,
+    "whyRight": "Exposing an internal application directly to the internet without compensating perimeter and authentication controls sharply increases attack surface exposure and likelihood of exploitation.",
+    "whyWrong": [
+      "Legal retention schedules are governed by employment statutes, not hosting architecture.",
+      "Hardware replacement cost does not change simply by exposing the service externally.",
+      "Risk capacity depends on financial strength and survival thresholds, not application deployment mistakes."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q36",
+    "domain": 2,
+    "topic": "Qualitative Analysis Limits",
+    "q": "What is the PRIMARY drawback of relying exclusively on a qualitative risk analysis (e.g., High/Medium/Low categories) when seeking executive funding for a $1.5 million security initiative?",
+    "options": [
+      "Qualitative assessments cannot incorporate reputational or customer-trust impacts.",
+      "Qualitative methods are always slower and more expensive than full actuarial modeling.",
+      "Subjective category labels lack monetary loss estimates, making rigorous cost-benefit justification and ROI comparison difficult.",
+      "Qualitative risk scoring is prohibited under ISO/IEC 27005."
+    ],
+    "answer": 2,
+    "whyRight": "Qualitative methods are fast and accessible, but without financial loss values it is difficult to prove whether a $1.5 million safeguard is economically justified relative to expected loss.",
+    "whyWrong": [
+      "Qualitative analysis excels at capturing intangible impacts like reputation and brand trust.",
+      "Qualitative assessments are typically faster and less resource-intensive than rigorous quantitative modeling.",
+      "ISO/IEC 27005 explicitly permits qualitative, semi-quantitative, and quantitative approaches."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q37",
+    "domain": 2,
+    "topic": "Semi-Quantitative Analysis",
+    "q": "An enterprise needs to prioritize risk consistently across 180 business applications faster than full probabilistic modeling permits, while avoiding the vagueness of pure 'Low/Medium/High' labels. Which approach is MOST suitable?",
+    "options": [
+      "Relying on informal intuition from each application's lead developer.",
+      "Semi-quantitative risk analysis using defined numerical scales anchored to explicit financial and operational criteria.",
+      "Running custom Monte Carlo simulations for every minor office utility.",
+      "Ranking applications solely by total lines of source code."
+    ],
+    "answer": 1,
+    "whyRight": "Semi-quantitative scoring bridges speed and consistency by mapping anchored impact and likelihood definitions to structured numerical scales suitable for large portfolios.",
+    "whyWrong": [
+      "Informal developer opinions introduce severe inconsistency and lack business-impact grounding.",
+      "Full Monte Carlo simulation across 180 systems of varying criticality is resource-prohibitive and unnecessary for low-tier apps.",
+      "Code size is neither a measure of business criticality nor threat likelihood."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q38",
+    "domain": 2,
+    "topic": "Delphi Method Consensus",
+    "q": "During a qualitative risk workshop, an assertive vice president dominates discussions, causing technical specialists to withhold dissenting views on threat likelihood. Which technique is MOST effective for obtaining unbiased expert estimates?",
+    "options": [
+      "The Delphi method, using iterative anonymous expert questionnaires with aggregated feedback between rounds.",
+      "Open show-of-hands voting in a larger town-hall meeting.",
+      "Adopting the highest-ranking executive's estimate without specialist review.",
+      "Replacing expert likelihood judgment with the raw count of closed help-desk tickets."
+    ],
+    "answer": 0,
+    "whyRight": "The Delphi method preserves anonymity across structured rounds, eliminating authority bias, vocal dominance, and groupthink while converging toward informed expert consensus.",
+    "whyWrong": [
+      "Public voting amplifies social pressure and deference to senior authority.",
+      "Deferring blindly to hierarchy sacrifices technical accuracy and distorts true risk exposure.",
+      "Help-desk ticket counts do not measure threat likelihood for complex risk scenarios."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q39",
+    "domain": 2,
+    "topic": "Risk Heat Map Pitfalls",
+    "q": "On an executive 5x5 risk heat map, a low-likelihood catastrophic breach (Likelihood 1 x Impact 5 = 5) and a frequent minor printer outage (Likelihood 5 x Impact 1 = 5) appear as identical 'Medium (5)' yellow cells. What risk management pitfall does this illustrate?",
+    "options": [
+      "Heat maps are incapable of displaying more than two business units at a time.",
+      "Likelihood and impact must always be measured in identical currency units.",
+      "Visual risk summaries should never be presented to executive committees.",
+      "Ordinal matrix compression, which can mask existential high-impact tail risks by equating them with routine operational nuisances."
+    ],
+    "answer": 3,
+    "whyRight": "Multiplying ordinal scales distorts risk reality—high-impact/low-likelihood tail events require fundamentally different executive governance and contingency planning than frequent minor disruptions.",
+    "whyWrong": [
+      "Heat maps can aggregate many units, though aggregation adds its own scaling challenges.",
+      "Likelihood is a frequency/probability measure, whereas impact reflects business consequence—they use different units.",
+      "Executive visuals are valuable when supplemented with clear tail-risk context and loss ranges."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q40",
+    "domain": 2,
+    "topic": "Monte Carlo Simulation",
+    "q": "When performing a quantitative FAIR analysis of potential ransomware disruption, why do risk analysts run Monte Carlo simulations instead of relying on single-point average estimates?",
+    "options": [
+      "To predict the exact calendar date on which a ransomware attack will strike.",
+      "To eliminate the need for subject-matter expert input or historical breach benchmarks.",
+      "To model uncertainty across input ranges and generate a probability distribution of financial losses, including worst-case tail percentiles.",
+      "To replace all qualitative operational controls with automated software."
+    ],
+    "answer": 2,
+    "whyRight": "Monte Carlo simulation runs thousands of iterations across minimum/most-likely/maximum ranges, quantifying uncertainty and revealing both expected loss and severe tail-risk percentiles (e.g., 90th/95th).",
+    "whyWrong": [
+      "Probabilistic modeling estimates likelihood distributions, never deterministic attack dates.",
+      "Calibrated expert estimates and empirical data are essential inputs to valid Monte Carlo simulations.",
+      "Simulation is an analysis method, not a substitute for implementing security controls."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q41",
+    "domain": 2,
+    "topic": "SLE & ALE Calculation",
+    "q": "A core manufacturing control system has an Asset Value (AV) of $1,200,000. A targeted cyber sabotage scenario carries an Exposure Factor (EF) of 40% and an expected frequency of once every 4 years (ARO = 0.25). What is the Annualized Loss Expectancy (ALE)?",
+    "options": [
+      "$480,000",
+      "$120,000",
+      "$300,000",
+      "$1,920,000"
+    ],
+    "answer": 1,
+    "whyRight": "SLE = AV x EF = $1,200,000 x 0.40 = $480,000. ALE = SLE x ARO = $480,000 x 0.25 = $120,000 per year.",
+    "whyWrong": [
+      "$480,000 is the Single Loss Expectancy (SLE) before annualizing by the 0.25 ARO.",
+      "$300,000 multiplies AV by ARO ($1,200,000 x 0.25) while omitting the 40% Exposure Factor.",
+      "$1,920,000 mistakenly multiplies SLE by 4 instead of multiplying by 0.25 (once per 4 years)."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q42",
+    "domain": 2,
+    "topic": "Safeguard Value Calculation",
+    "q": "An e-commerce platform faces a baseline ALE of $450,000 from automated credential-stuffing fraud. A proposed adaptive MFA and bot-management solution lowers the ALE to $90,000 and costs $110,000 per year to license and operate. What is the net annual value of this safeguard?",
+    "options": [
+      "$360,000",
+      "$340,000",
+      "$20,000",
+      "$250,000"
+    ],
+    "answer": 3,
+    "whyRight": "Safeguard Value = ALE_before - ALE_after - Annual Control Cost = $450,000 - $90,000 - $110,000 = $250,000 net annual benefit.",
+    "whyWrong": [
+      "$360,000 is only the gross risk reduction ($450,000 - $90,000) before deducting the $110,000 annual control cost.",
+      "$340,000 subtracts control cost from ALE_before while ignoring the $90,000 residual ALE.",
+      "$20,000 incorrectly subtracts ALE_after from the annual control cost."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q43",
+    "domain": 2,
+    "topic": "Comparing Safeguard Options",
+    "q": "A data exfiltration risk has a baseline ALE of $300,000. Three mutually exclusive controls all bring residual risk within tolerance: Option X reduces ALE to $120,000 at $100,000/year; Option Y reduces ALE to $60,000 at $140,000/year; Option Z reduces ALE to $15,000 at $270,000/year. Which option delivers the HIGHEST net annual safeguard value?",
+    "options": [
+      "Option Y, yielding a net annual safeguard value of $100,000.",
+      "Option Z, because it achieves the lowest residual ALE of $15,000.",
+      "Option X, because it requires the lowest annual operating outlay of $100,000.",
+      "None of the options, because each leaves non-zero residual risk."
+    ],
+    "answer": 0,
+    "whyRight": "Safeguard Values are: Option X = ($300k - $120k) - $100k = $80k; Option Y = ($300k - $60k) - $140k = $100k; Option Z = ($300k - $15k) - $270k = $15k. Option Y maximizes net economic value while meeting tolerance.",
+    "whyWrong": [
+      "Option Z suffers from diminishing returns, spending $270,000 to achieve only $15,000 in net value.",
+      "Option X costs less upfront but yields $20,000 less net annual benefit than Option Y.",
+      "Zero residual risk is neither required nor cost-effective once risk falls within approved tolerance."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q44",
+    "domain": 2,
+    "topic": "Multi-Event ARO & Cost Cap",
+    "q": "A regional dispatch server is valued at $80,000. A recurring DDoS threat causes a 15% Exposure Factor per outage and occurs 3 times per year (ARO = 3). Based strictly on quantitative cost-benefit principles, what is the MAXIMUM annual budget justified for a control that completely eliminates this DDoS exposure?",
+    "options": [
+      "$12,000",
+      "$80,000",
+      "$36,000",
+      "$240,000"
+    ],
+    "answer": 2,
+    "whyRight": "SLE = $80,000 x 0.15 = $12,000. ALE = $12,000 x 3 = $36,000. Annual control spending should not exceed the $36,000 annualized loss it prevents.",
+    "whyWrong": [
+      "$12,000 is the Single Loss Expectancy for one incident, ignoring that it occurs 3 times per year.",
+      "$80,000 is the total Asset Value, which exceeds the annualized DDoS loss exposure.",
+      "$240,000 multiplies total Asset Value by 3 while ignoring the 15% Exposure Factor."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q45",
+    "domain": 2,
+    "topic": "Negative Safeguard Value",
+    "q": "An ERP database valued at $500,000 faces a ransomware threat with a 50% Exposure Factor and an ARO of 0.20 (once every 5 years). A proposed control package costing $35,000 annually reduces the Exposure Factor to 20% while ARO stays at 0.20. What is the net annual safeguard value of this proposal?",
+    "options": [
+      "+$30,000",
+      "-$5,000",
+      "+$15,000",
+      "-$15,000"
+    ],
+    "answer": 1,
+    "whyRight": "ALE_before = ($500,000 x 0.50) x 0.20 = $50,000. ALE_after = ($500,000 x 0.20) x 0.20 = $20,000. Safeguard Value = $50,000 - $20,000 - $35,000 = -$5,000, showing the control costs more than the risk it reduces.",
+    "whyWrong": [
+      "+$30,000 is the gross annual risk reduction before subtracting the $35,000 annual control cost.",
+      "+$15,000 subtracts the $35,000 control cost from ALE_before ($50,000) while ignoring the $20,000 residual ALE.",
+      "-$15,000 subtracts control cost from ALE_after ($20,000 - $35,000) instead of using the risk reduction delta."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q46",
+    "domain": 2,
+    "topic": "Risk Capacity vs Appetite",
+    "q": "A fast-growing fintech firm plans to launch a high-margin digital lending service. How does the organization's 'risk capacity' relate to leadership's 'risk appetite'?",
+    "options": [
+      "Risk capacity must always be set lower than risk appetite to encourage aggressive market growth.",
+      "Risk capacity is defined by the CISO based on the maximum throughput of security appliances.",
+      "Risk appetite may safely exceed risk capacity whenever a business unit purchases cyber insurance.",
+      "Risk capacity is the absolute maximum risk the enterprise can absorb without threatening survival, and risk appetite must remain within it."
+    ],
+    "answer": 3,
+    "whyRight": "Risk capacity represents the hard financial and operational ceiling an organization can bear before insolvency or existential failure; senior leadership's risk appetite must stay below capacity.",
+    "whyWrong": [
+      "Appetite cannot rationally exceed capacity; setting capacity below appetite invites existential failure.",
+      "Risk capacity is an enterprise financial and strategic boundary set at board/executive level, not an IT metric.",
+      "Insurance transfers specific financial losses under policy limits but does not expand survival capacity against catastrophic operational or regulatory collapse."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q47",
+    "domain": 2,
+    "topic": "Enterprise Risk Criteria",
+    "q": "During a quarterly review, the Information Security Manager discovers that Division A defines 'High' financial risk as losses above $50,000 while Division B defines 'High' as losses above $5 million. What is the BEST corrective action?",
+    "options": [
+      "Partner with senior leadership and the Risk Committee to establish standardized, enterprise-approved risk criteria and thresholds.",
+      "Unilaterally impose the $50,000 threshold across all divisions without executive consultation.",
+      "Preserve the separate definitions permanently so each division retains full reporting autonomy.",
+      "Delegate threshold standardization to the external financial statement auditor."
+    ],
+    "answer": 0,
+    "whyRight": "Consistent enterprise risk criteria approved by senior leadership are essential so risks can be compared, aggregated, and prioritized accurately across divisions.",
+    "whyWrong": [
+      "InfoSec advises and facilitates, but senior management must approve enterprise risk criteria and appetite.",
+      "Incompatible thresholds make enterprise-wide risk aggregation and capital allocation meaningless.",
+      "External auditors evaluate assurance independently and must not set management's risk criteria."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q48",
+    "domain": 2,
+    "topic": "Risk Tolerance Breach",
+    "q": "A bank establishes a risk appetite of 99.95% availability for its core payments ledger, with a defined risk tolerance band down to 99.90%. Last quarter, availability fell to 99.82%. What should this breach PRIMARILY trigger?",
+    "options": [
+      "Quietly lowering the risk appetite target to 99.80% so the metric appears green next quarter.",
+      "Formal escalation to senior management and risk owners to initiate corrective risk treatment or executive review.",
+      "Immediate termination of the database operations staff without root-cause analysis.",
+      "No governance action, because availability remained above 99%."
+    ],
+    "answer": 1,
+    "whyRight": "Risk tolerance boundaries exist specifically to trigger timely escalation and management action whenever operational performance drifts outside acceptable variance.",
+    "whyWrong": [
+      "Moving governance targets simply to hide poor performance defeats risk oversight.",
+      "Punitive firing before root-cause and systemic risk review harms resilience and reporting culture.",
+      "Performance below the approved 99.90% tolerance threshold is a formal breach regardless of exceeding 99%."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q49",
+    "domain": 2,
+    "topic": "Contextual Risk Appetite",
+    "q": "A conglomerate operates both a low-sensitivity consumer marketing innovation lab and a tightly regulated medical diagnostics subsidiary. How should risk appetite be structured across these two units?",
+    "options": [
+      "Enforce identical zero-tolerance security restrictions across both units to simplify administration.",
+      "Exempt the marketing lab entirely from enterprise information security governance.",
+      "Tailor unit-level risk appetite and tolerance bands to each business unit's mission, impact, and regulatory obligations within enterprise governance boundaries.",
+      "Allow the medical diagnostics unit to opt out of statutory health privacy rules when project deadlines are tight."
+    ],
+    "answer": 2,
+    "whyRight": "Risk appetite is not one-size-fits-all; mature enterprises calibrate risk appetite by business domain and regulatory exposure while staying aligned with board-level enterprise boundaries.",
+    "whyWrong": [
+      "Over-controlling an innovation lab stifles business agility and misallocates finite security budget.",
+      "No business unit should sit completely outside governance, as unmanaged labs can still cause brand damage or lateral network compromise.",
+      "No risk owner has authority to accept non-compliance with mandatory statutory laws."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q50",
+    "domain": 2,
+    "topic": "Pre-Assessment Risk Criteria",
+    "q": "Why is defining formal risk criteria (impact scales, likelihood bands, and acceptance thresholds) MOST critical BEFORE executing an enterprise-wide risk assessment?",
+    "options": [
+      "It is a mandatory technical prerequisite before vulnerability scanners can execute network discovery.",
+      "It removes the need to interview business unit leaders during the assessment.",
+      "It guarantees that every identified risk will score below the organization's risk tolerance.",
+      "It establishes objective, consistent scoring standards aligned with leadership's risk appetite so results support defensible treatment decisions."
+    ],
+    "answer": 3,
+    "whyRight": "Pre-approved risk criteria prevent shifting goalposts, ensure repeatable cross-unit evaluations, and tie risk ratings directly to executive decision thresholds.",
+    "whyWrong": [
+      "Technical scanners run independently of governance criteria, though their findings require criteria to contextualize.",
+      "Business leaders must still participate to validate asset criticality and operational impact.",
+      "Criteria measure risk objectively; they do not guarantee risks will be low."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q51",
+    "domain": 2,
+    "topic": "Secondary Risk Introduction",
+    "q": "To prevent unauthorized copying of patient files to USB drives, a hospital deploys an aggressive endpoint DLP agent that unexpectedly causes frequent system crashes on emergency room charting workstations. What type of risk has this control introduced?",
+    "options": [
+      "Secondary risk.",
+      "Inherent risk.",
+      "Transferred risk.",
+      "Risk capacity."
+    ],
+    "answer": 0,
+    "whyRight": "Secondary risk is a new risk created directly as an unintended consequence of implementing a risk response or control—here, availability and patient-safety risk caused by the DLP agent.",
+    "whyWrong": [
+      "Inherent risk is the raw exposure existing before controls are applied.",
+      "Transferred risk is financial exposure shifted to a third party such as an insurer.",
+      "Risk capacity is the maximum aggregate risk an enterprise can absorb."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q52",
+    "domain": 2,
+    "topic": "Evaluating Control Side Effects",
+    "q": "Before implementing a proposed rule requiring 20-character passwords that expire every 14 days to curb credential compromise, which secondary risk should the Information Security Manager MOST carefully evaluate?",
+    "options": [
+      "Increased bandwidth saturation across external internet transit links.",
+      "Complete elimination of inherent risk across identity databases.",
+      "Predictable password reuse patterns, written sticky notes, and higher help-desk social engineering volume that weaken net security.",
+      "Violation of hardware asset depreciation accounting standards."
+    ],
+    "answer": 2,
+    "whyRight": "Overly burdensome controls frequently induce user workarounds and operational strain—classic secondary risks that can make the overall security posture worse than before.",
+    "whyWrong": [
+      "Password complexity rules do not materially saturate external network bandwidth.",
+      "No control eliminates inherent risk; controls only reduce residual risk.",
+      "Password policy has no bearing on financial asset depreciation accounting."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q53",
+    "domain": 2,
+    "topic": "Cross-Unit Risk Aggregation",
+    "q": "Three separate business units each formally accept a 'Low' risk from using the same unmaintained open-source logging library in their customer portals because each unit's standalone exposure falls within local tolerance. Why should the Information Security Manager escalate this situation?",
+    "options": [
+      "Enterprise governance forbids business units from ever using open-source software.",
+      "Local business unit owners have no authority to evaluate low-impact risks.",
+      "Aggregating independent risks automatically reduces overall likelihood through statistical diversification.",
+      "Risk aggregation—individually acceptable risks sharing a common vulnerability can combine into a severe enterprise-wide exposure exceeding corporate risk appetite."
+    ],
+    "answer": 3,
+    "whyRight": "When multiple divisions share a common flawed component, a single exploit can compromise all three simultaneously, creating aggregated enterprise impact far above any single unit's local tolerance.",
+    "whyWrong": [
+      "Open-source software is widely used under proper governance and vulnerability management.",
+      "Local owners can assess local risks, provided enterprise oversight monitors cumulative cross-unit aggregation.",
+      "Shared dependencies correlate losses rather than diversifying them, increasing catastrophic aggregate impact."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q54",
+    "domain": 2,
+    "topic": "Residual Risk Drift",
+    "q": "One year after a business owner formally accepted a low residual risk for a cloud data warehouse—contingent on quarterly privileged access reviews—an internal audit reveals the reviews were never executed and admin roles have tripled. How has the risk posture changed?",
+    "options": [
+      "The original sign-off permanently covers the expanded exposure without further review.",
+      "Actual residual risk has drifted upward toward inherent risk due to control failure, requiring reassessment and re-escalation to the risk owner.",
+      "Inherent risk has increased even though the underlying data and business process remain unchanged.",
+      "Secondary risk has replaced the need for privileged access management."
+    ],
+    "answer": 1,
+    "whyRight": "Residual risk depends on controls operating effectively; when key mitigating controls fail, current residual risk rises back toward inherent levels and the original acceptance is no longer valid.",
+    "whyWrong": [
+      "Risk acceptances are time-bound and conditional upon stated controls remaining effective.",
+      "Inherent risk reflects exposure without controls; control failure affects residual risk, not inherent risk.",
+      "Failed access reviews represent control degradation, not a secondary risk that removes the need for IAM."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q55",
+    "domain": 2,
+    "topic": "Concentration & Aggregation Risk",
+    "q": "Five autonomous regional divisions independently migrate their mission-critical payroll, ERP, CRM, and billing workloads into the exact same single cloud availability zone without enterprise coordination. Which risk condition does this BEST exemplify?",
+    "options": [
+      "Risk aggregation and concentration risk creating an enterprise single point of failure exceeding any single division's standalone assessment.",
+      "Risk avoidance achieved through standardized cloud infrastructure.",
+      "Secondary risk caused by overly restrictive service-level agreements.",
+      "Qualitative estimation bias arising from the Delphi method."
+    ],
+    "answer": 0,
+    "whyRight": "Uncoordinated shared dependency on one availability zone concentrates exposure so a single regional cloud outage disrupts all five divisions simultaneously—a classic risk aggregation failure.",
+    "whyWrong": [
+      "Migrating workloads to a single cloud zone concentrates operational risk rather than avoiding it.",
+      "Restrictive SLAs did not cause the single-zone concentration; lack of enterprise risk aggregation oversight did.",
+      "This is an architectural concentration/aggregation issue, not a workshop consensus bias."
+    ],
+    "source": "seed"
+  }
+]

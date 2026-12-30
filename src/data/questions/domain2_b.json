@@ -1,0 +1,902 @@
+[
+  {
+    "id": "d2q56",
+    "domain": 2,
+    "topic": "Cost-Effective Control Selection",
+    "q": "A quantitative risk analysis shows that an e-commerce fraud scenario carries an Annualized Loss Expectancy (ALE) of $85,000. The engineering team proposes a dedicated behavioral analytics platform costing $190,000 annually to fully eliminate the exposure, while a $20,000 rule-based adjustment would cut the ALE to $25,000—well within the business unit's risk tolerance. What is the BEST course of action for the information security manager?",
+    "options": [
+      "Deploy the $190,000 behavioral analytics platform to eliminate the fraud risk completely.",
+      "Escalate to the board of directors to increase the security budget to cover the advanced platform.",
+      "Recommend the $20,000 rule-based adjustment and obtain risk owner acceptance for the remaining residual risk.",
+      "Accept the full $85,000 exposure without implementing any controls to preserve IT capital."
+    ],
+    "answer": 2,
+    "whyRight": "Risk mitigation must be cost-effective: the $20,000 control reduces ALE by $60,000 (positive return on security investment) and brings residual risk ($25,000) within risk tolerance, where formal risk acceptance is appropriate.",
+    "whyWrong": [
+      "Spending $190,000 annually to prevent an $85,000 annual loss violates cost-benefit principles and wastes enterprise resources.",
+      "Requesting additional board funding for a negative-ROI control fails to align security investments with business value.",
+      "Accepting the unmitigated $85,000 loss ignores an inexpensive, high-ROI control that significantly lowers exposure."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q57",
+    "domain": 2,
+    "topic": "Risk Avoidance Strategy",
+    "q": "A regional fintech firm plans to expand into a high-risk jurisdiction where mandatory local encryption backdoors conflict with the firm's home-country privacy regulations. Even with maximum technical safeguards, legal and compliance assessments conclude that residual exposure would remain far above corporate risk tolerance. Which risk treatment option is MOST appropriate?",
+    "options": [
+      "Avoid the risk by recommending that senior management not enter the market under current conditions.",
+      "Transfer the risk by purchasing a higher-limit cyber and regulatory liability insurance policy.",
+      "Mitigate the risk by deploying hardware security modules (HSMs) in both jurisdictions.",
+      "Accept the risk temporarily and re-evaluate after twelve months of local operations."
+    ],
+    "answer": 0,
+    "whyRight": "When residual risk remains above the organization's risk tolerance after evaluating all feasible controls—especially involving irreconcilable regulatory conflicts—risk avoidance (terminating or declining the activity) is the appropriate treatment.",
+    "whyWrong": [
+      "Regulatory penalties for intentional noncompliance are generally uninsurable, and legal accountability cannot be transferred.",
+      "Technical controls like HSMs cannot resolve a legal mandate requiring encryption backdoors.",
+      "Accepting a risk that materially exceeds corporate risk tolerance exposes the enterprise to severe, unmanaged regulatory harm."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q58",
+    "domain": 2,
+    "topic": "Risk Treatment Comparison",
+    "q": "During a risk treatment workshop, an information security manager evaluates four competing control packages designed to protect a customer billing portal. Which criterion should carry the MOST weight when recommending a control package to executive leadership?",
+    "options": [
+      "Whether the control package leverages the newest automated threat-detection technology available.",
+      "Whether the control package achieves the lowest theoretical residual risk regardless of operational friction.",
+      "Whether the control package eliminates the need for ongoing monitoring and periodic reassessment.",
+      "Whether the control package reduces residual risk to an acceptable level at a cost proportionate to business value."
+    ],
+    "answer": 3,
+    "whyRight": "Effective risk treatment balances risk reduction against total cost of ownership and business enablement, ensuring residual risk falls within appetite without disproportionate expense.",
+    "whyWrong": [
+      "Technology novelty does not guarantee effective risk reduction or alignment with organizational risk appetite.",
+      "Pursuing the lowest theoretical residual risk regardless of cost or friction leads to over-control and impaired business operations.",
+      "No control package eliminates the need for continuous monitoring, as threats, assets, and business processes evolve."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q59",
+    "domain": 2,
+    "topic": "Residual Risk Validation",
+    "q": "An IT operations team finishes implementing network micro-segmentation and privileged access management to address a high-rated ransomware risk on a manufacturing network. Before closing the risk treatment plan, what must the information security manager do FIRST?",
+    "options": [
+      "Remove the ransomware scenario from the enterprise risk register since controls are now operational.",
+      "Reassess the residual risk and verify with the risk owner that it now sits within established risk tolerance.",
+      "Update the cyber insurance carrier to request an immediate mid-term premium reduction.",
+      "Initiate a full red-team exercise across all corporate and plant networks."
+    ],
+    "answer": 1,
+    "whyRight": "Implementing controls modifies risk but rarely eliminates it; the manager must measure residual risk and confirm it meets risk tolerance with the accountable risk owner before closing treatment.",
+    "whyWrong": [
+      "Treated risks remain in the risk register to track residual exposure and ongoing control effectiveness, rather than being deleted.",
+      "Seeking an insurance discount is premature before verifying that implemented controls actually achieved the intended risk reduction.",
+      "A full red-team exercise across all networks is an excessive and poorly scoped prerequisite to validating a specific treatment plan."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q60",
+    "domain": 2,
+    "topic": "Secondary Risk Assessment",
+    "q": "To mitigate unauthorized data exfiltration, an organization plans to enforce full-disk and database-level encryption with automated key rotation every 24 hours across its core logistics platform. What is the MOST important factor the information security manager must evaluate before approving this treatment?",
+    "options": [
+      "Whether competitors in the logistics industry use the same key-rotation cadence.",
+      "Whether the security operations center has enough storage for additional encryption logs.",
+      "Whether aggressive automated key rotation introduces secondary availability or data-recovery risks.",
+      "Whether the encryption algorithm supports hardware acceleration on employee laptops."
+    ],
+    "answer": 2,
+    "whyRight": "Risk treatments can introduce secondary risks—here, frequent automated key rotation could cause system outages or unrecoverable data if key management fails, requiring assessment prior to deployment.",
+    "whyWrong": [
+      "Peer benchmarks do not substitute for evaluating the specific operational risks introduced to the organization's own platform.",
+      "Log storage sizing is a minor operational detail compared to the risk of rendering core logistics data unavailable.",
+      "Endpoint laptop acceleration is irrelevant to the primary risk of automated key rotation on a centralized logistics database."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q61",
+    "domain": 2,
+    "topic": "Uninsurable Cyber Risks",
+    "q": "After purchasing a $50 million cyber liability policy, a retail chain's CFO proposes deferring planned investments in customer payment-data protection controls, arguing that the policy transfers the breach risk. What is the BEST argument the information security manager should present to the CFO?",
+    "options": [
+      "Cyber insurance policies never cover forensic investigation or breach notification expenses.",
+      "Insurance transfers only partial financial loss and cannot transfer regulatory accountability, customer trust erosion, or reputational harm.",
+      "Payment card standards prohibit organizations from holding cyber insurance while processing cardholder data.",
+      "Insurance underwriters will automatically audit and remediate the retail chain's technical vulnerabilities."
+    ],
+    "answer": 1,
+    "whyRight": "Risk transfer through cyber insurance offsets defined financial impacts, but the organization retains legal/regulatory accountability, operational disruption, and long-term reputational damage.",
+    "whyWrong": [
+      "Most cyber insurance policies explicitly cover incident response, forensics, and breach notification costs subject to limits.",
+      "Payment frameworks such as PCI DSS do not prohibit cyber insurance; they simply do not accept it as a substitute for required controls.",
+      "Underwriters assess risk posture for pricing and eligibility, but they do not remediate an insured organization's controls."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q62",
+    "domain": 2,
+    "topic": "Cyber Insurance Warranties",
+    "q": "During a post-renewal review, an information security manager discovers that the company's cyber insurance application attested that multifactor authentication (MFA) is enforced on 100% of remote access and privileged accounts, yet a legacy administrative gateway still uses passwords alone. What should the information security manager do FIRST?",
+    "options": [
+      "Wait until the next annual renewal questionnaire to update the MFA attestation accurately.",
+      "Keep the finding internal to IT security until the legacy gateway is retired next year.",
+      "Cancel the cyber insurance policy immediately to avoid allegations of misrepresentation.",
+      "Assess the exposure, escalate to legal and risk management regarding policy warranty impact, and prioritize remediating or isolating the gateway."
+    ],
+    "answer": 3,
+    "whyRight": "Inaccurate security attestations or breached control warranties can void cyber insurance coverage during a claim; prompt escalation to legal/risk and rapid remediation protect insurability and reduce exposure.",
+    "whyWrong": [
+      "Waiting until renewal leaves the organization exposed to claim denial if an incident occurs in the interim.",
+      "Concealing a material gap in an insurance warranty creates severe financial and governance liability for executive leadership.",
+      "Unilaterally cancelling coverage removes financial protection entirely rather than working with legal and brokers to remediate and maintain valid coverage."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q63",
+    "domain": 2,
+    "topic": "Cyber Insurance Exclusions",
+    "q": "A global pharmaceutical company relies heavily on cyber insurance as part of its risk transfer strategy for ransomware and cloud outages. Which review activity provides the GREATEST assurance that coverage matches the enterprise's top risk scenarios?",
+    "options": [
+      "Mapping policy exclusions, sub-limits, waiting periods, and war or systemic-outage clauses against the enterprise's critical risk scenarios.",
+      "Verifying that the total aggregate policy limit exceeds the previous year's IT operating budget.",
+      "Confirming that the insurance broker holds an ISO 27001 certification for its internal network.",
+      "Comparing the annual premium per employee against published industry averages."
+    ],
+    "answer": 0,
+    "whyRight": "Exclusions (such as state-sponsored/war clauses or systemic cloud failures), sub-limits (e.g., for extortion), and business-interruption waiting periods determine whether insurance actually pays out for top enterprise risks.",
+    "whyWrong": [
+      "IT operating budget is an arbitrary benchmark that does not reflect actual catastrophic loss exposure or sub-limit gaps.",
+      "A broker's internal security certification provides no assurance regarding the substantive terms or exclusions of the insurance contract.",
+      "Premium benchmarking measures pricing competitiveness, not whether policy coverage aligns with critical risk scenarios."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q64",
+    "domain": 2,
+    "topic": "Self-Insured Retention Alignment",
+    "q": "To reduce annual cyber insurance premiums by 25%, a procurement team proposes raising the policy's self-insured retention (deductible) from $250,000 to $5 million. What is the PRIMARY governance concern the information security manager should raise?",
+    "options": [
+      "Higher retentions prevent the organization from using external incident response retainers.",
+      "Increasing the retention automatically lowers the organization's inherent cyber risk score.",
+      "The proposed retention may exceed the organization's risk appetite and available liquidity to absorb frequent or mid-sized incidents.",
+      "Raising the deductible eliminates the need to maintain baseline preventive controls."
+    ],
+    "answer": 2,
+    "whyRight": "Self-insured retention represents risk the organization retains directly; it must align with enterprise financial risk capacity and appetite so mid-sized losses do not cause severe financial strain.",
+    "whyWrong": [
+      "Organizations can still engage pre-approved incident response firms regardless of retention size, though expenses below the retention are paid out-of-pocket.",
+      "Changing an insurance deductible shifts financial risk retention; it does not alter inherent likelihood or impact.",
+      "A higher retention actually increases the organization's financial incentive to maintain strong preventive controls."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q65",
+    "domain": 2,
+    "topic": "Insurability and Risk Posture",
+    "q": "Ahead of cyber insurance renewal, an underwriter warns that the enterprise's premium will double unless immutable offline backups and endpoint detection and response (EDR) are deployed across core servers. How should the information security manager frame this requirement to senior management?",
+    "options": [
+      "As an arbitrary insurer expense that should be avoided by self-insuring all cyber losses.",
+      "As a dual-value investment that both reduces ransomware business-impact risk and preserves cost-effective risk transfer capacity.",
+      "As a technical compliance mandate that supersedes the organization's internal risk management framework.",
+      "As a reason to conceal server inventory counts during the next underwriting cycle."
+    ],
+    "answer": 1,
+    "whyRight": "Framing underwriting controls around both direct risk reduction (resilience against ransomware) and favorable risk transfer economics aligns security decisions with business value.",
+    "whyWrong": [
+      "Full self-insurance without evaluating catastrophe capacity could expose the firm to existential financial loss.",
+      "Underwriter requirements inform risk treatment decisions, but they do not replace the organization's own governance and risk framework.",
+      "Misrepresenting asset scope to an insurer constitutes material misrepresentation and risks policy rescission."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q66",
+    "domain": 2,
+    "topic": "Risk Owner Accountability",
+    "q": "A sales director wants to launch a promotional microsite two weeks early without remediating two medium-severity authentication weaknesses, and asks the information security manager to sign off on the risk acceptance form so the project can go live. What should the information security manager do?",
+    "options": [
+      "Sign the risk acceptance form because the security manager owns all information security risks.",
+      "Block the launch indefinitely until every finding is remediated regardless of business impact.",
+      "Have the lead software developer sign the risk acceptance form since engineering built the site.",
+      "Advise that the accountable business risk owner must formally accept the risk after reviewing the documented impact and compensating controls."
+    ],
+    "answer": 3,
+    "whyRight": "The information security manager advises on risk and controls, but accountability for accepting business risk resides with the designated business risk owner (e.g., the sales executive or authorized governance body).",
+    "whyWrong": [
+      "Security managers facilitate risk management and advise leadership; they should not unilaterally accept business risks on behalf of business units.",
+      "Unilateral blocking without business-aligned risk governance ignores valid risk acceptance mechanisms for medium-level exposures.",
+      "Developers are technical custodians/implementers, not accountable business risk owners with authority to accept enterprise risk."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q67",
+    "domain": 2,
+    "topic": "Risk Acceptance Escalation",
+    "q": "A regional plant manager signs a risk exception accepting an unpatched critical remote-code-execution vulnerability on an internet-facing scheduling server because patching would delay a quarterly shipment. The resulting residual risk exceeds corporate risk tolerance. What is the information security manager's BEST next step?",
+    "options": [
+      "Escalate the proposed risk acceptance to senior management or the enterprise risk committee for a binding decision.",
+      "File the signed exception in the risk register since a business manager has formally accepted the risk.",
+      "Patch the server immediately during production hours without notifying the plant manager.",
+      "Downgrade the vulnerability's severity rating so that it falls within the plant manager's approval threshold."
+    ],
+    "answer": 0,
+    "whyRight": "When residual risk exceeds enterprise risk tolerance or a local manager's delegated authority, the security manager must escalate to executive leadership or the risk committee.",
+    "whyWrong": [
+      "A local manager cannot validly accept risk that exceeds their delegated authority or breaches enterprise-wide risk tolerance.",
+      "Patching a production scheduling server without authorization could trigger an unplanned outage and bypass change governance.",
+      "Manipulating risk ratings to fit approval thresholds undermines risk transparency and governance integrity."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q68",
+    "domain": 2,
+    "topic": "Compensating Controls Design",
+    "q": "A hospital relies on a specialized medical imaging system whose vendor no longer issues operating system security patches, and replacement will take 18 months. What should the information security manager do FIRST to manage this exposure?",
+    "options": [
+      "Decommission the imaging system immediately to eliminate the unpatched vulnerability.",
+      "Purchase an extended vulnerability-scanning license to scan the imaging system daily.",
+      "Assess the specific risk exposure and design compensating controls—such as strict network isolation and access restrictions—to reduce residual risk within tolerance.",
+      "Grant a permanent policy exemption since the vendor no longer supports the platform."
+    ],
+    "answer": 2,
+    "whyRight": "When primary controls (patching) are infeasible due to business or clinical dependencies, assessing risk and applying compensating controls (segmentation, allow-listing, monitoring) reduces residual risk before formal time-bound exception approval.",
+    "whyWrong": [
+      "Immediate decommissioning would disrupt critical patient care and cause unacceptable clinical and business harm.",
+      "Daily active scanning on legacy medical equipment can destabilize operations and only detects known issues without reducing exploitability.",
+      "Permanent exemptions violate risk governance; exceptions must be time-bound and paired with compensating controls and a remediation/replacement roadmap."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q69",
+    "domain": 2,
+    "topic": "Time-Bound Exception Governance",
+    "q": "An internal audit reveals that 40% of approved security policy exceptions have remained active for more than three years without re-approval. What is the PRIMARY risk created by open-ended risk exceptions?",
+    "options": [
+      "Exception documentation consumes excessive storage in the governance, risk, and compliance (GRC) platform.",
+      "Changes in threat activity, asset criticality, or compensating control effectiveness may silently push previously accepted risks beyond current risk tolerance.",
+      "Business owners will request fewer exceptions if expiration dates are removed.",
+      "Security analysts will spend too much time performing vulnerability scans on excepted systems."
+    ],
+    "answer": 1,
+    "whyRight": "Risk is dynamic; without time-bound expiration and periodic re-evaluation, accepted risks can silently escalate past organizational tolerance as threats evolve or compensating controls degrade.",
+    "whyWrong": [
+      "GRC storage utilization is an administrative triviality unrelated to enterprise risk exposure.",
+      "Removing expiration dates encourages complacency rather than prudent risk reduction.",
+      "The core governance failure is unmanaged exposure drift, not scanner workload."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q70",
+    "domain": 2,
+    "topic": "Risk Acceptance Documentation",
+    "q": "During a regulatory examination, an inspector questions why a bank allowed a legacy wire-transfer interface to operate without dual-control encryption for six months. Which artifact provides the STRONGEST governance evidence that the risk was responsibly managed?",
+    "options": [
+      "An email thread in which an IT administrator acknowledged the encryption gap during a weekly stand-up.",
+      "A vulnerability scan report showing the missing encryption control was flagged as medium severity.",
+      "A vendor brochure confirming that the replacement wire-transfer module will support modern encryption.",
+      "A formal risk acceptance record detailing business justification, risk analysis, verified compensating controls, authorized risk owner sign-off, and an expiration date."
+    ],
+    "answer": 3,
+    "whyRight": "Defensible risk acceptance requires formal documentation of the risk assessment, business rationale, validated compensating controls, appropriate executive sign-off, and a time-bound review/remediation date.",
+    "whyWrong": [
+      "An informal IT email shows awareness of a gap but lacks risk analysis, compensating controls, or accountable business approval.",
+      "A raw scan report documents a technical weakness without demonstrating risk governance or mitigation.",
+      "A future vendor product brochure does not justify or govern six months of interim production risk exposure."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q71",
+    "domain": 2,
+    "topic": "Risk Register Review Triggers",
+    "q": "An enterprise conducts its formal information risk assessment annually every October. In March, the company acquires a European logistics subsidiary with a heavily customized ERP environment and distinct privacy obligations. What should the information security manager do regarding the enterprise risk register?",
+    "options": [
+      "Trigger an immediate, targeted risk assessment and update the enterprise risk register to reflect the newly inherited risks.",
+      "Wait until the scheduled October review cycle to incorporate the subsidiary so methodology stays consistent.",
+      "Copy the subsidiary's legacy risk register verbatim into the corporate register without re-scoring.",
+      "Defer risk register updates until the acquired ERP is fully migrated into the parent company's data center."
+    ],
+    "answer": 0,
+    "whyRight": "Major business or architectural changes—such as mergers and acquisitions—are mandatory triggers for out-of-cycle risk assessments and risk register updates so leadership has timely visibility into inherited exposures.",
+    "whyWrong": [
+      "Waiting seven months leaves significant inherited compliance, operational, and cyber risks unmanaged during the critical post-merger window.",
+      "Copying scores verbatim without normalizing them against the parent enterprise's risk criteria and appetite distorts prioritization.",
+      "Delaying risk tracking until migration completes ignores substantial integration and transitional risks."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q72",
+    "domain": 2,
+    "topic": "Risk Register Governance",
+    "q": "A newly hired information security manager inherits an information risk register containing 230 entries described strictly as technical flaws (e.g., 'TLS 1.1 enabled' or 'missing WAF rule'), with no named owners, business impact statements, or target remediation dates. What is the MOST important enhancement to make the register effective for governance?",
+    "options": [
+      "Export the register into a real-time SIEM dashboard for 24/7 SOC monitoring.",
+      "Delete all entries rated low or medium so the list becomes shorter for management review.",
+      "Reframe entries as business-relevant risk scenarios with accountable risk owners, risk ratings, treatment plans, and review milestones.",
+      "Assign the information security manager as the sole owner of all 230 entries to centralize accountability."
+    ],
+    "answer": 2,
+    "whyRight": "An effective risk register translates technical exposures into business risk scenarios tied to accountable business risk owners, treatment decisions, residual risk status, and tracking dates.",
+    "whyWrong": [
+      "Pushing raw register entries to a SIEM conflates strategic risk governance with operational security event monitoring.",
+      "Arbitrarily deleting low/medium items removes visibility into aggregated risk and breaks auditability.",
+      "Centralizing all ownership under the security manager removes business accountability and prevents appropriate risk-reward decisions."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q73",
+    "domain": 2,
+    "topic": "ERM Taxonomy Alignment",
+    "q": "A conglomerate's information security team scores risks on a 1-to-10 technical criticality scale, while the corporate Enterprise Risk Management (ERM) function uses a 5x5 financial-and-operational impact matrix. Executive leadership struggles to compare cyber risks against supply-chain and credit risks during budgeting. What is the BEST resolution?",
+    "options": [
+      "Align the information security risk taxonomy and scoring criteria with the corporate ERM framework.",
+      "Train the board of directors to interpret the 1-to-10 technical security scale alongside the ERM matrix.",
+      "Maintain completely separate reporting streams so technical nuance is not lost in financial translations.",
+      "Replace the corporate ERM matrix with CVSS-based scoring across all business units."
+    ],
+    "answer": 0,
+    "whyRight": "Integrating information risk methodology and scoring with corporate ERM provides a common risk language, enabling leadership to evaluate cyber risks alongside financial and operational risks for capital allocation.",
+    "whyWrong": [
+      "Forcing the board to translate incompatible scales impairs executive decision-making and obscures relative enterprise exposure.",
+      "Siloed reporting prevents holistic risk aggregation and weakens the business case for security funding.",
+      "CVSS measures technical vulnerability severity, not enterprise financial, strategic, or operational risk."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q74",
+    "domain": 2,
+    "topic": "Post-Incident Risk Register Updates",
+    "q": "An organization suffers a disruptive business email compromise (BEC) incident involving wire-transfer fraud, even though the enterprise risk register had rated social engineering fraud as 'Low Likelihood' based on annual awareness training. What is the MOST important risk management action during post-incident review?",
+    "options": [
+      "Double the length of the mandatory annual security awareness video for all employees.",
+      "Remove annual security awareness training from the control library because it failed to prevent the loss.",
+      "Restrict access to the risk register so auditors do not observe the inaccurate prior rating.",
+      "Recalibrate the risk register's likelihood, impact, and control-effectiveness ratings and evaluate stronger preventive controls such as out-of-band payment verification."
+    ],
+    "answer": 3,
+    "whyRight": "Incidents provide empirical evidence that prior likelihood or control-effectiveness assumptions were flawed; updating the risk register and strengthening treatment controls closes the feedback loop.",
+    "whyWrong": [
+      "Longer annual training alone rarely fixes systemic BEC control gaps and does not update flawed risk register assumptions.",
+      "Eliminating awareness training altogether removes a foundational administrative layer instead of supplementing it with stronger process controls.",
+      "Restricting transparency undermines governance, accountability, and continuous improvement."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q75",
+    "domain": 2,
+    "topic": "Risk Aggregation Governance",
+    "q": "Three separate business units each accept a 'Medium' risk involving delayed patching, shared service accounts, and lack of database activity monitoring—all affecting the same centralized customer identity database. Individually, each exception falls within local authority. What governance issue should the information security manager highlight?",
+    "options": [
+      "Each business unit must run its own separate risk register to avoid administrative overlap.",
+      "Risk aggregation across the shared asset creates a combined exposure that may exceed enterprise risk tolerance.",
+      "Medium-rated risks should never be eligible for formal risk acceptance.",
+      "Shared databases should be excluded from individual business-unit risk assessments."
+    ],
+    "answer": 1,
+    "whyRight": "Multiple individually acceptable risks converging on a single critical shared asset can compound into an unacceptable aggregated risk, requiring enterprise-level visibility and escalation.",
+    "whyWrong": [
+      "Fragmenting risk registers across business units worsens blind spots and hides cumulative exposure.",
+      "Medium risks can legitimately be accepted when within tolerance and properly governed; the issue here is cumulative aggregation.",
+      "Excluding shared infrastructure from assessments creates major visibility gaps rather than resolving aggregation."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q76",
+    "domain": 2,
+    "topic": "Leading vs Lagging KRIs",
+    "q": "An executive risk committee asks the information security manager for a leading Key Risk Indicator (KRI) that provides early warning of rising ransomware susceptibility BEFORE an attack occurs. Which metric is the BEST choice?",
+    "options": [
+      "Total financial losses paid from ransomware disruptions over the previous 12 months.",
+      "Number of confirmed ransomware incidents successfully contained during the last quarter.",
+      "Percentage of internet-facing and privileged servers with critical vulnerabilities past patching SLA alongside backup verification failure rates.",
+      "Average regulatory fine assessed per breached customer record in the industry."
+    ],
+    "answer": 2,
+    "whyRight": "Leading KRIs measure emerging exposure conditions (overdue critical patches on exposed/privileged assets and failing backup tests) that predict elevated likelihood or impact before a loss event materializes.",
+    "whyWrong": [
+      "Historical financial losses are a lagging indicator reflecting damage that has already occurred.",
+      "Past confirmed incidents measure realized events rather than forward-looking vulnerability trends.",
+      "Industry average regulatory fines are external benchmark data, not a leading indicator of internal ransomware susceptibility."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q77",
+    "domain": 2,
+    "topic": "KRI Thresholds and Escalation",
+    "q": "An enterprise defines a Key Risk Indicator (KRI) tracking the percentage of critical cloud storage buckets with overly permissive access policies. To ensure the KRI drives timely management action, how should its warning and critical thresholds be established?",
+    "options": [
+      "Set the threshold to 0% for every cloud resource regardless of data classification to maximize alertness.",
+      "Base thresholds solely on the prior month's average count so alerts remain infrequent.",
+      "Allow individual cloud engineers to adjust thresholds informally during sprint retrospectives.",
+      "Calibrate thresholds to organizational risk appetite and tolerance with pre-defined escalation paths triggered before tolerance is breached."
+    ],
+    "answer": 3,
+    "whyRight": "Effective KRI thresholds are anchored to risk appetite and tolerance, incorporating early-warning triggers that prompt corrective action before risk tolerance is exceeded.",
+    "whyWrong": [
+      "Setting zero-tolerance thresholds on non-sensitive assets generates alert fatigue and obscures true high-impact exposure.",
+      "Anchoring thresholds solely to historical averages normalizes an already unacceptable baseline risk posture.",
+      "Informal ad-hoc threshold changes by engineers undermine governance oversight and consistent risk reporting."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q78",
+    "domain": 2,
+    "topic": "KRI Selection Criteria",
+    "q": "When designing a suite of enterprise Key Risk Indicators (KRIs), an information security manager notices that technical teams propose 45 metrics simply because they can be auto-exported from existing security tools. What is the MOST important criterion for narrowing this list to an effective executive KRI set?",
+    "options": [
+      "Selecting the metrics that generate the highest daily volume of data points for statistical charts.",
+      "Selecting a focused set of reliable, repeatable metrics with strong predictive correlation to the enterprise's top strategic risks.",
+      "Selecting only metrics that currently show green status to preserve stakeholder confidence.",
+      "Selecting metrics that exclusively track perimeter firewall and intrusion prevention events."
+    ],
+    "answer": 1,
+    "whyRight": "High-value KRIs are concise, backed by trustworthy data, and strongly correlated with material enterprise risks so leadership can make proactive decisions without noise.",
+    "whyWrong": [
+      "High data volume does not equate to risk relevance and often overwhelms decision-makers.",
+      "Cherry-picking green metrics creates a dangerous 'watermelon' reporting illusion that hides real risk.",
+      "Focusing narrowly on perimeter network controls ignores identity, cloud, third-party, and business-process risks."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q79",
+    "domain": 2,
+    "topic": "Board Risk Reporting",
+    "q": "An information security manager is preparing the quarterly risk briefing for the Board Audit and Risk Committee. Which presentation format MOST effectively supports board-level oversight?",
+    "options": [
+      "A summary of top enterprise cyber risks mapped against risk appetite, directional KRI trends, financial/operational exposure, and remediation progress.",
+      "A detailed printout of all critical and high Common Vulnerabilities and Exposures (CVEs) discovered in the past 90 days.",
+      "A real-time feed of blocked intrusion attempts and malware signatures from the security operations center.",
+      "A technical architecture diagram showing firewall rulesets and VLAN segmentation across data centers."
+    ],
+    "answer": 0,
+    "whyRight": "Boards fulfill fiduciary oversight by evaluating enterprise risk trends relative to risk appetite, business impact, and strategic treatment status—not granular operational telemetry.",
+    "whyWrong": [
+      "Raw CVE lists lack business context and fail to inform strategic governance or resource allocation.",
+      "Blocked SOC alerts measure operational activity volume rather than residual enterprise risk posture.",
+      "Detailed network diagrams are engineering artifacts unsuitable for board-level risk decision-making."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q80",
+    "domain": 2,
+    "topic": "Distinguishing KRIs from KPIs",
+    "q": "During a risk governance review, an analyst submits '98% of employees completed annual security awareness training on time' as the primary Key Risk Indicator (KRI) for insider and phishing risk. Why should the information security manager challenge this classification?",
+    "options": [
+      "Training completion rates cannot be accurately tracked across enterprise HR platforms.",
+      "Awareness training is unrelated to human-factor security risks in modern organizations.",
+      "Training completion measures process compliance (a KPI), whereas a KRI should indicate actual rising risk exposure such as click rates among privileged users.",
+      "A metric above 95% automatically ceases to function as a governance indicator."
+    ],
+    "answer": 2,
+    "whyRight": "KPIs measure operational or process performance (training completion), while KRIs measure risk exposure and early-warning trends (e.g., high-risk user susceptibility to credential harvesting).",
+    "whyWrong": [
+      "Modern LMS and HR systems routinely track completion percentages accurately.",
+      "Security awareness is directly relevant to human-factor risk, even though completion alone does not measure behavioral risk exposure.",
+      "High percentage values do not disqualify a metric; the distinction depends on whether it measures process execution versus risk exposure."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q81",
+    "domain": 2,
+    "topic": "Third-Party Vendor Tiering",
+    "q": "A rapidly scaling healthcare insurer has onboarded over 600 third-party vendors, and its three-person risk team cannot perform deep security assessments on all of them each year. What should the information security manager do FIRST to establish a sustainable third-party risk management (TPRM) program?",
+    "options": [
+      "Classify and tier vendors based on business criticality, operational dependency, and data sensitivity to align due diligence depth with risk.",
+      "Send an identical 400-question security assessment to all 600 vendors and suspend anyone who fails to reply in 15 days.",
+      "Limit security reviews exclusively to vendors with annual contract values exceeding $1 million.",
+      "Accept each vendor's marketing security brochure in place of formal assessments to eliminate the backlog."
+    ],
+    "answer": 0,
+    "whyRight": "Risk-based vendor tiering ensures scarce assessment resources focus deeply on high-criticality and sensitive-data suppliers while applying proportionate controls to low-risk vendors.",
+    "whyWrong": [
+      "One-size-fits-all lengthy questionnaires overwhelm both the small risk team and low-risk suppliers while failing to prioritize critical exposures.",
+      "Contract spend is a poor proxy for risk—a low-cost SaaS tool or boutique IT contractor may hold highly sensitive protected health information.",
+      "Marketing brochures provide no independent assurance or contractual accountability."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q82",
+    "domain": 2,
+    "topic": "Fourth-Party Risk Governance",
+    "q": "A bank's Tier-1 payroll processor passes its annual SOC 2 review, but a later news report reveals that an unvetted overseas data-analytics subcontractor used by the payroll vendor suffered a major data breach exposing bank employee records. Which control would have BEST mitigated this fourth-party (nth-party) risk?",
+    "options": [
+      "Running external vulnerability scans against the payroll vendor's public marketing website.",
+      "Enforcing contractual requirements for sub-processor disclosure, prior approval or notification, and flow-down security obligations.",
+      "Requiring the bank's internal IT team to manage the payroll vendor's server patching directly.",
+      "Switching payroll processing to a smaller local vendor without verifying its underlying cloud providers."
+    ],
+    "answer": 1,
+    "whyRight": "Managing fourth-party risk requires visibility and contractual governance—specifically mandatory disclosure of sub-processors, notification/approval rights, and flow-down security and audit requirements.",
+    "whyWrong": [
+      "Scanning the primary vendor's marketing website reveals nothing about data handling by downstream sub-processors.",
+      "A customer cannot practically or contractually operate patching inside an independent Tier-1 vendor's environment.",
+      "Switching vendors without assessing their sub-processor dependencies simply swaps one opaque supply chain for another."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q83",
+    "domain": 2,
+    "topic": "Third-Party Concentration Risk",
+    "q": "While reviewing business continuity plans across eight mission-critical SaaS providers used for order fulfillment, billing, and customer support, an information security manager discovers that all eight host their production workloads in the exact same cloud provider region. What risk has the manager uncovered?",
+    "options": [
+      "Residual control drift caused by inconsistent SaaS user provisioning.",
+      "Cryptographic obsolescence within the SaaS vendors' transport protocols.",
+      "Regulatory non-compliance with domestic data localization mandates.",
+      "Systemic concentration risk where a single regional cloud outage simultaneously disrupts multiple critical business services."
+    ],
+    "answer": 3,
+    "whyRight": "Concentration risk occurs when multiple seemingly independent vendors share a common underlying dependency (such as one cloud region or fourth-party provider), creating correlated failure exposure.",
+    "whyWrong": [
+      "User provisioning drift relates to identity governance, not shared underlying infrastructure dependency.",
+      "Shared regional hosting does not imply cryptographic weakness in transport protocols.",
+      "Hosting in one region does not inherently indicate a data localization violation unless cross-border transfer rules are breached."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q84",
+    "domain": 2,
+    "topic": "SBOM and Supply-Chain Risk",
+    "q": "Following a widespread zero-day vulnerability in a popular open-source logging library, a financial institution spends three weeks manually emailing commercial software vendors to learn which enterprise applications are affected. Which software supply-chain risk governance practice would MOST directly improve future response speed?",
+    "options": [
+      "Prohibiting all commercial software vendors from using any open-source components in their products.",
+      "Requiring internal developers to rewrite all commercial software applications in-house.",
+      "Mandating machine-readable Software Bills of Materials (SBOMs) in procurement contracts and maintaining a centralized component inventory.",
+      "Scheduling annual penetration tests on every commercial application after deployment."
+    ],
+    "answer": 2,
+    "whyRight": "Requiring standardized SBOMs gives the organization visibility into direct and transitive third-party libraries, enabling rapid risk scoping when new supply-chain vulnerabilities emerge.",
+    "whyWrong": [
+      "Banning open-source libraries is commercially unrealistic because nearly all modern enterprise software relies on open-source components.",
+      "Rewriting all commercial software in-house is cost-prohibitive and introduces massive development and maintenance risks.",
+      "Annual penetration tests are point-in-time assessments and do not provide an inventory of embedded software libraries."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q85",
+    "domain": 2,
+    "topic": "Continuous Third-Party Monitoring",
+    "q": "An enterprise conducts thorough annual security questionnaires for its critical suppliers. However, a key logistics vendor was quietly acquired by a financially distressed competitor two months after passing its review, leading to severe security staff layoffs and an unpatched perimeter breach. What is the BEST improvement to the TPRM program?",
+    "options": [
+      "Supplement annual assessments with continuous external risk monitoring, trigger-based reassessments for material vendor changes, and contractual breach-notification SLAs.",
+      "Increase the annual questionnaire from 150 to 500 questions to collect more granular vendor details.",
+      "Require all vendors to submit signed questionnaires twice a year instead of once.",
+      "Terminate all third-party vendor contracts that allow mergers or corporate restructuring."
+    ],
+    "answer": 0,
+    "whyRight": "Point-in-time questionnaires quickly become stale; combining continuous risk intelligence (cyber posture, financial/M&A alerts) with contractual event-driven reassessment clauses closes mid-cycle visibility gaps.",
+    "whyWrong": [
+      "Longer annual questionnaires still represent a static snapshot and would not detect a mid-year acquisition or sudden control degradation.",
+      "Semi-annual questionnaires marginally shorten the blind spot but remain point-in-time and fail to detect rapid mid-cycle events.",
+      "Prohibiting corporate M&A across all suppliers is commercially unenforceable."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q86",
+    "domain": 2,
+    "topic": "SaaS Shared Responsibility",
+    "q": "A company migrates its human resources system from an on-premises server to a leading Software-as-a-Service (SaaS) platform. The HR vice president assumes the security team no longer needs to govern access reviews or data classification for the system because 'security is now the SaaS vendor's job.' Which principle should the information security manager clarify?",
+    "options": [
+      "In a SaaS model, the cloud customer remains responsible for patching the underlying operating system and hypervisor.",
+      "Moving to SaaS transfers full regulatory accountability for employee privacy breaches to the cloud provider.",
+      "SaaS vendors automatically enforce least-privilege access tailored to each customer's organizational hierarchy.",
+      "Under the shared responsibility model, SaaS shifts infrastructure security to the provider, while the customer retains responsibility for data governance, identity and access management, and tenant configuration."
+    ],
+    "answer": 3,
+    "whyRight": "Even in SaaS, the customer always owns data classification, user provisioning/access reviews, endpoint access, and secure tenant configuration—and remains accountable for its data.",
+    "whyWrong": [
+      "In SaaS (unlike IaaS), the provider manages the underlying OS and hypervisor, not the customer.",
+      "Regulatory accountability for personal data generally stays with the data controller (the customer) and cannot be fully outsourced.",
+      "SaaS platforms provide access-control features, but the customer must define roles, assign privileges, and periodically recertify access."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q87",
+    "domain": 2,
+    "topic": "Cloud Misconfiguration Governance",
+    "q": "Over six months, three separate product teams accidentally expose sensitive customer staging files through misconfigured Infrastructure-as-a-Service (IaaS) storage buckets. What is the MOST effective risk management response to address the systemic cause?",
+    "options": [
+      "Require the security team to manually inspect every cloud storage bucket once per quarter.",
+      "Establish cloud security baselines enforced through automated preventive guardrails (policy-as-code) and continuous Cloud Security Posture Management (CSPM).",
+      "Revoke cloud console access from all product engineering teams permanently.",
+      "Send a reminder email to developers summarizing the cloud provider's storage documentation."
+    ],
+    "answer": 1,
+    "whyRight": "Recurring cloud misconfigurations in decentralized IaaS environments require systemic preventive guardrails (policy-as-code) paired with continuous drift detection (CSPM) aligned to risk standards.",
+    "whyWrong": [
+      "Quarterly manual reviews cannot keep pace with rapid cloud provisioning and leave exposures open for months.",
+      "Permanently revoking engineering access cripples business agility and incentivizes shadow IT.",
+      "Informal reminder emails are weak administrative measures that fail to prevent human configuration error at scale."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q88",
+    "domain": 2,
+    "topic": "Cloud Lock-In and Exit Risk",
+    "q": "An airline plans to build its core crew-scheduling platform exclusively using proprietary serverless services from a single Platform-as-a-Service (PaaS) provider. Before signing a five-year contract, which risk area should the information security manager ensure is formally evaluated?",
+    "options": [
+      "Whether the PaaS provider's data centers use biometric turnstiles at employee entrances.",
+      "Whether developers prefer the provider's web console interface over competing platforms.",
+      "Vendor lock-in, data portability, egress fees, and a tested cloud exit strategy in the event of service termination or unacceptable pricing/risk changes.",
+      "Whether the PaaS provider allows customers to install custom endpoint antivirus agents on serverless hosts."
+    ],
+    "answer": 2,
+    "whyRight": "Deep reliance on proprietary PaaS services creates strategic lock-in and operational continuity risks; defining data portability, contractual exit assistance, and switching feasibility upfront mitigates exit risk.",
+    "whyWrong": [
+      "Physical turnstile details are minor operational assurances typically covered by SOC 2/ISO reports, not the primary strategic PaaS risk.",
+      "Developer UI preference does not address long-term enterprise continuity or lock-in exposure.",
+      "In serverless PaaS models, the customer does not manage or install agents on the underlying host OS."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q89",
+    "domain": 2,
+    "topic": "Multi-Tenant Cloud Risk",
+    "q": "A European wealth-management firm is evaluating a multi-tenant cloud analytics platform for high-net-worth client portfolios. Which combination of risk controls BEST mitigates both multi-tenant logical exposure and cross-border data residency concerns?",
+    "options": [
+      "Verifying independent tenant-isolation assurance, implementing customer-managed encryption keys (CMEK), and securing contractual regional data-pinning commitments.",
+      "Relying on the provider's default provider-managed encryption keys across global edge locations.",
+      "Conducting an unannounced network penetration test against neighboring tenants to test isolation.",
+      "Storing decryption keys in plaintext inside the same multi-tenant application database."
+    ],
+    "answer": 0,
+    "whyRight": "Independent assurance of tenant isolation, customer-managed encryption keys (retaining cryptographic control), and binding regional data-residency guarantees directly address multi-tenant and jurisdictional risks.",
+    "whyWrong": [
+      "Provider-managed keys distributed globally neither maximize customer cryptographic control nor enforce European data residency.",
+      "Attacking or probing neighboring tenants is unauthorized, potentially illegal, and violates cloud terms of service.",
+      "Storing keys alongside the encrypted data negates the protective value of encryption."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q90",
+    "domain": 2,
+    "topic": "Cloud Assurance and CUECs",
+    "q": "A hyperscale cloud provider rejects a mid-sized insurer's contractual demand for on-site physical inspections and unrestricted internal network audits. What is the MOST practical and effective way for the insurer's information security manager to obtain risk assurance?",
+    "options": [
+      "Abandon cloud adoption entirely because direct physical inspection is impossible.",
+      "Waive all third-party assurance requirements since hyperscale providers are widely trusted.",
+      "Accept a verbal confirmation from the cloud account executive that security controls are operating effectively.",
+      "Review independent third-party attestation reports (such as SOC 2 Type II and ISO 27001/27017), validate scope and exceptions, and implement required Complementary User Entity Controls (CUECs)."
+    ],
+    "answer": 3,
+    "whyRight": "Hyperscalers provide pooled assurance via independent audits; reviewing SOC 2 Type II/ISO reports—including qualified opinions, scope boundaries, and customer-side CUECs—is the standard governance approach.",
+    "whyWrong": [
+      "Rejecting cloud adoption solely due to lack of physical inspection ignores industry-standard independent assurance mechanisms.",
+      "Blind trust without reviewing assurance reports or implementing CUECs leaves significant residual risk unaddressed.",
+      "Verbal sales assurances carry no independent verification or contractual governance weight."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q91",
+    "domain": 2,
+    "topic": "Shadow IT Risk Governance",
+    "q": "Network telemetry and expense-report analysis reveal that 14 business departments are using unapproved cloud file-sharing and project-management SaaS tools purchased on corporate credit cards. What should the information security manager do FIRST?",
+    "options": [
+      "Block all 14 domains at the corporate web proxy immediately without notifying department heads.",
+      "Assess the business workflows and sensitivity of data stored in each unapproved app to prioritize risk treatment while engaging business leaders on sanctioned alternatives.",
+      "Report all participating employees to human resources for immediate disciplinary termination.",
+      "Ignore the tools because they were paid through approved departmental expense budgets."
+    ],
+    "answer": 1,
+    "whyRight": "Shadow IT typically stems from unmet business agility needs; first assessing data sensitivity and business impact lets the manager prioritize high-risk exposures, remediate safely, and provide streamlined, secure alternatives.",
+    "whyWrong": [
+      "Immediate abrupt blocking can halt active business operations and push users onto personal devices and cellular networks, worsening visibility.",
+      "Punitive mass disciplinary action before understanding business drivers creates an adversarial culture and drives shadow IT further underground.",
+      "Budget approval does not equate to security or privacy risk evaluation."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q92",
+    "domain": 2,
+    "topic": "Shadow AI Data Leakage",
+    "q": "An information security manager learns that engineers and customer-service reps are routinely pasting proprietary source code and regulated customer records into free consumer generative AI chatbots whose terms permit prompt retention for model training. What is the BEST comprehensive risk management response?",
+    "options": [
+      "Allow unrestricted use of consumer AI tools as long as employees promise not to copy passwords.",
+      "Install keyloggers on every employee workstation to record all browser activity without policy notice.",
+      "Quantify the IP and privacy exposure, establish an acceptable AI use policy with DLP guardrails, and partner with IT to offer an enterprise-governed AI platform with contractual zero-training guarantees.",
+      "Ban all artificial intelligence technologies across the organization indefinitely."
+    ],
+    "answer": 2,
+    "whyRight": "Effective Shadow AI governance pairs risk assessment, clear policy, and technical guardrails (DLP/CASB) with a secure, sanctioned enterprise AI alternative that satisfies business productivity needs safely.",
+    "whyWrong": [
+      "Relying on informal promises fails to stop leakage of proprietary code and regulated customer PII.",
+      "Covert keylogging introduces severe privacy, legal, and employee-trust risks without providing a secure workflow.",
+      "An indefinite blanket ban undermines competitiveness and encourages covert circumvention via personal devices."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q93",
+    "domain": 2,
+    "topic": "AI Agent Prompt Injection",
+    "q": "A company plans to deploy an autonomous AI assistant connected to its enterprise email and CRM system to summarize incoming vendor messages and automatically update supplier banking details. During the pre-deployment risk assessment, which risk control combination is MOST critical to address indirect prompt injection?",
+    "options": [
+      "Enforcing least-privilege tool scopes, segregating untrusted external content from privileged actions, and requiring human-in-the-loop approval for sensitive transactions like banking updates.",
+      "Instructing the LLM system prompt to ignore malicious instructions and allowing full autonomous execution.",
+      "Increasing the model's temperature parameter so responses are more varied.",
+      "Restricting the AI assistant exclusively to internal corporate Wi-Fi networks."
+    ],
+    "answer": 0,
+    "whyRight": "Prompt instructions alone cannot reliably prevent indirect prompt injection embedded in external emails; architectural controls—least privilege, action boundaries, and human approval for high-impact changes—contain blast radius.",
+    "whyWrong": [
+      "System-prompt wording is easily bypassed by adversarial inputs and cannot serve as a sole security boundary for high-value financial updates.",
+      "Adjusting model temperature affects output randomness, not injection resistance.",
+      "Network restriction to corporate Wi-Fi does not stop malicious instructions arriving inside inbound external emails."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q94",
+    "domain": 2,
+    "topic": "AI Model Supply-Chain Risk",
+    "q": "A data science team proposes accelerating a fraud-scoring project by downloading an open-weight foundation model from a public repository and fine-tuning it with scraped third-party datasets. Which risk management requirement is MOST important before promoting the model to production?",
+    "options": [
+      "Verify that the model's file size fits within the existing virtual machine storage quota.",
+      "Ensure the model achieves higher accuracy than the legacy rule engine on a single sample test file.",
+      "Encrypt the data scientists' laptops with stronger full-disk encryption.",
+      "Validate model and training-data provenance, scan model artifacts for tampering or backdoors, and test for data poisoning and adversarial manipulation."
+    ],
+    "answer": 3,
+    "whyRight": "Unvetted public models and third-party datasets introduce supply-chain integrity risks—including serialized code execution backdoors and poisoned training data that subtly manipulate fraud decisions.",
+    "whyWrong": [
+      "Storage sizing is a routine capacity consideration that does not address model integrity or supply-chain compromise.",
+      "Testing accuracy on a single sample neither validates statistical reliability nor detects targeted poisoning backdoors.",
+      "Laptop encryption protects endpoints at rest but does not remediate compromised third-party weights or poisoned datasets."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q95",
+    "domain": 2,
+    "topic": "Shadow AI Regulatory Exposure",
+    "q": "An HR recruitment team quietly subscribes to a third-party AI video-interviewing SaaS that automatically ranks job candidates without security, privacy, or legal review. What should the information security manager do FIRST upon discovery?",
+    "options": [
+      "Perform a port scan on the SaaS vendor's API endpoints to check for open ports.",
+      "Coordinate a cross-functional risk assessment with legal, privacy, and HR covering data protection, algorithmic bias, regulatory compliance, and vendor security before permitting continued use.",
+      "Approve the tool retroactively as long as the vendor supports single sign-on (SSO).",
+      "Instruct HR to continue using the tool only for entry-level roles until the next annual audit."
+    ],
+    "answer": 1,
+    "whyRight": "Automated hiring AI carries high-tier regulatory, privacy, biometric, and discriminatory-bias risks alongside data-security exposure; a multidisciplinary risk assessment is essential before continued processing.",
+    "whyWrong": [
+      "Unauthorized port scanning of a third-party SaaS violates terms of service and misses core privacy and AI-governance exposures.",
+      "Supporting SSO addresses authentication convenience but does not resolve legal, privacy, or algorithmic compliance risks.",
+      "Continuing unassessed use on entry-level applicants still exposes the organization to privacy and employment-law violations."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q96",
+    "domain": 2,
+    "topic": "Control Self-Assessments",
+    "q": "An enterprise implements annual Control Self-Assessments (CSAs) across 30 global business units to broaden risk visibility and strengthen local control ownership. What is the PRIMARY governance limitation of CSAs that the information security manager must mitigate?",
+    "options": [
+      "CSAs cannot be aligned with internationally recognized control frameworks such as ISO 27001 or NIST CSF.",
+      "CSAs always cost more to execute than full external financial and security audits.",
+      "Self-reported results are susceptible to subjectivity and optimism bias, requiring periodic independent validation or evidence sampling.",
+      "CSAs eliminate the need for business units to participate in enterprise risk identification."
+    ],
+    "answer": 2,
+    "whyRight": "While CSAs scale coverage and cultivate first-line ownership, self-assessments suffer from inconsistent interpretation and optimism bias; independent second- or third-line validation/evidence testing ensures reliability.",
+    "whyWrong": [
+      "CSAs are routinely mapped directly to frameworks like NIST CSF, ISO 27001, or COBIT.",
+      "CSAs are generally far more cost-effective and scalable than conducting full independent audits across every unit.",
+      "CSAs actively increase—rather than eliminate—business-unit engagement in identifying risks and control gaps."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q97",
+    "domain": 2,
+    "topic": "Risk-Based Remediation Prioritization",
+    "q": "A vulnerability management platform reports 1,400 critical and high vulnerabilities across the enterprise, far exceeding the IT operations team's monthly patching capacity. Which approach BEST applies risk-based prioritization?",
+    "options": [
+      "Rank remediation by combining asset business criticality, internet exposure, active threat intelligence/exploitability, and existing compensating controls.",
+      "Patch vulnerabilities strictly in descending order of raw CVSS base score starting from 10.0.",
+      "Remediate vulnerabilities alphabetically by server hostname to guarantee fair coverage across departments.",
+      "Focus exclusively on desktop workstations because they represent the largest total device count."
+    ],
+    "answer": 0,
+    "whyRight": "Risk-based prioritization weighs actual business impact and likelihood—factoring in asset criticality, exposure, active exploitation intelligence, and mitigating controls—rather than raw technical severity alone.",
+    "whyWrong": [
+      "Raw CVSS base scores ignore asset context, exposure, and compensating controls; a 9.8 flaw on an isolated test box poses far less risk than an actively exploited 7.8 flaw on an internet-facing payment server.",
+      "Alphabetical ordering ignores risk entirely and leaves critical exposures unaddressed.",
+      "Prioritizing by device count neglects high-value servers, identity providers, and internet-exposed infrastructure."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q98",
+    "domain": 2,
+    "topic": "OT and ICS Convergence Risk",
+    "q": "A utility company connects legacy Operational Technology (OT) and Industrial Control Systems (ICS) to its corporate IT network for real-time telemetry analytics. During risk treatment planning, why must the information security manager avoid simply extending standard IT vulnerability scanning and automated weekly patching to the OT environment?",
+    "options": [
+      "OT devices do not process data that could ever affect corporate revenue.",
+      "Standard IT security tools cannot communicate over TCP/IP protocols.",
+      "Operational technology environments are exempt from enterprise risk governance frameworks.",
+      "Active scanning and unscheduled reboots can disrupt real-time industrial processes and trigger physical safety hazards, requiring availability-first risk analysis and compensating controls like strict network segmentation."
+    ],
+    "answer": 3,
+    "whyRight": "In OT/ICS environments, human safety, physical reliability, and continuous availability take precedence over confidentiality; legacy controllers can crash under active scans or rapid patching, favoring passive monitoring, segmentation, and maintenance-window controls.",
+    "whyWrong": [
+      "Disrupting OT/ICS operations directly halts power or manufacturing delivery, causing severe revenue and public-safety impact.",
+      "Many modern and converged OT systems do run over TCP/IP; the constraint is operational fragility and safety, not protocol incompatibility.",
+      "OT systems fall squarely within enterprise risk governance and require tailored risk controls."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q99",
+    "domain": 2,
+    "topic": "API Sprawl Risk Management",
+    "q": "Rapid adoption of microservices across a retail bank has led to dozens of undocumented, legacy, and partner-facing APIs—several still exposing customer account metadata without modern authentication. What is the MOST effective governance measure to manage ongoing API sprawl risk?",
+    "options": [
+      "Rely on annual external penetration tests to locate undocumented APIs.",
+      "Implement automated API discovery and inventory, enforce centralized gateway/lifecycle standards, and establish continuous API risk monitoring.",
+      "Prohibit development teams from building microservices and mandate monolithic architectures.",
+      "Mask API URLs using non-standard port numbers so attackers cannot guess endpoints."
+    ],
+    "answer": 1,
+    "whyRight": "Managing API sprawl requires continuous automated discovery (eliminating shadow/zombie APIs), standardized gateway/lifecycle governance (authentication, deprecation), and ongoing monitoring.",
+    "whyWrong": [
+      "Annual point-in-time penetration tests miss newly deployed or forgotten shadow APIs created throughout the year.",
+      "Forcing a return to monolithic architecture undermines business agility instead of governing modern architecture securely.",
+      "Security through obscurity (non-standard ports) fails against routine automated reconnaissance and does not fix broken authentication."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d2q100",
+    "domain": 2,
+    "topic": "Post-Quantum Harvesting Risk",
+    "q": "A defense contractor stores sensitive engineering designs and personnel records that must remain confidential for 25 years. Board members ask how to address 'harvest now, decrypt later' post-quantum cryptography risks without causing premature operational disruption. What should the information security manager recommend FIRST?",
+    "options": [
+      "Defer all planning until cryptographically relevant quantum computers are commercially demonstrated.",
+      "Immediately replace all production TLS certificates with experimental, unstandardized quantum-resistant algorithms.",
+      "Conduct a cryptographic asset inventory, prioritize systems handling long-lived confidential data, and develop a crypto-agility transition roadmap aligned to emerging standards.",
+      "Switch all long-term archival storage to unencrypted air-gapped magnetic tapes."
+    ],
+    "answer": 2,
+    "whyRight": "Addressing 'harvest now, decrypt later' starts with cryptographic discovery (knowing where vulnerable public-key algorithms protect long-shelf-life data) and building crypto-agility roadmaps aligned with standardized post-quantum algorithms (e.g., NIST PQC).",
+    "whyWrong": [
+      "Waiting until quantum computers mature is too late for data with 25-year confidentiality requirements that adversaries can intercept and archive today.",
+      "Deploying unstandardized experimental cryptography in production risks interoperability failures, broken security assumptions, and costly rework.",
+      "Unencrypted media increases immediate confidentiality risk if tapes are lost, stolen, or mishandled."
+    ],
+    "source": "seed"
+  }
+]

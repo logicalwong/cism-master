@@ -1,0 +1,386 @@
+[
+  {
+    "id": "fc13",
+    "domain": 1,
+    "q": "What is the governance hierarchy differentiating Policies, Standards, Procedures, and Guidelines?",
+    "a": "Policies state mandatory high-level management intent; Standards define mandatory technical or operational baselines; Procedures provide mandatory step-by-step instructions; Guidelines offer discretionary best-practice recommendations.",
+    "mindset": "On the CISM exam, policies stay technology-agnostic and stable, while standards and procedures absorb technical changes.",
+    "source": "seed"
+  },
+  {
+    "id": "fc14",
+    "domain": 1,
+    "q": "What is the primary purpose and ideal composition of an Information Security Steering Committee?",
+    "a": "It aligns the security program with enterprise strategy, resolves cross-departmental resource or priority conflicts, and drives executive accountability. It should comprise senior leaders from business units, IT, legal, risk, HR, and finance—not just IT staff.",
+    "mindset": "Security governance fails in a technical silo; a cross-functional steering committee turns security into a shared business mandate.",
+    "source": "seed"
+  },
+  {
+    "id": "fc15",
+    "domain": 1,
+    "q": "How are security responsibilities divided under the IIA Three Lines Model?",
+    "a": "The First Line (business/IT operations) owns risks and executes controls; the Second Line (information security, risk, compliance) sets frameworks, monitors, and advises; the Third Line (internal audit) provides independent, objective assurance directly to the Board.",
+    "mindset": "The CISM sits in the Second Line—never blur oversight with First-Line risk ownership or Third-Line independent audit.",
+    "source": "seed"
+  },
+  {
+    "id": "fc16",
+    "domain": 1,
+    "q": "When must information security engage during a merger or acquisition (M&A), and what is its primary objective?",
+    "a": "Security must engage early during pre-acquisition due diligence to uncover hidden cyber liabilities, regulatory non-compliance, and architectural debt before the deal closes. Findings inform deal valuation, contractual indemnities, and post-close integration budgets.",
+    "mindset": "Discovering a breach or non-compliant architecture after acquisition transfers undisclosed risk directly onto the buyer's balance sheet.",
+    "source": "seed"
+  },
+  {
+    "id": "fc17",
+    "domain": 1,
+    "q": "Employees are pasting confidential corporate data into unapproved generative AI tools (Shadow AI). What is the security manager's FIRST governance action?",
+    "a": "Establish and communicate an executive-sponsored AI acceptable use and governance policy tied to data classification and risk appetite, paired with sanctioned enterprise alternatives, rather than relying solely on technical web blocks.",
+    "mindset": "Blanket technical bans without approved business alternatives drive Shadow AI underground; govern enablement safely first.",
+    "source": "seed"
+  },
+  {
+    "id": "fc18",
+    "domain": 1,
+    "q": "How does ISACA/COBIT distinguish between Governance and Management?",
+    "a": "Governance (led by the Board and executive leadership) Evaluates stakeholder needs, Directs via strategy and policies, and Monitors performance (EDM). Management Plans, Builds, Runs, and Monitors activities (PBRM) in alignment with governance direction.",
+    "mindset": "Governance sets the 'what' and 'why' (direction and accountability); management executes the 'how' (operations and controls).",
+    "source": "seed"
+  },
+  {
+    "id": "fc19",
+    "domain": 1,
+    "q": "How is Return on Security Investment (ROSI) calculated, and why does it matter in executive business cases?",
+    "a": "ROSI = ((Risk Exposure × % Risk Mitigated) − Solution Cost) / Solution Cost. It translates technical safeguards into annualized financial risk reduction versus total cost of ownership so executives can compare security investments against competing business initiatives.",
+    "mindset": "Boards fund risk reduction and business enablement measured in financial terms—never pitch controls purely on technical merit.",
+    "source": "seed"
+  },
+  {
+    "id": "fc20",
+    "domain": 1,
+    "q": "Why is it a governance concern when the CISO reports directly to the CIO?",
+    "a": "The CIO is incentivized for IT delivery speed, uptime, and cost efficiency, creating an inherent conflict of interest when overseeing independent security assurance and risk reporting. Reporting to the CEO, CRO, Legal, or Board Risk Committee preserves objectivity.",
+    "mindset": "Independence of reporting ensures unfiltered risk visibility reaches executive leadership without operational bias.",
+    "source": "seed"
+  },
+  {
+    "id": "fc21",
+    "domain": 1,
+    "q": "What distinguishes a Data Owner from a Data Custodian in security governance?",
+    "a": "The Data Owner (a senior business leader) is accountable for classifying data, defining protection requirements, and approving access. The Data Custodian (typically IT) is responsible for implementing technical controls, backups, and access provisioning per the owner's directives.",
+    "mindset": "IT holds custody, never ownership—responsibility for execution can be delegated, but business accountability cannot.",
+    "source": "seed"
+  },
+  {
+    "id": "fc22",
+    "domain": 1,
+    "q": "How should a multinational enterprise manage overlapping or conflicting privacy and security regulations across jurisdictions?",
+    "a": "Partner with legal counsel to map all statutory obligations into a unified compliance baseline aligned to the strictest applicable requirement, while documenting jurisdiction-specific variances and localization controls.",
+    "mindset": "Build once to the highest common denominator and verify legal interpretations with counsel rather than managing fragmented silos.",
+    "source": "seed"
+  },
+  {
+    "id": "fc23",
+    "domain": 1,
+    "q": "What is the single MOST effective factor in building a sustainable enterprise information security culture?",
+    "a": "Consistent 'tone at the top'—visible executive sponsorship, leaders modeling policy compliance without demanding exemptions, and embedding security accountability into employee performance evaluations.",
+    "mindset": "Policies and training fail when executives bypass controls; culture follows what leadership visibly rewards and models.",
+    "source": "seed"
+  },
+  {
+    "id": "fc24",
+    "domain": 1,
+    "q": "Beyond an annual review cycle, what events MUST trigger an update to the information security strategy?",
+    "a": "Major business or environmental shifts—such as mergers, new product launches, cloud or AI transformation, regulatory changes, organizational restructuring, or significant shifts in the threat landscape.",
+    "mindset": "A static annual strategy quickly drifts out of alignment; treat major business change as an immediate governance review trigger.",
+    "source": "seed"
+  },
+  {
+    "id": "fc25",
+    "domain": 2,
+    "q": "How do Inherent Risk, Residual Risk, and Secondary Risk differ?",
+    "a": "Inherent risk is the raw exposure before any controls exist; Residual risk is the exposure remaining after controls are applied; Secondary risk is a new risk inadvertently created by implementing a risk response or control itself.",
+    "mindset": "Always evaluate whether a proposed safeguard introduces unacceptable secondary risk—such as encryption keys causing permanent data loss.",
+    "source": "seed"
+  },
+  {
+    "id": "fc26",
+    "domain": 2,
+    "q": "What are the four standard risk treatment options (the '4 Ts') and how does management select among them?",
+    "a": "Mitigate (Treat) via controls, Transfer (Share) via insurance or contracts, Accept (Tolerate) within risk appetite, and Avoid (Terminate) by ceasing the risky activity. Selection is driven by cost-benefit analysis and enterprise risk appetite.",
+    "mindset": "Eliminating risk completely is rarely viable; choose the most cost-effective treatment that brings residual risk within tolerance.",
+    "source": "seed"
+  },
+  {
+    "id": "fc27",
+    "domain": 2,
+    "q": "When should a security manager choose a qualitative versus a quantitative risk assessment?",
+    "a": "Use qualitative assessments (High/Medium/Low) for rapid prioritization, limited historical data, or intangible impacts like reputation; use quantitative assessments (SLE/ARO/ALE) when reliable financial data exists to justify capital investments or insurance limits.",
+    "mindset": "In practice, use qualitative triage to pinpoint top risks, then apply quantitative analysis where executive funding decisions require hard dollars.",
+    "source": "seed"
+  },
+  {
+    "id": "fc28",
+    "domain": 2,
+    "q": "What is the key difference between a Key Risk Indicator (KRI) and a Key Performance Indicator (KPI)?",
+    "a": "A KRI is a leading early-warning metric signaling that risk exposure is trending toward unacceptable tolerance thresholds (e.g., surging unpatched critical vulnerabilities), whereas a KPI measures how effectively a security process or control is operating.",
+    "mindset": "KRIs look forward to warn of impending risk breaches before incidents occur; KPIs look at operational execution.",
+    "source": "seed"
+  },
+  {
+    "id": "fc29",
+    "domain": 2,
+    "q": "What are the inherent limitations of relying on cyber insurance as a risk transfer mechanism?",
+    "a": "Cyber insurance shifts defined financial loss up to policy caps and exclusions, but it NEVER transfers legal accountability, regulatory fines (where uninsurable), customer trust loss, or reputational damage—and insurers strictly enforce baseline control warranties.",
+    "mindset": "You can transfer financial impact, never accountability; insurance supplements strong controls rather than replacing them.",
+    "source": "seed"
+  },
+  {
+    "id": "fc30",
+    "domain": 2,
+    "q": "What is fourth-party concentration risk, and how should a security manager govern it?",
+    "a": "It occurs when multiple critical third-party vendors rely on the same underlying sub-processor (e.g., a single cloud host or SaaS component), creating a hidden systemic single point of failure. Mitigate it through sub-processor disclosure clauses, supply-chain mapping, and exit/portability plans.",
+    "mindset": "Diversifying direct vendors means little if they all share the same fourth-party choke point—map dependencies beyond tier one.",
+    "source": "seed"
+  },
+  {
+    "id": "fc31",
+    "domain": 2,
+    "q": "What is the primary purpose of an enterprise Risk Register, and who must be assigned to each entry?",
+    "a": "It serves as a centralized, living repository tracking identified risks, inherent and residual ratings, treatment plans, target dates, and control status. Every entry must have a named business Risk Owner empowered to fund remediation or formally accept residual risk.",
+    "mindset": "A risk without a named business owner and target remediation date is merely an observation, not managed risk.",
+    "source": "seed"
+  },
+  {
+    "id": "fc32",
+    "domain": 2,
+    "q": "How do Threat, Vulnerability, Exposure, and Risk relate to one another?",
+    "a": "A Threat (actor or natural event) exploits a Vulnerability (weakness in a control or asset), creating Exposure to loss; Risk is the probability of that threat exploiting the vulnerability multiplied by the resulting business impact.",
+    "mindset": "A severe vulnerability with no credible threat or zero business asset value produces minimal risk—never prioritize CVSS scores without business context.",
+    "source": "seed"
+  },
+  {
+    "id": "fc33",
+    "domain": 2,
+    "q": "Why are annual point-in-time risk assessments insufficient for modern enterprises?",
+    "a": "Threat actors, cloud configurations, vendor ecosystems, and business workflows change daily. Risk assessments must also be triggered by material changes—such as new deployments, architecture shifts, M&A, or emerging zero-day threats—supported by continuous monitoring.",
+    "mindset": "Risk management is an ongoing lifecycle, not an annual compliance checkbox.",
+    "source": "seed"
+  },
+  {
+    "id": "fc34",
+    "domain": 2,
+    "q": "What is the 'over-control' principle in CISM risk economics?",
+    "a": "The total lifecycle cost of a security control (acquisition, maintenance, operational friction) must not exceed the value of the asset or the expected annualized loss (ALE) it mitigates, unless the control is strictly mandated by law, regulation, or life-safety requirements.",
+    "mindset": "Spending $200,000 a year to protect a $50,000 asset destroys enterprise value; security must always remain proportionate to risk.",
+    "source": "seed"
+  },
+  {
+    "id": "fc35",
+    "domain": 2,
+    "q": "Why must risk managers evaluate Risk Aggregation alongside individual risk scores?",
+    "a": "Multiple individually 'Low' or 'Medium' risks affecting interconnected systems, shared identities, or common processes can compound or chain together into a 'High' systemic impact that breaches enterprise risk appetite.",
+    "mindset": "Assess risk holistically across business processes—ten tolerated low risks in the same revenue workflow can equal one catastrophic outage.",
+    "source": "seed"
+  },
+  {
+    "id": "fc36",
+    "domain": 2,
+    "q": "A business unit requests a permanent waiver from a mandatory security policy due to legacy system limits. How should the security manager respond?",
+    "a": "Never grant permanent waivers. Require a formal, time-bound risk exception documenting the business justification, compensating controls, entry into the risk register, periodic review dates, and formal sign-off by the designated business risk owner.",
+    "mindset": "Exceptions must expire, carry compensating controls, and be signed by the business owner—not informally tolerated by IT.",
+    "source": "seed"
+  },
+  {
+    "id": "fc37",
+    "domain": 3,
+    "q": "What is the foundational architectural principle of Zero Trust Architecture (ZTA)?",
+    "a": "'Never trust, always verify'—eliminate implicit trust based on network location by enforcing continuous authentication and authorization of every user, device, and workload per session using least privilege and microsegmentation.",
+    "mindset": "Zero Trust is an enterprise security strategy and architectural journey, not a single vendor product you can buy and install.",
+    "source": "seed"
+  },
+  {
+    "id": "fc38",
+    "domain": 3,
+    "q": "How do Privileged Access Management (PAM) and Just-in-Time (JIT) access reduce insider and lateral-movement risk?",
+    "a": "PAM vaults, rotates, and records privileged sessions, while JIT eliminates standing administrative privileges by granting temporary, time-bound elevated access only upon approved request for a specific task.",
+    "mindset": "Eliminating standing admin rights shrinks the attack surface dramatically—compromised credentials cannot be abused when privileges do not persist.",
+    "source": "seed"
+  },
+  {
+    "id": "fc39",
+    "domain": 3,
+    "q": "Why is 'Shift-Left' integration of security into the SDLC a top priority for an information security program?",
+    "a": "Embedding security requirements, threat modeling, and automated checks during early design and coding phases catches flaws when they are exponentially cheaper and faster to fix than patching deployed production systems.",
+    "mindset": "Bolting security on right before go-live guarantees costly delays or accepted vulnerabilities; build security in from requirements.",
+    "source": "seed"
+  },
+  {
+    "id": "fc40",
+    "domain": 3,
+    "q": "How do SAST, DAST, and SCA complement each other in an application security program?",
+    "a": "SAST analyzes proprietary source code statically before execution; DAST tests running applications dynamically from an attacker's external view; SCA scans third-party/open-source dependencies and SBOMs for known vulnerabilities and license risks.",
+    "mindset": "No single scanner covers modern apps—combine SAST (your code), SCA (borrowed code), and DAST (runtime behavior) for defense-in-depth.",
+    "source": "seed"
+  },
+  {
+    "id": "fc41",
+    "domain": 3,
+    "q": "Why does a CISM prefer a SOC 2 Type II report over a SOC 2 Type I report when evaluating a critical SaaS vendor?",
+    "a": "A Type I report only attests to the design of controls at a single point in time, whereas a Type II report independently validates both control design and consistent operating effectiveness over an observation period (typically 6–12 months).",
+    "mindset": "Always check the SOC 2 Type II review period, scope, exceptions, and Complementary User Entity Controls (CUECs)—a clean report still requires you to run your own controls.",
+    "source": "seed"
+  },
+  {
+    "id": "fc42",
+    "domain": 3,
+    "q": "Why must information security participate in the Change Advisory Board (CAB), and how should emergency changes be governed?",
+    "a": "Security review within formal change management prevents unauthorized or unassessed changes from weakening controls or introducing vulnerabilities. Emergency changes may bypass pre-approval to restore urgent operations but MUST undergo mandatory post-implementation security review and documentation.",
+    "mindset": "Uncontrolled change is the enemy of security baselines—emergency paths are for speed, never for skipping accountability.",
+    "source": "seed"
+  },
+  {
+    "id": "fc43",
+    "domain": 3,
+    "q": "When is a Compensating Control appropriate, and what criteria must it satisfy?",
+    "a": "It is used when a required primary control is technically infeasible or cost-prohibitive (e.g., an unpatchable legacy device). It must deliver equivalent risk reduction, be formally documented and approved, and be periodically re-evaluated until the primary control becomes viable.",
+    "mindset": "A compensating control is an intentional, equivalent risk-reduction measure—not a permanent excuse to ignore legacy technical debt.",
+    "source": "seed"
+  },
+  {
+    "id": "fc44",
+    "domain": 3,
+    "q": "Why should Data Loss Prevention (DLP) be deployed in monitor/audit mode before enabling blocking?",
+    "a": "Running DLP initially in monitor mode after completing data classification lets the team baseline legitimate business workflows, tune detection policies, and eliminate false positives before blocking—preventing severe disruption to critical business operations.",
+    "mindset": "Blocking legitimate business traffic destroys executive support for security; classify first, monitor and tune second, enforce third.",
+    "source": "seed"
+  },
+  {
+    "id": "fc45",
+    "domain": 3,
+    "q": "What is Separation of Duties (SoD), and what should a manager do when small team size makes strict SoD impossible?",
+    "a": "SoD splits critical end-to-end functions (e.g., developing code vs. promoting to production, or requesting vs. approving access) across distinct individuals to prevent fraud and error. When staffing prevents SoD, implement compensating detective controls such as immutable audit logging and independent supervisory review.",
+    "mindset": "Never leave a high-risk process unchecked—where preventive SoD is infeasible, compensate with independent detective monitoring.",
+    "source": "seed"
+  },
+  {
+    "id": "fc46",
+    "domain": 3,
+    "q": "Under the Cloud Shared Responsibility Model (IaaS, PaaS, SaaS), what responsibilities ALWAYS remain with the customer?",
+    "a": "While the cloud provider secures the underlying cloud infrastructure ('security of the cloud'), the customer ALWAYS retains accountability for data classification and protection, identity and access management, endpoints, and regulatory compliance ('security in the cloud').",
+    "mindset": "Moving to SaaS reduces your infrastructure workload, never your ultimate accountability for customer data and regulatory compliance.",
+    "source": "seed"
+  },
+  {
+    "id": "fc47",
+    "domain": 3,
+    "q": "How does security awareness differ from role-based security training, and how should program effectiveness be measured?",
+    "a": "Awareness reinforces general behavioral hygiene across all staff (e.g., phishing recognition), while role-based training builds job-specific technical or governance skills (e.g., secure coding for developers, incident handling for admins). Measure effectiveness via behavioral change metrics (e.g., phishing report rates, defect reduction), not mere attendance rates.",
+    "mindset": "100% completion rate proves attendance, not risk reduction—tie training metrics to measurable human behavior improvements.",
+    "source": "seed"
+  },
+  {
+    "id": "fc48",
+    "domain": 3,
+    "q": "Why does a mature security program balance Preventive, Detective, and Corrective controls under Defense-in-Depth?",
+    "a": "No single preventive control is 100% foolproof. Layering preventive controls (block attacks), detective controls (spot bypasses rapidly), and corrective controls (contain and restore) ensures that one failed layer does not lead to catastrophic business impact.",
+    "mindset": "Assume prevention will eventually be bypassed—invest proportionally in detection and response to keep business impact tolerable.",
+    "source": "seed"
+  },
+  {
+    "id": "fc49",
+    "domain": 4,
+    "q": "What is the forensic Order of Volatility, and why must incident responders follow it?",
+    "a": "Evidence must be collected from most volatile to least volatile: CPU registers/cache → RAM/running processes → network connections/routing tables → temporary files/disk storage → remote logs and archival backups. Powering off or rebooting first permanently destroys critical in-memory attack artifacts.",
+    "mindset": "Never pull the power plug on a compromised host if forensics or legal action may follow—preserve volatile memory before teardown.",
+    "source": "seed"
+  },
+  {
+    "id": "fc50",
+    "domain": 4,
+    "q": "What is Chain of Custody, and what makes digital evidence legally admissible?",
+    "a": "Chain of custody is a continuous, tamper-evident log documenting who collected, accessed, transferred, and stored evidence, alongside timestamps and cryptographic hashes (e.g., SHA-256) proving bit-for-bit integrity from collection through courtroom presentation.",
+    "mindset": "If you cannot prove evidence was unaltered and continuously accounted for, even smoking-gun forensic findings can be thrown out of court.",
+    "source": "seed"
+  },
+  {
+    "id": "fc51",
+    "domain": 4,
+    "q": "How do Business Impact Analysis (BIA), MTD, RTO, and WRT fit together in continuity planning?",
+    "a": "The BIA identifies critical business processes and their Maximum Tolerable Downtime (MTD). Recovery architecture must guarantee that Recovery Time Objective (RTO: IT system restoration) plus Work Recovery Time (WRT: data verification and business resumption) does not exceed MTD (RTO + WRT ≤ MTD).",
+    "mindset": "IT bringing servers back online (RTO) is only half the battle—if WRT pushes total outage past MTD, the business still suffers unacceptable damage.",
+    "source": "seed"
+  },
+  {
+    "id": "fc52",
+    "domain": 4,
+    "q": "How do Hot, Warm, Cold, and Reciprocal recovery sites compare in RTO, cost, and risk?",
+    "a": "Hot sites are fully provisioned with near-real-time data (lowest RTO, highest cost); Warm sites have core hardware/power needing data loads (moderate RTO/cost); Cold sites offer bare space/utilities (longest RTO, lowest cost); Reciprocal agreements share peer capacity (low cost, high conflict risk during regional disasters).",
+    "mindset": "Match recovery site tier strictly to BIA-driven RTOs—overbuying hot sites wastes capital, while underbuying breaches MTD.",
+    "source": "seed"
+  },
+  {
+    "id": "fc53",
+    "domain": 4,
+    "q": "What is the 3-2-1-1-0 backup strategy, and why is it critical against modern ransomware?",
+    "a": "Maintain 3 copies of data, on 2 different media types, with 1 copy offsite, 1 copy immutable or air-gapped offline (so attackers cannot encrypt or delete it), and 0 errors confirmed through regular automated and manual restoration testing.",
+    "mindset": "An untested backup is not a backup—and online backups reachable by domain admins will be encrypted alongside production.",
+    "source": "seed"
+  },
+  {
+    "id": "fc54",
+    "domain": 4,
+    "q": "What is the proper progression of the five IRP/DRP testing levels from lowest to highest disruption?",
+    "a": "1. Checklist/Desk Review → 2. Structured Walkthrough / Tabletop → 3. Simulation → 4. Parallel Test (recovery systems run alongside production) → 5. Full Interruption Test (production halted to validate failover). Progress sequentially to manage operational risk.",
+    "mindset": "Never jump straight to a full interruption test without validating plans via tabletop and parallel tests first—avoid turning a drill into a real outage.",
+    "source": "seed"
+  },
+  {
+    "id": "fc55",
+    "domain": 4,
+    "q": "Why must an Incident Response Plan establish Out-of-Band (OOB) communications before an incident occurs?",
+    "a": "During active compromises, adversaries frequently monitor corporate email/chat or disable identity and messaging infrastructure. Pre-provisioned OOB channels ensure executives and responders can coordinate containment confidentially without tipping off the attacker.",
+    "mindset": "Never coordinate breach containment over a potentially compromised corporate network—assume the adversary is reading your emails.",
+    "source": "seed"
+  },
+  {
+    "id": "fc56",
+    "domain": 4,
+    "q": "What is Clean-Room Recovery, and why is it essential during eradication and recovery from an advanced intrusion?",
+    "a": "Clean-room recovery rebuilds compromised infrastructure from known-good golden images and verified uncorrupted backups inside an isolated environment, scanning thoroughly for hidden persistence mechanisms and rotating credentials before reconnecting to production.",
+    "mindset": "Restoring directly over infected hosts or re-importing tainted backups invites immediate re-infection—verify cleanliness before returning to production.",
+    "source": "seed"
+  },
+  {
+    "id": "fc57",
+    "domain": 4,
+    "q": "Why should an organization establish a DFIR retainer and external breach counsel BEFORE an incident happens?",
+    "a": "Pre-negotiated contracts eliminate legal, procurement, and NDA delays during the critical first hours of a breach, guarantee response SLAs, and allow specialists to pre-familiarize themselves with the enterprise's architecture and log sources.",
+    "mindset": "A ransomware crisis at 2 a.m. is the worst possible time to redline a vendor contract—incident readiness is won during preparation.",
+    "source": "seed"
+  },
+  {
+    "id": "fc58",
+    "domain": 4,
+    "q": "Why should external legal counsel formally engage and direct third-party forensic investigators during a major data breach?",
+    "a": "Routing the DFIR engagement through outside legal counsel under Attorney-Client Privilege and Work-Product Doctrine helps shield sensitive draft forensic findings and legal risk assessments from mandatory discovery in subsequent lawsuits or regulatory actions.",
+    "mindset": "Involve legal counsel immediately on confirmed material breaches—poorly handled internal reports can become Exhibit A against the organization.",
+    "source": "seed"
+  },
+  {
+    "id": "fc59",
+    "domain": 4,
+    "q": "How do MTTD, MTTR, and Dwell Time measure incident response maturity?",
+    "a": "MTTD (Mean Time to Detect) tracks how quickly intrusions are spotted; MTTR (Mean Time to Respond/Recover) tracks speed of containment and restoration; Dwell Time measures total elapsed time an attacker remains undetected inside the environment from initial compromise to containment.",
+    "mindset": "Shortening MTTD and Dwell Time is the highest-leverage way to shrink breach blast radius, data exfiltration, and total incident cost.",
+    "source": "seed"
+  },
+  {
+    "id": "fc60",
+    "domain": 4,
+    "q": "What is the primary goal of a Post-Incident Review (Lessons Learned), and why must it be blameless?",
+    "a": "Conducted promptly after recovery, it identifies root causes, control failures, and IRP gaps to update playbooks, training, and the risk register. Keeping it blameless encourages honest reporting of errors and near-misses rather than driving staff to conceal future incidents.",
+    "mindset": "The incident lifecycle is not closed when systems come back online—it closes only when root causes are remediated and institutional learning is embedded.",
+    "source": "seed"
+  }
+]

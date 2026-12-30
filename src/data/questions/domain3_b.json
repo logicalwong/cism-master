@@ -1,0 +1,1102 @@
+[
+  {
+    "id": "d3q66",
+    "domain": 3,
+    "topic": "Shift-Left DevSecOps",
+    "q": "Agile product teams complain that mandatory pre-release security reviews delay every sprint. What is the BEST way for the Information Security Manager to govern application security without stalling delivery?",
+    "options": [
+      "Waive security reviews for sprints that modify fewer than 500 lines of code.",
+      "Embed trained security champions and automated security guardrails into agile workflows.",
+      "Require developers to attend a weekly two-hour architecture review board before coding.",
+      "Move all security testing to an annual third-party penetration test after launch."
+    ],
+    "answer": 1,
+    "whyRight": "Embedding security champions and automated pipeline checks scales risk governance early while preserving agile velocity.",
+    "whyWrong": [
+      "Arbitrary line-count waivers can miss critical logic or authentication flaws.",
+      "Manual weekly boards create bottlenecks without integrating security into daily work.",
+      "Annual post-launch testing leaves vulnerabilities exposed throughout the year."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q67",
+    "domain": 3,
+    "topic": "Threat Modeling Timing",
+    "q": "During a major payment-platform redesign, when should the Information Security Manager require threat modeling to be performed FIRST?",
+    "options": [
+      "Immediately after deploying the code to production to observe real traffic.",
+      "Once static code analysis flags high-severity vulnerabilities in staging.",
+      "After user acceptance testing confirms all business features work.",
+      "During architecture and design before development teams write application code."
+    ],
+    "answer": 3,
+    "whyRight": "Early threat modeling uncovers structural and business-logic flaws when architectural changes are cheapest.",
+    "whyWrong": [
+      "Post-deployment modeling exposes live transactions to preventable design flaws.",
+      "SAST detects implementation bugs, not early architectural trust-boundary gaps.",
+      "Waiting until UAT makes design-level remediation expensive and schedule-disruptive."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q68",
+    "domain": 3,
+    "topic": "SAST vs DAST Strategy",
+    "q": "An engineering director proposes replacing Dynamic Application Security Testing (DAST) with Static Application Security Testing (SAST) to save licensing costs. What is the PRIMARY risk of this decision?",
+    "options": [
+      "Runtime, server-configuration, and authentication flaws may go undetected prior to release.",
+      "Open-source license compliance checks will automatically stop functioning.",
+      "SAST cannot inspect proprietary source code written in compiled languages.",
+      "Developers will lose visibility into line-level coding mistakes during pull requests."
+    ],
+    "answer": 0,
+    "whyRight": "SAST inspects static code only and misses runtime behavior, environment misconfigurations, and live session flaws that DAST detects.",
+    "whyWrong": [
+      "Open-source license tracking is handled by Software Composition Analysis, not DAST.",
+      "SAST specifically supports compiled and interpreted source code.",
+      "SAST provides line-level developer feedback; removing DAST does not impair that."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q69",
+    "domain": 3,
+    "topic": "IAST Program Value",
+    "q": "High false-positive rates from legacy SAST and DAST scanners are causing developers to ignore security alerts. Introducing Interactive Application Security Testing (IAST) during automated QA testing MOST directly helps by:",
+    "options": [
+      "Eliminating the need for code reviews and architectural threat modeling.",
+      "Blocking all production web traffic containing suspicious payloads.",
+      "Correlating runtime execution with code paths to improve finding accuracy.",
+      "Automatically rewriting insecure application source code without developer approval."
+    ],
+    "answer": 2,
+    "whyRight": "IAST instruments running applications during testing, combining runtime context and code visibility to lower false positives.",
+    "whyWrong": [
+      "IAST complements, rather than replaces, design reviews and peer oversight.",
+      "Production traffic blocking is a WAF/RASP function, not QA IAST.",
+      "Automated unreviewed code rewrites violate change control and integrity."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q70",
+    "domain": 3,
+    "topic": "Open-Source SCA Governance",
+    "q": "An internal audit reveals that 80% of an enterprise's web application codebase consists of unmanaged open-source packages with unpatched transitive dependencies. What should the Information Security Manager implement FIRST?",
+    "options": [
+      "A formal open-source governance policy supported by automated Software Composition Analysis (SCA).",
+      "Manual quarterly spreadsheet inventories completed by each software developer.",
+      "Network firewalls blocking all outbound internet access from production databases.",
+      "A complete ban on all open-source software across all development teams."
+    ],
+    "answer": 0,
+    "whyRight": "Clear policy paired with automated SCA establishes continuous visibility into direct and transitive dependency risks.",
+    "whyWrong": [
+      "Manual spreadsheets quickly become stale and miss nested transitive libraries.",
+      "Database firewalls do not manage vulnerable libraries bundled into application builds.",
+      "An outright ban is operationally unrealistic and drives shadow usage."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q71",
+    "domain": 3,
+    "topic": "SBOM Governance",
+    "q": "What is the PRIMARY managerial benefit of mandating a Software Bill of Materials (SBOM) for both internally built and vendor-supplied applications?",
+    "options": [
+      "It encrypts proprietary source code so external auditors cannot read it.",
+      "It enables rapid impact assessment when a widely used component vulnerability emerges.",
+      "It guarantees that all third-party software is completely free of vulnerabilities.",
+      "It replaces contractual liability clauses with software suppliers."
+    ],
+    "answer": 1,
+    "whyRight": "An accurate SBOM lets security teams immediately identify which applications contain newly disclosed vulnerable components.",
+    "whyWrong": [
+      "SBOMs document component metadata rather than encrypting source code.",
+      "An SBOM provides inventory transparency, not vulnerability elimination.",
+      "Inventory artifacts do not replace legally binding contract obligations."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q72",
+    "domain": 3,
+    "topic": "CI/CD Pipeline Integrity",
+    "q": "A company automates software delivery using a shared CI/CD pipeline. Which governance control MOST effectively reduces the risk of malicious code injection into production builds?",
+    "options": [
+      "Allowing all developers administrative access to build agents for faster troubleshooting.",
+      "Running antivirus scans only on end-user workstations after software release.",
+      "Enforcing branch protection, least-privilege pipeline identities, and tamper-evident artifact verification.",
+      "Storing deployment credentials in plaintext configuration files within the source repository."
+    ],
+    "answer": 2,
+    "whyRight": "Hardening pipeline permissions, peer-reviewed merges, and verified build artifacts protects software supply-chain integrity.",
+    "whyWrong": [
+      "Broad admin rights on build servers increase insider and compromise risk.",
+      "Workstation antivirus does not protect upstream build integrity.",
+      "Plaintext repository secrets expose deployment access to anyone with read permissions."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q73",
+    "domain": 3,
+    "topic": "Code Signing Governance",
+    "q": "An organization distributes desktop client software signed with an enterprise code-signing certificate. Which governance measure BEST protects the integrity of the signing process?",
+    "options": [
+      "Using a self-signed certificate that never expires to avoid renewal outages.",
+      "Signing builds automatically before quality assurance or security scans complete.",
+      "Distributing copies of the private signing key to every senior developer's laptop.",
+      "Storing private signing keys in an HSM with dual-control authorization for release signing."
+    ],
+    "answer": 3,
+    "whyRight": "HSM storage and dual-control approval prevent unauthorized key theft and ensure only verified releases are signed.",
+    "whyWrong": [
+      "Non-expiring self-signed keys bypass trusted validation and increase compromise impact.",
+      "Signing unverified builds risks endorsing vulnerable or tampered code.",
+      "Endpoint key copies dramatically expand exposure to malware and key leakage."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q74",
+    "domain": 3,
+    "topic": "Dev/Test/Prod Separation",
+    "q": "A startup runs development, testing, and production workloads inside the same cloud account using shared service accounts. What is the PRIMARY governance rationale for separating these environments?",
+    "options": [
+      "Eliminating the need for change management in the testing environment.",
+      "Preventing experimental code and looser non-production access from compromising production integrity and data.",
+      "Ensuring developers can debug live customer transactions directly in production.",
+      "Increasing cloud infrastructure spending to meet annual budget targets."
+    ],
+    "answer": 1,
+    "whyRight": "Environment separation enforces least privilege and isolates production systems and sensitive data from non-production risks.",
+    "whyWrong": [
+      "Testing environments still benefit from controlled baseline management.",
+      "Direct production debugging violates segregation of duties and increases outage risk.",
+      "Security controls are justified by risk reduction, not spending quotas."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q75",
+    "domain": 3,
+    "topic": "Test Data Sanitization",
+    "q": "QA engineers regularly copy the production customer database into the staging environment to reproduce defects accurately. What should the Information Security Manager require FIRST?",
+    "options": [
+      "Replacing production copies with synthetic data or irreversibly masked datasets prior to refresh.",
+      "Granting QA engineers signed non-disclosure agreements and keeping production copies as-is.",
+      "Encrypting the staging database backups while leaving live staging records unmasked.",
+      "Moving the staging server to a different building with stricter door locks."
+    ],
+    "answer": 0,
+    "whyRight": "Synthetic or anonymized data removes sensitive PII exposure from less-hardened non-production environments.",
+    "whyWrong": [
+      "NDAs do not mitigate technical compromise of weaker staging controls.",
+      "Backup encryption alone leaves live staging PII exposed to broad developer access.",
+      "Physical relocation does not address logical overexposure of production data."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q76",
+    "domain": 3,
+    "topic": "CAB Governance Scope",
+    "q": "The Change Advisory Board (CAB) is overwhelmed reviewing hundreds of routine, low-risk firewall and certificate renewals each week, leaving little time for major architecture changes. What is the BEST governance improvement?",
+    "options": [
+      "Require the Chief Executive Officer to co-sign every routine maintenance ticket.",
+      "Freeze all production IT changes except during one weekend per quarter.",
+      "Pre-approve low-risk, repeatable tasks as standard changes so CAB focuses on higher-risk normal changes.",
+      "Abolish the CAB and allow IT operations to deploy all changes without review."
+    ],
+    "answer": 2,
+    "whyRight": "Categorizing repeatable low-risk activities as pre-approved standard changes preserves CAB bandwidth for material risks.",
+    "whyWrong": [
+      "Executive sign-off on routine tickets creates severe bottlenecks without security value.",
+      "Quarterly freezes delay critical security fixes and harm business agility.",
+      "Eliminating CAB removes structured risk oversight for complex production changes."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q77",
+    "domain": 3,
+    "topic": "Emergency Change Review",
+    "q": "To stop an active exploit against a public web gateway, IT applied an emergency configuration change outside the regular CAB schedule. What MUST occur immediately after service stability is restored?",
+    "options": [
+      "Leave the temporary fix undocumented until the next annual security assessment.",
+      "Delete the emergency ticket so audit reports show zero out-of-band modifications.",
+      "Reprimand the on-call engineer for bypassing the weekly CAB meeting.",
+      "Conduct a formal post-implementation review, document the change, and assess any residual risk."
+    ],
+    "answer": 3,
+    "whyRight": "Emergency procedures allow rapid mitigation but require retrospective CAB review, documentation, and verification of side effects.",
+    "whyWrong": [
+      "Undocumented changes create configuration drift and hidden vulnerabilities.",
+      "Deleting records destroys audit trails and violates governance accountability.",
+      "Punishing authorized emergency action discourages timely incident containment."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q78",
+    "domain": 3,
+    "topic": "Unauthorized Change Detection",
+    "q": "Despite a formal change policy, management suspects system administrators occasionally modify production settings without approved tickets. Which control BEST detects this behavior?",
+    "options": [
+      "Asking administrators to sign an annual attestation stating they followed policy.",
+      "Automated configuration integrity monitoring reconciled regularly against approved change records.",
+      "Increasing the minimum password length required to log into the ticketing portal.",
+      "Restricting change-request submissions to business hours only."
+    ],
+    "answer": 1,
+    "whyRight": "Reconciling automated configuration change logs against authorized tickets reliably surfaces unapproved production modifications.",
+    "whyWrong": [
+      "Self-attestations rely on trust and do not detect actual undocumented actions.",
+      "Ticketing password complexity does not catch bypassed change workflows.",
+      "Restricting submission hours does not prevent direct unauthorized system edits."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q79",
+    "domain": 3,
+    "topic": "Configuration Drift Control",
+    "q": "Six months after deploying hardened cloud virtual machines, an assessment finds widespread insecure deviations across instances. Which program approach BEST prevents recurring configuration drift?",
+    "options": [
+      "Emailing the PDF hardening standard to cloud engineers every quarter.",
+      "Disabling cloud management APIs so no updates can ever be applied.",
+      "Enforcing infrastructure-as-code baselines with automated continuous drift detection and remediation.",
+      "Conducting manual screenshot audits of server settings once every two years."
+    ],
+    "answer": 2,
+    "whyRight": "Declarative baselines paired with automated drift monitoring keep systems continuously aligned with approved security standards.",
+    "whyWrong": [
+      "Distributing documents does not prevent or detect unauthorized runtime deviations.",
+      "Disabling management APIs breaks legitimate patching and operations.",
+      "Biennial manual checks leave misconfigurations exposed for long periods."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q80",
+    "domain": 3,
+    "topic": "Hardening Exception Governance",
+    "q": "A mission-critical manufacturing application fails to start when a mandatory OS hardening setting is enabled. What is the BEST course of action for the Information Security Manager?",
+    "options": [
+      "Approve a time-bound exception with compensating controls and formal risk owner sign-off.",
+      "Allow IT to disable the setting informally without recording an exception.",
+      "Lower the enterprise-wide OS hardening baseline so the application runs smoothly.",
+      "Force the hardening setting anyway even though manufacturing operations will halt."
+    ],
+    "answer": 0,
+    "whyRight": "Documented, expiring exceptions with compensating controls and risk owner accountability balance security with business continuity.",
+    "whyWrong": [
+      "Informal unrecorded waivers create blind spots and audit findings.",
+      "Weakening the global baseline unnecessarily exposes unaffected systems.",
+      "Halting core business operations without executive risk alignment violates governance."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q81",
+    "domain": 3,
+    "topic": "Change Rollback Governance",
+    "q": "Why should an Information Security Manager insist that major production security upgrades include a tested rollback plan before CAB approval?",
+    "options": [
+      "To guarantee that newly patched vulnerabilities can be safely re-enabled permanently.",
+      "To eliminate the need for pre-production testing in staging environments.",
+      "To shift financial liability for software bugs onto the change manager.",
+      "To preserve service availability and prevent insecure ad-hoc workarounds if deployment fails."
+    ],
+    "answer": 3,
+    "whyRight": "Tested back-out procedures protect availability and stop teams from disabling security controls in panic during failed upgrades.",
+    "whyWrong": [
+      "Rollbacks are temporary recovery options, not permanent vulnerability acceptance.",
+      "Pre-production testing remains essential to reduce the likelihood of failure.",
+      "Rollback plans manage operational resilience rather than legal liability."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q82",
+    "domain": 3,
+    "topic": "Release Segregation Duties",
+    "q": "In a small software company where the same developer writes code and deploys it directly to production, which control BEST mitigates unauthorized code changes?",
+    "options": [
+      "Allowing direct production deployment only on Friday evenings.",
+      "Mandatory independent peer code review and automated pipeline deployment gated by separate approval.",
+      "Backing up the production database once per month.",
+      "Requiring developers to log into production using a shared team administrator account."
+    ],
+    "answer": 1,
+    "whyRight": "Independent peer review and separated release authorization enforce segregation of duties even with lean engineering teams.",
+    "whyWrong": [
+      "Deployment timing does not prevent unauthorized code insertion.",
+      "Monthly backups do not prevent or detect covert logic tampering.",
+      "Shared admin credentials destroy individual accountability."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q83",
+    "domain": 3,
+    "topic": "Risk-Based Vulnerability Triage",
+    "q": "A vulnerability scan returns 1,200 high-severity findings, exceeding IT's monthly remediation capacity. How should the Information Security Manager prioritize remediation FIRST?",
+    "options": [
+      "Combine asset criticality, external exposure, and active threat exploitability to rank risk.",
+      "Defer all patching until the scanner vendor releases a cleaner dashboard.",
+      "Remediate findings strictly in alphabetical order by hostname.",
+      "Patch every vulnerability with the highest base CVSS score regardless of asset exposure."
+    ],
+    "answer": 0,
+    "whyRight": "Contextual risk prioritization directs scarce remediation capacity to critical, exposed, and actively targeted assets first.",
+    "whyWrong": [
+      "Delaying remediation leaves high-risk exposures open unnecessarily.",
+      "Alphabetical ordering ignores business impact and threat likelihood.",
+      "Raw CVSS base scores ignore whether an asset is isolated or business-critical."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q84",
+    "domain": 3,
+    "topic": "Exploitability Threat Intel",
+    "q": "How do Known Exploited Vulnerabilities (KEV) catalogs and Exploit Prediction Scoring System (EPSS) metrics BEST improve a vulnerability management program?",
+    "options": [
+      "They automatically deploy missing operating system updates across all endpoints.",
+      "They eliminate the need to maintain an accurate enterprise asset inventory.",
+      "They focus remediation teams on flaws with confirmed or high-likelihood real-world exploitation.",
+      "They replace business impact assessments for mission-critical applications."
+    ],
+    "answer": 2,
+    "whyRight": "Exploitation intelligence narrows overwhelming vulnerability backlogs to flaws attackers are actively or likely abusing.",
+    "whyWrong": [
+      "Prioritization feeds inform triage; they do not execute patch deployment.",
+      "Asset inventory remains foundational to know where vulnerable systems reside.",
+      "Business criticality must still be combined with exploit likelihood."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q85",
+    "domain": 3,
+    "topic": "Remediation SLA Governance",
+    "q": "An organization applies a single 30-day patch deadline to all systems, resulting in delayed fixes for internet-facing critical flaws and unnecessary disruption to isolated test labs. What is the BEST improvement?",
+    "options": [
+      "Shorten the universal deadline to 24 hours for every vulnerability on every host.",
+      "Establish tiered remediation SLAs aligned to vulnerability risk, exposure, and asset criticality.",
+      "Remove formal SLAs and let each IT administrator decide patch timing informally.",
+      "Extend the universal deadline to 90 days so every team achieves 100% compliance."
+    ],
+    "answer": 1,
+    "whyRight": "Risk-tiered SLAs enforce rapid action on critical exposed threats while giving proportionate timelines for lower-risk assets.",
+    "whyWrong": [
+      "Universal 24-hour patching causes operational instability and alert fatigue.",
+      "Removing SLAs eliminates measurable accountability and governance oversight.",
+      "Uniform 90-day delays leave internet-facing critical flaws exposed far too long."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q86",
+    "domain": 3,
+    "topic": "Virtual Patching Controls",
+    "q": "A critical remote-execution flaw is disclosed in an enterprise ERP portal, but the vendor patch cannot be installed until a scheduled weekend outage in ten days. What is the BEST interim risk-mitigation action?",
+    "options": [
+      "Publish an internal notice telling employees not to exploit the ERP system.",
+      "Disable vulnerability scanning on the ERP server until the patch is applied.",
+      "Accept the vulnerability permanently so future upgrades are not needed.",
+      "Deploy WAF/IPS virtual patching rules and restrict access while tracking the scheduled vendor patch."
+    ],
+    "answer": 3,
+    "whyRight": "Virtual patching and access restrictions reduce immediate exploitability as compensating controls until permanent remediation occurs.",
+    "whyWrong": [
+      "Employee notices do not protect against external attackers or compromised hosts.",
+      "Hiding scanner findings removes visibility without reducing actual risk.",
+      "Permanent acceptance of a critical flaw exceeds prudent risk tolerance."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q87",
+    "domain": 3,
+    "topic": "Authenticated Scan Value",
+    "q": "A company currently runs only external unauthenticated vulnerability scans. What is the PRIMARY reason to add authenticated (credentialed) scanning to the vulnerability management program?",
+    "options": [
+      "Authenticated scans detect missing local patches and internal misconfigurations invisible from the network.",
+      "Authenticated scans require zero coordination with system administrators.",
+      "Unauthenticated scans automatically exploit systems and cause production crashes.",
+      "Authenticated scans eliminate the need to assess external perimeter attack surfaces."
+    ],
+    "answer": 0,
+    "whyRight": "Credentialed scans inspect installed packages, registry settings, and local configs that external network probes cannot see.",
+    "whyWrong": [
+      "Credentialed scanning requires secure credential governance and admin coordination.",
+      "Standard unauthenticated vulnerability scans are generally non-exploitative probes.",
+      "External unauthenticated scans remain vital to see what an outside attacker observes."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q88",
+    "domain": 3,
+    "topic": "Patch Validation Governance",
+    "q": "Last month, an urgent security patch pushed straight to production servers caused an eight-hour revenue outage. How should the Information Security Manager strengthen patch governance?",
+    "options": [
+      "Instruct the security team to stop notifying IT when critical patches are released.",
+      "Apply patches only to non-production servers going forward.",
+      "Require staged patch validation in a representative test group before enterprise-wide deployment.",
+      "Suspend all security patching for six months to reassure business stakeholders."
+    ],
+    "answer": 2,
+    "whyRight": "Phased testing in representative staging and pilot rings catches regressions early without abandoning timely remediation.",
+    "whyWrong": [
+      "Withholding vulnerability alerts breaks risk management transparency.",
+      "Leaving production unpatched fails to protect live business assets.",
+      "Halting patching trades operational stability for severe security exposure."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q89",
+    "domain": 3,
+    "topic": "Remediation Accountability",
+    "q": "Overdue critical vulnerabilities keep growing because IT operations expects the information security team to patch servers directly, while security lacks operational ownership. What is the BEST managerial resolution?",
+    "options": [
+      "Outsource vulnerability scanning to a new vendor without changing internal workflows.",
+      "Grant the security analyst team unrestricted admin rights to reboot production servers at will.",
+      "Reclassify all overdue critical findings as low-risk to clear the backlog.",
+      "Define clear remediation ownership for asset owners backed by executive-level SLA reporting."
+    ],
+    "answer": 3,
+    "whyRight": "Assigning patching accountability to system owners with leadership visibility aligns authority, operational knowledge, and governance.",
+    "whyWrong": [
+      "Changing scanners does not solve internal accountability gaps.",
+      "Security executing ad-hoc production changes violates segregation of duties and risks outages.",
+      "Downgrading severity masks real risk without fixing exposures."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q90",
+    "domain": 3,
+    "topic": "End-of-Life OT Governance",
+    "q": "A hospital relies on specialized medical imaging devices running an embedded OS that the manufacturer no longer patches. What is the BEST long-term governance strategy?",
+    "options": [
+      "Disconnect the imaging devices permanently even if patient diagnostics cease.",
+      "Isolate devices on segmented VLANs with strict monitoring, document risk acceptance, and budget lifecycle replacement.",
+      "Install unauthorized third-party kernel patches downloaded from public forums.",
+      "Exclude the devices from the asset inventory so they do not trigger audit alerts."
+    ],
+    "answer": 1,
+    "whyRight": "Layered isolation, formal risk governance, and planned modernization protect clinical availability while containing legacy risk.",
+    "whyWrong": [
+      "Abruptly halting clinical care violates business and patient-safety priorities.",
+      "Unsupported community patches can void medical certifications and brick devices.",
+      "Omitting assets from inventory creates dangerous governance blind spots."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q91",
+    "domain": 3,
+    "topic": "Security in RFP Stage",
+    "q": "A business unit regularly brings nearly finalized vendor contracts to information security one day before signature, forcing rushed risk exceptions. What process change BEST resolves this?",
+    "options": [
+      "Integrate mandatory security requirements and screening gates into the procurement RFP stage.",
+      "Allow business units to waive security requirements for vendors under $250,000.",
+      "Transfer the entire procurement department under the CISO.",
+      "Refuse to review any third-party contracts submitted with less than 30 days' notice."
+    ],
+    "answer": 0,
+    "whyRight": "Embedding security into early procurement and RFP criteria filters high-risk vendors before business lock-in occurs.",
+    "whyWrong": [
+      "Low contract value does not guarantee low data sensitivity or breach impact.",
+      "Reorganizing procurement is unnecessary when stage-gate governance solves the workflow.",
+      "Flat refusal causes business units to bypass security entirely."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q92",
+    "domain": 3,
+    "topic": "Due Diligence Questionnaires",
+    "q": "Why do mature third-party risk programs adopt standardized questionnaires such as SIG or CAIQ scaled to vendor risk tiers?",
+    "options": [
+      "They eliminate the need to review independent audit reports or evidence.",
+      "They serve as legally binding replacements for Master Services Agreements.",
+      "They establish consistent, proportionate control evaluation while reducing assessment friction.",
+      "They automatically verify that vendor employees pass background checks in real time."
+    ],
+    "answer": 2,
+    "whyRight": "Tiered standard questionnaires provide structured, comparable due diligence matched to each vendor's risk profile.",
+    "whyWrong": [
+      "High-risk vendors still require independent evidence such as SOC 2 or ISO reports.",
+      "Questionnaires gather assurance data and do not replace contractual obligations.",
+      "Self-reported questionnaires do not perform real-time verification."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q93",
+    "domain": 3,
+    "topic": "SOC 1 vs SOC 2 Scope",
+    "q": "An enterprise is onboarding two vendors: a payroll processor impacting financial statements and a cloud CRM storing customer communications. Which attestation pairing is MOST appropriate?",
+    "options": [
+      "SOC 3 for the payroll processor and no assurance report for the CRM.",
+      "SOC 1 for the payroll processor's financial controls and SOC 2 for the CRM's security controls.",
+      "SOC 2 for financial reporting controls and SOC 1 for cloud availability controls.",
+      "SOC 1 exclusively for both vendors because both charge monthly fees."
+    ],
+    "answer": 1,
+    "whyRight": "SOC 1 addresses internal controls over financial reporting (ICFR), whereas SOC 2 evaluates security and Trust Services Criteria.",
+    "whyWrong": [
+      "SOC 3 lacks detail, and skipping CRM assurance leaves customer data unvetted.",
+      "This reverses the distinct purposes of SOC 1 and SOC 2.",
+      "Billing models do not determine whether financial-reporting or security assurance applies."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q94",
+    "domain": 3,
+    "topic": "SOC 3 Report Limitations",
+    "q": "During due diligence for a high-risk SaaS provider handling confidential HR data, the vendor supplies only a SOC 3 report. Why should the Information Security Manager request additional assurance?",
+    "options": [
+      "A SOC 3 covers only physical data center fire suppression systems.",
+      "A SOC 3 is valid only for financial-statement audits.",
+      "A SOC 3 report is prepared internally by the vendor without an independent CPA firm.",
+      "A SOC 3 is a high-level public summary that omits detailed control tests and audit exceptions."
+    ],
+    "answer": 3,
+    "whyRight": "SOC 3 reports are general-use marketing summaries lacking the detailed testing results and exceptions needed for high-risk vetting.",
+    "whyWrong": [
+      "SOC 3 summarizes Trust Services Criteria broadly, not just fire systems.",
+      "Financial-statement controls fall under SOC 1, not SOC 3.",
+      "SOC 3 is issued by an independent CPA, just in abbreviated form."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q95",
+    "domain": 3,
+    "topic": "SOC 2 Bridge Letters",
+    "q": "A critical vendor provides a clean SOC 2 Type II report, but the audit period ended five months ago. What should the Information Security Manager request to address the coverage gap?",
+    "options": [
+      "A management-signed bridge letter attesting that no material control degradation occurred since the report date.",
+      "A copy of the vendor's raw firewall logs for the past five months.",
+      "A list of all vendor employees hired in the last five months.",
+      "An immediate termination of the vendor relationship for noncompliance."
+    ],
+    "answer": 0,
+    "whyRight": "A bridge (gap) letter provides formal vendor management assurance covering the interval between audit periods.",
+    "whyWrong": [
+      "Raw firewall logs are impractical and do not establish holistic control continuity.",
+      "Hiring lists do not demonstrate sustained control operating effectiveness.",
+      "An audit-cycle timing gap is routine and does not alone warrant termination."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q96",
+    "domain": 3,
+    "topic": "Complementary User Controls",
+    "q": "While reviewing a SaaS vendor's SOC 2 Type II report, the Information Security Manager finds an extensive section on Complementary User Entity Controls (CUECs). What action is MOST important?",
+    "options": [
+      "Demand the vendor remove the CUEC section and assume all customer-side responsibilities.",
+      "Ignore the CUECs because the auditor already issued an unqualified opinion on the vendor.",
+      "Verify that the internal organization has implemented and monitors each required customer-side control.",
+      "Forward the CUEC list to external regulators as proof of full compliance."
+    ],
+    "answer": 2,
+    "whyRight": "Vendor assurance assumes the customer fulfills its CUECs (such as SSO, RBAC, and offboarding) under the shared-responsibility model.",
+    "whyWrong": [
+      "Vendors cannot manage customer-controlled user provisioning and internal policies.",
+      "An unqualified vendor opinion does not cover unimplemented customer controls.",
+      "Listing CUECs without verifying internal execution does not prove compliance."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q97",
+    "domain": 3,
+    "topic": "ISO 27001 Scope Review",
+    "q": "A prospective cloud vendor presents a valid ISO/IEC 27001 certificate during security vetting. What should the Information Security Manager verify FIRST?",
+    "options": [
+      "The certification scope and Statement of Applicability to ensure the contracted service is included.",
+      "Whether the vendor uses the same SIEM product as the enterprise.",
+      "The total number of employees working in the vendor's sales department.",
+      "The aesthetic layout and watermark quality of the certificate document."
+    ],
+    "answer": 0,
+    "whyRight": "ISO 27001 certifications often cover limited units or locations, so confirming the contracted service lies within scope is critical.",
+    "whyWrong": [
+      "Specific tool alignment is unnecessary compared to verified ISMS scope.",
+      "Sales headcount has no bearing on whether the service is certified.",
+      "Document formatting does not establish control relevance."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q98",
+    "domain": 3,
+    "topic": "Breach Notification SLAs",
+    "q": "An enterprise subject to a 72-hour regulatory breach-reporting mandate is negotiating a cloud vendor agreement. Which contractual clause is MOST critical for incident governance?",
+    "options": [
+      "A clause transferring statutory regulatory notification responsibility entirely to the vendor.",
+      "A clause allowing the vendor to notify customers only after full forensic investigation concludes.",
+      "A requirement that the vendor publish all security incidents immediately on social media.",
+      "Mandatory vendor breach notification within a defined short window (e.g., 24–48 hours) from discovery, with cooperation duties."
+    ],
+    "answer": 3,
+    "whyRight": "Short, unambiguous notification windows give the data controller sufficient time to assess impact and meet regulatory deadlines.",
+    "whyWrong": [
+      "Legal accountability for regulatory reporting generally remains with the data controller.",
+      "Waiting for full forensics can easily exceed mandatory 72-hour reporting clocks.",
+      "Premature public disclosure risks inaccurate reporting and legal exposure."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q99",
+    "domain": 3,
+    "topic": "Fourth-Party Subprocessors",
+    "q": "A key SaaS vendor delegates customer data storage and analytics to several downstream fourth-party subprocessors. Which governance mechanism BEST manages this concentration and supply-chain risk?",
+    "options": [
+      "Forbidding the vendor from using any public cloud infrastructure whatsoever.",
+      "Requiring subprocessor disclosure, flow-down security obligations, and advance notice of changes.",
+      "Relying verbally on the vendor's assurance that its partners are trustworthy.",
+      "Conducting unannounced physical inspections at every subprocessor's headquarters."
+    ],
+    "answer": 1,
+    "whyRight": "Contractual transparency, flow-down security standards, and change-notification rights maintain visibility and enforceability across fourth parties.",
+    "whyWrong": [
+      "Banning cloud infrastructure is impractical for modern SaaS delivery.",
+      "Verbal assurances lack enforceability and auditability.",
+      "Unannounced inspections of large fourth-party providers are rarely feasible."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q100",
+    "domain": 3,
+    "topic": "Ongoing Vendor Monitoring",
+    "q": "An enterprise conducts thorough vendor vetting before onboarding but never reassesses vendors afterward. What is the BEST way to establish ongoing third-party governance?",
+    "options": [
+      "Wait until a vendor announces a public data breach before reviewing its controls.",
+      "Cancel all vendor contracts automatically after twelve months regardless of performance.",
+      "Implement risk-tiered periodic reassessments supplemented by continuous security posture and SLA monitoring.",
+      "Re-run an exhaustive 400-question assessment for every low-risk office supplier every month."
+    ],
+    "answer": 2,
+    "whyRight": "Combining tier-based periodic reviews with continuous threat and SLA monitoring detects posture degradation proactively.",
+    "whyWrong": [
+      "Reactive post-breach reviews fail to catch deteriorating controls early.",
+      "Arbitrary annual cancellations disrupt business continuity unnecessarily.",
+      "Exhaustive monthly reviews for low-risk vendors waste resources without matching risk."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q101",
+    "domain": 3,
+    "topic": "Right-to-Audit Negotiation",
+    "q": "A hyperscale cloud provider refuses a contract clause permitting customer staff to perform unrestricted on-site physical audits of its multi-tenant data centers. What is the MOST practical governance compromise?",
+    "options": [
+      "Accept independent third-party audit reports and certifications paired with conditional for-cause audit rights.",
+      "Ask the cloud provider to waive SOC 2 audits in exchange for lower subscription pricing.",
+      "Drop all security assurance terms from the agreement to close the deal faster.",
+      "Insist on physical data center access even if it blocks strategic cloud adoption indefinitely."
+    ],
+    "answer": 0,
+    "whyRight": "Multi-tenant cloud providers protect other tenants by substituting accredited third-party attestations and targeted for-cause review rights.",
+    "whyWrong": [
+      "Trading independent assurance for discounts increases unmitigated risk.",
+      "Removing assurance terms eliminates vital governance visibility.",
+      "Rigidly demanding multi-tenant walk-throughs stalls business without proportional risk gain."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q102",
+    "domain": 3,
+    "topic": "Vendor Offboarding Security",
+    "q": "An organization is terminating its contract with a managed HR SaaS provider. Which set of security actions is MOST critical during offboarding?",
+    "options": [
+      "Delete the vendor's contact information from the procurement database first.",
+      "Keep API integration tokens active for six months in case HR needs historical queries.",
+      "Request a new SOC 2 Type I report after the contract has ended.",
+      "Revoke federated/API access, confirm complete data return, and obtain formal proof of data destruction."
+    ],
+    "answer": 3,
+    "whyRight": "Cutting access, retrieving business records, and verifying sanitization prevent residual data exposure and unauthorized access.",
+    "whyWrong": [
+      "Deleting vendor contacts prematurely hinders follow-up on destruction verification.",
+      "Leaving live tokens open creates orphaned access vulnerabilities.",
+      "A post-termination Type I report does not confirm secure return or erasure of enterprise data."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q103",
+    "domain": 3,
+    "topic": "Physical Life Safety",
+    "q": "While upgrading fire suppression and badge-access locks in an on-premises server room, a facilities lead suggests fail-secure doors that remain locked during fire alarms to prevent server theft. How should the Information Security Manager respond?",
+    "options": [
+      "Require employees to carry physical crowbars inside the data center as a workaround.",
+      "Disable fire alarms inside the server room to avoid accidental door unlocks.",
+      "Reject the proposal because human life safety must take precedence through fail-safe egress controls.",
+      "Approve fail-secure locks on all exits because server confidentiality is the highest priority."
+    ],
+    "answer": 2,
+    "whyRight": "In security governance, protecting human life always overrides asset or data protection, requiring safe emergency egress.",
+    "whyWrong": [
+      "Improvised tools do not meet life-safety codes or ethical governance standards.",
+      "Disabling fire detection endangers both personnel and facility assets.",
+      "Trapping personnel during a fire creates catastrophic safety and legal liability."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q104",
+    "domain": 3,
+    "topic": "Layered Physical Defense",
+    "q": "A research lab relies solely on a lobby reception desk to prevent unauthorized access to prototype servers. Which physical governance strategy BEST strengthens protection?",
+    "options": [
+      "Allow all employees universal badge access to the server room to reduce admin tickets.",
+      "Implement layered controls including perimeter access, badge-controlled zones, visitor escorting, and locked server racks.",
+      "Replace the receptionist with a sign-in clipboard on an unmonitored table.",
+      "Post warning signs outside the building stating that security cameras are active."
+    ],
+    "answer": 1,
+    "whyRight": "Defense-in-depth layers multiple preventive and detective barriers so a single bypass cannot compromise critical assets.",
+    "whyWrong": [
+      "Universal server-room access violates least privilege and physical zoning.",
+      "An unmonitored clipboard weakens control below the existing reception baseline.",
+      "Deterrent signage alone provides no physical access barrier."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q105",
+    "domain": 3,
+    "topic": "Tailgating Governance",
+    "q": "Physical penetration tests reveal that polite employees routinely hold badge-controlled doors open for strangers carrying coffee. What combination of controls BEST addresses tailgating?",
+    "options": [
+      "Deploying physical entry controls such as turnstiles or mantraps alongside staff awareness empowering challenges.",
+      "Installing brighter hallway lighting without changing entry controls.",
+      "Replacing badge readers with shared four-digit keypad PINs.",
+      "Banning employees from carrying beverages near entryways."
+    ],
+    "answer": 0,
+    "whyRight": "Combining physical anti-tailgating barriers with a supportive challenge culture tackles both mechanical and human factors.",
+    "whyWrong": [
+      "Lighting improves visibility but does not physically prevent piggybacking.",
+      "Shared keypad PINs weaken individual accountability and are easily shoulder-surfed.",
+      "Beverage rules fail to address the underlying social-engineering behavior."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q106",
+    "domain": 3,
+    "topic": "Visitor Access Governance",
+    "q": "An external audit finds that contractors and guests regularly roam restricted engineering floors unescorted without recorded departure times. What is the BEST corrective program control?",
+    "options": [
+      "Issue permanent employee access badges to frequent contractors so they bypass reception.",
+      "Eliminate all external vendor visits even for required hardware maintenance.",
+      "Rely on hallway CCTV footage reviewed only if an asset is reported stolen.",
+      "Enforce mandatory sign-in/sign-out logging, visually distinct expiring visitor badges, and continuous escorting."
+    ],
+    "answer": 3,
+    "whyRight": "Verifiable logs, expiring visual identification, and mandatory escorts provide proactive accountability in sensitive areas.",
+    "whyWrong": [
+      "Permanent badges for non-employees undermine access governance and offboarding control.",
+      "Banning all visits disrupts essential facility and hardware maintenance.",
+      "Post-incident camera review is purely reactive and does not prevent unauthorized access."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q107",
+    "domain": 3,
+    "topic": "Data Center Environmental",
+    "q": "A regional utility experiences frequent brief voltage drops and summer cooling failures affecting an on-premises server room. Which governance approach BEST protects availability?",
+    "options": [
+      "Relocate servers into an unventilated basement closet to stay cooler.",
+      "Align UPS, backup generator, redundant HVAC, and environmental sensor monitoring to business RTO targets.",
+      "Shut down business-critical servers manually every afternoon during summer months.",
+      "Purchase cyber-insurance and omit physical power redundancy controls."
+    ],
+    "answer": 1,
+    "whyRight": "Environmental resilience controls sized to business continuity objectives prevent hardware failure and unplanned downtime.",
+    "whyWrong": [
+      "Unventilated basements increase overheating and water-damage risks.",
+      "Manual daily shutdowns directly harm business availability.",
+      "Insurance transfers financial loss but does not maintain operational uptime."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q108",
+    "domain": 3,
+    "topic": "Hybrid Workspace Security",
+    "q": "After adopting a permanent hybrid work model, employees routinely handle sensitive client files in cafes and shared home spaces. Which set of program controls BEST reduces data exposure?",
+    "options": [
+      "Forbid remote employees from using corporate VPNs to simplify network troubleshooting.",
+      "Allow employees to download client spreadsheets onto personal USB drives for offline convenience.",
+      "Mandate full-disk encryption, MDM-enforced screen locks, privacy filters, and clear remote-work security standards.",
+      "Require security personnel to conduct quarterly physical inspections of employee homes."
+    ],
+    "answer": 2,
+    "whyRight": "Layered endpoint protection, visual privacy controls, and clear remote policies protect confidentiality outside corporate perimeters.",
+    "whyWrong": [
+      "Removing encrypted transport increases interception risk on untrusted networks.",
+      "Personal removable media heightens data loss and leakage risk.",
+      "In-home physical inspections are intrusive, unscalable, and legally problematic."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q109",
+    "domain": 3,
+    "topic": "Role-Based Awareness",
+    "q": "An enterprise delivers the same 45-minute generic security slideshow to every employee once a year, yet finance staff still fall for wire-fraud scams and developers introduce injection flaws. What is the BEST program redesign?",
+    "options": [
+      "Deliver role-based training tailored to each job function's specific threat exposures.",
+      "Replace all training with a printed security policy handbook mailed to employees.",
+      "Exempt technical teams and executives from training to focus solely on new hires.",
+      "Lengthen the universal annual slideshow to two hours for all staff."
+    ],
+    "answer": 0,
+    "whyRight": "Role-based education addresses concrete job risks—such as BEC verification for finance and secure coding for engineers.",
+    "whyWrong": [
+      "Static handbooks rarely change operational behavior.",
+      "High-privilege groups like developers and executives face elevated targeted threats.",
+      "Longer generic slides increase fatigue without teaching role-relevant skills."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q110",
+    "domain": 3,
+    "topic": "Awareness Behavior Metrics",
+    "q": "The CISO presents a 99% annual security training completion rate to the board, yet real phishing compromises continue rising. Which metric BEST measures actual awareness program effectiveness?",
+    "options": [
+      "Total budget spent per employee on awareness videos.",
+      "Trends in suspicious email reporting rates, reduced click-through rates, and fewer policy-violation incidents.",
+      "Total number of security posters hung in corporate break rooms.",
+      "Average speed at which employees click through the online training quiz."
+    ],
+    "answer": 1,
+    "whyRight": "Behavioral outcome metrics confirm whether training translates into safer daily decisions and faster threat reporting.",
+    "whyWrong": [
+      "Spending levels measure input cost, not risk-reduction effectiveness.",
+      "Poster counts measure activity rather than workforce behavior change.",
+      "Fast quiz completion often signals disengagement rather than mastery."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q111",
+    "domain": 3,
+    "topic": "Phishing Simulation Culture",
+    "q": "A manager suggests publishing a monthly 'wall of shame' listing employees who click simulated phishing links to force compliance. Why should the Information Security Manager advise against this?",
+    "options": [
+      "Phishing simulations are prohibited by all international security frameworks.",
+      "Public shaming eliminates the need for technical email filtering controls.",
+      "Employees who click simulated links never benefit from follow-up coaching.",
+      "Punitive shaming breeds fear and discourages staff from reporting real security incidents quickly."
+    ],
+    "answer": 3,
+    "whyRight": "Constructive just-in-time coaching builds psychological safety so staff promptly report actual mistakes instead of hiding them.",
+    "whyWrong": [
+      "Well-governed phishing simulations are widely recognized awareness tools.",
+      "Technical filtering remains necessary regardless of human awareness programs.",
+      "Targeted micro-coaching significantly improves future recognition."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q112",
+    "domain": 3,
+    "topic": "Executive Security Training",
+    "q": "What should be the PRIMARY focus of a targeted security awareness briefing for C-suite executives and board members?",
+    "options": [
+      "Memorizing internal IP addressing schemes for corporate data centers.",
+      "Troubleshooting endpoint antivirus update failures on corporate laptops.",
+      "Strategic cyber risk governance, executive impersonation/BEC fraud, and crisis decision accountability.",
+      "Configuring intrusion detection signatures and packet-capture filters."
+    ],
+    "answer": 2,
+    "whyRight": "Executive education should address leadership's specific risks, fiduciary oversight duties, and high-value targeting like BEC.",
+    "whyWrong": [
+      "Network addressing details are irrelevant to executive governance.",
+      "Endpoint troubleshooting belongs to IT support rather than leadership.",
+      "Hands-on IDS tuning is a technical SOC operational task."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q113",
+    "domain": 3,
+    "topic": "Developer Security Education",
+    "q": "Application security scans keep uncovering the same authentication and input-validation flaws across new releases. Which educational initiative MOST effectively breaks this pattern?",
+    "options": [
+      "Providing recurring hands-on secure coding labs tailored to the team's tech stack and real defect trends.",
+      "Restricting developers from seeing vulnerability scan descriptions to avoid distraction.",
+      "Sending quarterly compliance reminders to read the corporate acceptable-use policy.",
+      "Requiring developers to complete general physical-tailgating awareness modules."
+    ],
+    "answer": 0,
+    "whyRight": "Practical, language-specific secure coding exercises tied to observed defect patterns directly build preventative engineering capability.",
+    "whyWrong": [
+      "Hiding flaw details prevents developers from learning root-cause fixes.",
+      "Acceptable-use reminders do not teach secure software design or coding practices.",
+      "Physical awareness does not remedy application-layer coding flaws."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q114",
+    "domain": 3,
+    "topic": "Sustaining Security Culture",
+    "q": "Employee recall of annual security training drops sharply within two months of completion. Which approach BEST sustains long-term secure behaviors?",
+    "options": [
+      "Extending the single annual course from one hour to four hours.",
+      "Reinforcing training with periodic micro-learning, timely threat briefs, and departmental security champions.",
+      "Testing employees only during onboarding and never again.",
+      "Sending daily lengthy technical CVE bulletins to non-technical staff."
+    ],
+    "answer": 1,
+    "whyRight": "Continuous bite-sized touchpoints and peer champions embed security habits into routine business workflows.",
+    "whyWrong": [
+      "Longer annual marathons still suffer from rapid forgetting and disengagement.",
+      "One-time onboarding education quickly becomes outdated as threats evolve.",
+      "Technical CVE floods overwhelm non-technical staff and cause alert fatigue."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q115",
+    "domain": 3,
+    "topic": "Security Skills Matrix",
+    "q": "An enterprise is expanding into multi-cloud workloads and AI products, but the security team consists mainly of traditional perimeter engineers. What should the Information Security Manager develop FIRST?",
+    "options": [
+      "A requisition to purchase five additional cloud security tools before training anyone.",
+      "A policy forbidding business units from adopting cloud or AI services.",
+      "A team skills matrix mapped to target program capabilities to guide upskilling, hiring, and outsourcing.",
+      "An immediate termination plan for all legacy network security engineers."
+    ],
+    "answer": 2,
+    "whyRight": "A skills gap assessment aligns workforce development, recruiting, and external support directly with strategic roadmap demands.",
+    "whyWrong": [
+      "Buying tools without skilled operators leads to shelfware and misconfigurations.",
+      "Blocking business innovation drives shadow IT rather than managing risk.",
+      "Replacing experienced staff ignores valuable institutional knowledge that can be upskilled."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q116",
+    "domain": 3,
+    "topic": "Key-Person Risk Control",
+    "q": "Only one senior architect understands the enterprise's custom PKI and identity federation infrastructure, creating severe operational risk if they leave. What is the BEST managerial control?",
+    "options": [
+      "Decommission PKI and revert to static passwords across all services.",
+      "Offer the architect a higher bonus while keeping documentation informal to save time.",
+      "Restrict all other team members from accessing PKI documentation for confidentiality.",
+      "Mandate documented operational runbooks, structured cross-training, and backup coverage."
+    ],
+    "answer": 3,
+    "whyRight": "Documentation, cross-training, and designated backups eliminate single-point-of-failure dependency on one individual.",
+    "whyWrong": [
+      "Removing PKI degrades security posture unnecessarily.",
+      "Compensation alone does not prevent sudden unavailability or knowledge loss.",
+      "Siloing knowledge intensifies key-person risk rather than protecting security."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q117",
+    "domain": 3,
+    "topic": "MSSP Accountability",
+    "q": "Executive leadership plans to outsource 24/7 SOC monitoring to a Managed Security Service Provider (MSSP), assuming this transfers all breach accountability to the vendor. What must the Information Security Manager clarify?",
+    "options": [
+      "While operational monitoring can be delegated, ultimate risk accountability remains with the organization.",
+      "Outsourcing to an MSSP removes the enterprise's need for an internal incident response plan.",
+      "An MSSP assumes full regulatory and fiduciary accountability for customer data breaches.",
+      "Operational tasks can be delegated to an MSSP, so internal oversight metrics are unnecessary."
+    ],
+    "answer": 0,
+    "whyRight": "Governance accountability cannot be outsourced; leadership remains responsible for oversight, SLAs, and regulatory impact.",
+    "whyWrong": [
+      "Internal response governance and business decisions remain essential alongside MSSP alerts.",
+      "Regulators and customers hold the enterprise accountable, not merely its service provider.",
+      "Continuous SLA and quality oversight is vital to verify MSSP performance."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q118",
+    "domain": 3,
+    "topic": "Co-Managed SOC Governance",
+    "q": "In a co-managed SOC shared between internal analysts and an MSSP, critical overnight alerts were missed because each party assumed the other was triaging them. What governance artifact BEST prevents recurrence?",
+    "options": [
+      "Giving the MSSP authority to shut down business systems without predefined criteria.",
+      "A documented RACI matrix with explicit escalation SLAs validated through joint tabletop exercises.",
+      "Replacing the SIEM platform with a different vendor's product.",
+      "Forwarding every raw firewall event to the CISO's personal mobile phone."
+    ],
+    "answer": 1,
+    "whyRight": "Clear role demarcation, tested handoff SLAs, and joint drills eliminate ambiguity in shared operational models.",
+    "whyWrong": [
+      "Unbounded shutdown authority risks severe accidental business disruption.",
+      "Tool replacement does not resolve unclear human responsibility boundaries.",
+      "Flooding executive devices with raw events creates noise without fixing triage ownership."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q119",
+    "domain": 3,
+    "topic": "CapEx vs OpEx Budgeting",
+    "q": "An Information Security Manager recommends migrating from self-hosted on-premises SIEM hardware to a cloud-native SaaS SIEM subscription. Which financial governance discussion is MOST important with the CFO?",
+    "options": [
+      "Hiding cloud ingestion costs inside the general facilities maintenance budget.",
+      "Explaining packet-inspection algorithms used inside the cloud SIEM.",
+      "Evaluating the shift from upfront capital expenditure (CapEx) to recurring operating expenditure (OpEx) and total cost of ownership.",
+      "Guaranteeing that subscription pricing will never change over the next decade."
+    ],
+    "answer": 2,
+    "whyRight": "Transitioning from capital hardware purchases to ongoing OpEx subscriptions requires financial alignment on cash flow, scaling, and TCO.",
+    "whyWrong": [
+      "Misclassifying security costs undermines budget transparency and financial governance.",
+      "Low-level technical algorithms do not address CFO financial-structure concerns.",
+      "Long-term SaaS pricing depends on usage volume and cannot be guaranteed indefinitely."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q120",
+    "domain": 3,
+    "topic": "Security Budget Justification",
+    "q": "The Information Security Manager is requesting a 20% budget increase to fund identity modernization and automated vulnerability remediation. Which justification is MOST persuasive to executive leadership?",
+    "options": [
+      "Presenting a raw list of 15,000 technical vulnerability IDs from last week's scan.",
+      "Warning executives that competitors spend more without relating spending to internal risk.",
+      "Highlighting the technical elegance of the new vendor's user interface.",
+      "Linking the investment to quantified risk reduction, regulatory obligations, and business-enablement outcomes."
+    ],
+    "answer": 3,
+    "whyRight": "Executives approve security funding when investments clearly connect to reduced business risk, compliance readiness, and strategic value.",
+    "whyWrong": [
+      "Raw technical counts lack business context and fail to demonstrate ROI.",
+      "Peer spending comparisons alone do not prove alignment with the firm's risk appetite.",
+      "Interface aesthetics do not justify material security budget increases."
+    ],
+    "source": "seed"
+  }
+]

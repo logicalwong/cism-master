@@ -455,8 +455,8 @@ export function MockExamTab({
 
         {mockLen > questions.length && (
           <div className="mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
-            Your current Phase 1 seed bank has <b>{questions.length}</b> unique questions (Phase 2 expands
-            this to 500). Launching now will run a weighted <b>{effectiveCount}-question</b> simulation.
+            Your question bank currently has <b>{questions.length}</b> questions. Launching now will run a
+            weighted <b>{effectiveCount}-question</b> simulation.
           </div>
         )}
 

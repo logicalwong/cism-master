@@ -1,0 +1,1102 @@
+[
+  {
+    "id": "d3q11",
+    "domain": 3,
+    "topic": "Program Charter",
+    "q": "Following a major corporate acquisition, an Information Security Manager is tasked with integrating the acquired subsidiary's IT environment into the enterprise security program. What should the manager do FIRST?",
+    "options": [
+      "Deploy the parent company's endpoint security agent across all acquired workstations.",
+      "Review and update the security program charter to confirm scope, authority, and governance accountability across the merged entity.",
+      "Migrate all subsidiary user accounts into the parent company's directory service.",
+      "Disconnect the subsidiary's external internet gateways until a penetration test finishes."
+    ],
+    "answer": 1,
+    "whyRight": "Updating the charter establishes formal executive mandate, scope, and authority across the combined organization before operational integration begins.",
+    "whyWrong": [
+      "Deploying tools without confirmed scope and authority creates operational and legal friction.",
+      "Directory migration is a downstream technical step requiring prior governance and risk alignment.",
+      "Severing connectivity prematurely disrupts acquired business operations without risk assessment."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q12",
+    "domain": 3,
+    "topic": "PMO Integration",
+    "q": "Business units frequently launch new digital initiatives that bypass security reviews until days before go-live, causing costly delays. What is the BEST way to address this recurring problem?",
+    "options": [
+      "Issue a quarterly report shaming project managers who bypassed security reviews.",
+      "Authorize the security team to block network traffic to any unreviewed application on launch day.",
+      "Require the CISO to personally attend every daily agile stand-up across all business units.",
+      "Embed mandatory security checkpoints and risk criteria into the enterprise Project Management Office (PMO) stage-gate lifecycle."
+    ],
+    "answer": 3,
+    "whyRight": "Embedding security into PMO stage-gates institutionalizes early review as a normal delivery requirement rather than a last-minute obstacle.",
+    "whyWrong": [
+      "Public shaming harms collaboration without fixing the broken intake process.",
+      "Blocking traffic at launch causes severe business disruption and reinforces adversarial relationships.",
+      "Attending daily stand-ups does not scale and confuses governance oversight with project execution."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q13",
+    "domain": 3,
+    "topic": "Resource Allocation",
+    "q": "An Information Security Manager has a fixed annual budget and must allocate funding across four global business units requesting new security controls. Which criterion should PRIMARILY drive allocation decisions?",
+    "options": [
+      "Prioritizing initiatives by quantified risk exposure, asset criticality, and strategic business impact.",
+      "Dividing the budget equally across all four business units to maintain internal fairness.",
+      "Funding whichever business unit has the largest employee headcount.",
+      "Approving the lowest-cost vendor proposals first to maximize the total number of tools deployed."
+    ],
+    "answer": 0,
+    "whyRight": "Risk-based allocation directs limited capital toward the highest business exposures and greatest risk reduction per dollar.",
+    "whyWrong": [
+      "Equal splits overfund low-risk units while leaving critical assets underprotected.",
+      "Headcount does not correlate directly with regulatory obligations or business risk exposure.",
+      "Maximizing tool count ignores whether controls address material enterprise risks."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q14",
+    "domain": 3,
+    "topic": "Roadmap Sequencing",
+    "q": "When designing a three-year security transformation roadmap, why should foundational asset inventory and identity governance generally precede advanced automated threat orchestration?",
+    "options": [
+      "Regulatory standards prohibit security automation during the first two years of a program.",
+      "Identity tools are always cheaper to license than orchestration platforms.",
+      "Automated detection and response depend on accurate asset context and identity authority to operate effectively.",
+      "Automation vendors refuse to sell software to organizations without an asset catalog."
+    ],
+    "answer": 2,
+    "whyRight": "Without reliable asset and identity baselines, advanced automation lacks context, generates noise, and risks disrupting unknown critical systems.",
+    "whyWrong": [
+      "Regulations mandate risk-appropriate outcomes rather than fixed two-year automation bans.",
+      "Sequencing is governed by architectural dependencies and risk, not license pricing.",
+      "Vendors routinely sell tools regardless of customer maturity."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q15",
+    "domain": 3,
+    "topic": "Build vs. Buy Staffing",
+    "q": "A mid-sized enterprise needs 24/7 security monitoring but struggles to recruit and retain specialized analysts. When evaluating an in-house SOC versus a Managed Security Service Provider (MSSP), what is the MOST important governance principle to remember?",
+    "options": [
+      "An in-house SOC is always more cost-effective over a five-year period regardless of scale.",
+      "Operational tasks can be delegated to an MSSP, but ultimate risk accountability remains with the organization.",
+      "An MSSP eliminates the need for internal incident escalation procedures.",
+      "Outsourcing operational monitoring transfers all regulatory and legal accountability to the MSSP."
+    ],
+    "answer": 1,
+    "whyRight": "While execution can be outsourced to address staffing gaps, governance accountability and risk ownership never leave the enterprise.",
+    "whyWrong": [
+      "24/7 staffing overhead often makes an in-house SOC far costlier for mid-sized firms.",
+      "Internal escalation and business decision-making remain essential during incidents.",
+      "Legal and regulatory responsibility cannot be transferred via outsourcing contracts."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q16",
+    "domain": 3,
+    "topic": "Federated Governance",
+    "q": "A decentralized global company has autonomous regional IT teams that frequently ignore headquarters' security policies because they view them as impractical. Which governance model is MOST effective for improving adoption?",
+    "options": [
+      "Establish centralized baseline standards paired with embedded regional security liaisons who tailor implementation to local business needs.",
+      "Eliminate enterprise-wide policies and let each region define its own acceptable risk level.",
+      "Revoke all administrative privileges from regional IT teams immediately.",
+      "Replace all regional IT directors with personnel from headquarters."
+    ],
+    "answer": 0,
+    "whyRight": "A federated model preserves consistent enterprise baselines while empowering local liaisons to bridge operational realities and build stakeholder buy-in.",
+    "whyWrong": [
+      "Fragmented risk appetites create unmanaged systemic exposure across the enterprise.",
+      "Abrupt privilege revocation halts regional operations and worsens resistance.",
+      "Replacing leadership is outside security's authority and ignores organizational culture."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q17",
+    "domain": 3,
+    "topic": "SABSA Framework",
+    "q": "An enterprise architect recommends adopting the SABSA framework to guide a security architecture overhaul. What is the PRIMARY strategic advantage of SABSA for an Information Security Manager?",
+    "options": [
+      "It provides pre-configured firewall and endpoint hardening scripts ready for immediate deployment.",
+      "It guarantees compliance with every global privacy statute upon adoption.",
+      "It replaces the need for an enterprise risk management process.",
+      "It directly traces every security architecture decision and control back to measurable business attributes and risk."
+    ],
+    "answer": 3,
+    "whyRight": "SABSA is business-driven, ensuring security architecture layers align explicitly with business requirements, risk appetite, and stakeholder value.",
+    "whyWrong": [
+      "SABSA is an architectural methodology, not a collection of vendor configuration scripts.",
+      "No framework automatically guarantees multi-jurisdictional legal compliance.",
+      "SABSA integrates with and relies upon enterprise risk management rather than replacing it."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q18",
+    "domain": 3,
+    "topic": "Zachman Framework",
+    "q": "During a major enterprise architecture modernization, how does the Zachman Framework BEST support the Information Security Manager?",
+    "options": [
+      "By ranking specific cybersecurity vendors according to annual market share.",
+      "By automating vulnerability scanning across cloud environments.",
+      "By providing a structured taxonomy to ensure security is addressed across all stakeholder perspectives and architectural dimensions.",
+      "By defining mandatory technical encryption algorithms for database administrators."
+    ],
+    "answer": 2,
+    "whyRight": "Zachman organizes enterprise artifacts across viewpoints and interrogatives, helping managers verify no architectural blind spots exist.",
+    "whyWrong": [
+      "Zachman is a vendor-neutral enterprise taxonomy, not a market ranking tool.",
+      "It is an architecture classification matrix, not an automated scanning tool.",
+      "It defines conceptual structure rather than prescriptive cryptographic algorithms."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q19",
+    "domain": 3,
+    "topic": "Zero Trust Initiation",
+    "q": "Executive leadership mandates a transition to a Zero Trust Architecture (NIST SP 800-207) over the next 24 months. What should the Information Security Manager do FIRST?",
+    "options": [
+      "Identify critical assets, data flows, subjects, and protect surfaces to establish a risk-based migration scope.",
+      "Purchase a single vendor's Zero Trust platform covering all network segments.",
+      "Decommission all perimeter firewalls to eliminate implicit network trust.",
+      "Mandate full packet decryption on every internal switch immediately."
+    ],
+    "answer": 0,
+    "whyRight": "Zero Trust is an architectural strategy that begins by understanding critical assets, identities, and transaction flows before selecting controls.",
+    "whyWrong": [
+      "Zero Trust is an architecture across capabilities, not a single turnkey product.",
+      "Removing perimeter defenses prematurely removes existing layered protection during transition.",
+      "Blanket decryption without scoping causes severe performance, privacy, and operational issues."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q20",
+    "domain": 3,
+    "topic": "Zero Trust Principle",
+    "q": "Which architectural shift BEST characterizes Zero Trust Architecture compared to traditional perimeter-based security?",
+    "options": [
+      "Restricting all enterprise employees to on-premises physical offices.",
+      "Eliminating all internal network segmentation in favor of stronger perimeter firewalls.",
+      "Enforcing continuous, context-aware per-session verification of identity and device posture regardless of network location.",
+      "Replacing encryption with physical port security across corporate buildings."
+    ],
+    "answer": 2,
+    "whyRight": "Zero Trust removes implicit trust based on network location, continuously evaluating identity, device health, and context for every access request.",
+    "whyWrong": [
+      "Zero Trust specifically enables secure access across hybrid and remote locations.",
+      "Zero Trust strengthens granular isolation rather than relying on an outer perimeter.",
+      "Encryption remains foundational in Zero Trust alongside strong authentication."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q21",
+    "domain": 3,
+    "topic": "Defense-in-Depth",
+    "q": "A CFO asks why the security program budgets for endpoint detection, identity controls, and network segmentation when a high-end next-generation firewall is already deployed. What is the BEST managerial explanation?",
+    "options": [
+      "Additional tools are needed solely to keep the security operations team fully occupied.",
+      "Independent layered controls prevent a single control failure from resulting in a catastrophic breach.",
+      "Firewalls are unable to inspect encrypted web traffic under any circumstances.",
+      "Compliance auditors require purchasing at least three separate security vendors."
+    ],
+    "answer": 1,
+    "whyRight": "Defense-in-depth combines diverse preventive and detective layers so bypassing one control does not grant unrestricted access to critical assets.",
+    "whyWrong": [
+      "Controls are justified by risk reduction, never by staff utilization.",
+      "Modern firewalls can inspect TLS traffic, yet still cannot stop insider or credential-based threats alone.",
+      "Auditors assess risk reduction and control effectiveness, not arbitrary vendor counts."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q22",
+    "domain": 3,
+    "topic": "Microsegmentation",
+    "q": "An organization plans to implement microsegmentation to limit lateral movement, but mapping every application dependency across its legacy data center will take years. What is the BEST governance approach?",
+    "options": [
+      "Abandon microsegmentation completely until all legacy servers are retired.",
+      "Apply microsegmentation exclusively to guest wireless networks.",
+      "Enforce strict deny-all microsegmentation rules across the entire data center overnight.",
+      "Prioritize isolating high-value crown-jewel workloads and regulated environments first using a phased rollout."
+    ],
+    "answer": 3,
+    "whyRight": "A risk-based phased rollout protects the highest-impact assets quickly while managing operational complexity and avoiding widespread outages.",
+    "whyWrong": [
+      "Delaying indefinitely leaves critical legacy systems exposed to lateral movement.",
+      "Guest networks are already perimeter-isolated and do not address core workload lateral movement.",
+      "Abrupt deny-all enforcement without dependency mapping causes major production outages."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q23",
+    "domain": 3,
+    "topic": "SASE Adoption",
+    "q": "An enterprise with a largely remote workforce and SaaS-first strategy experiences latency and blind spots from backhauling cloud traffic through a central data center. What is the PRIMARY governance driver for adopting Secure Access Service Edge (SASE)?",
+    "options": [
+      "Delivering consistent, cloud-native security policy enforcement and visibility close to users and resources without backhauling.",
+      "Transferring all enterprise identity management duties to regional internet service providers.",
+      "Replacing internal application authorization checks with WAN routing rules.",
+      "Eliminating the need for endpoint security controls on corporate laptops."
+    ],
+    "answer": 0,
+    "whyRight": "SASE converges networking and cloud-delivered security at the edge, ensuring uniform policy enforcement and improved performance for distributed users.",
+    "whyWrong": [
+      "ISPs do not govern enterprise identity lifecycle or access policies.",
+      "Application-layer authorization remains distinct from network-edge controls.",
+      "Endpoint protection remains necessary for local threats and device posture."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q24",
+    "domain": 3,
+    "topic": "SSE vs. Full SASE",
+    "q": "An organization needs immediate cloud web filtering, zero-trust private access, and SaaS data protection for hybrid workers, but is locked into a multi-year WAN contract with a legacy carrier. What is the BEST architectural path?",
+    "options": [
+      "Wait three years until the WAN contract expires before modernizing remote security controls.",
+      "Implement Security Service Edge (SSE) capabilities now and integrate WAN transformation when the carrier contract renews.",
+      "Terminate the WAN contract immediately regardless of early-exit penalties.",
+      "Allow remote workers to bypass all corporate security controls until full SASE is ready."
+    ],
+    "answer": 1,
+    "whyRight": "SSE decouples cloud-delivered security services from WAN networking, allowing immediate risk reduction without costly contract breaches.",
+    "whyWrong": [
+      "Waiting three years leaves remote and SaaS access risks unaddressed.",
+      "Unassessed contract penalties violate sound financial and business governance.",
+      "Removing controls creates immediate unacceptable risk exposure."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q25",
+    "domain": 3,
+    "topic": "RBAC vs. ABAC",
+    "q": "A global firm using Role-Based Access Control (RBAC) faces 'role explosion' because access must vary dynamically by project assignment, country data-residency rules, and device trust level. Which access control evolution BEST addresses this challenge?",
+    "options": [
+      "Create thousands of additional static roles to cover every possible attribute combination.",
+      "Grant broad read access to all global employees and rely solely on post-incident audits.",
+      "Transition toward Attribute-Based Access Control (ABAC) evaluating user, resource, and environmental attributes dynamically.",
+      "Revert to Discretionary Access Control (DAC) managed by individual file creators."
+    ],
+    "answer": 2,
+    "whyRight": "ABAC evaluates contextual attributes dynamically, reducing administrative overhead and enforcing fine-grained rules without proliferating static roles.",
+    "whyWrong": [
+      "Multiplying static roles worsens management complexity and increases provisioning errors.",
+      "Over-permissive access violates least privilege and regulatory obligations.",
+      "DAC lacks centralized governance for complex regulatory residency requirements."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q26",
+    "domain": 3,
+    "topic": "PBAC Governance",
+    "q": "An enterprise must enforce uniform privacy and access rules across twenty independently developed customer applications. What is the PRIMARY governance benefit of adopting Policy-Based Access Control (PBAC)?",
+    "options": [
+      "It embeds authorization logic permanently inside each application's compiled source code.",
+      "It removes the requirement to authenticate users before granting application access.",
+      "It eliminates the need to classify sensitive data.",
+      "It externalizes and centralizes auditable access policies so regulatory updates apply consistently across applications."
+    ],
+    "answer": 3,
+    "whyRight": "Decoupling policy decisions from application code allows consistent, centrally governed updates and clearer compliance auditing across portfolios.",
+    "whyWrong": [
+      "Hardcoding authorization in apps creates inconsistency and slow regulatory updates.",
+      "Strong authentication remains a prerequisite for policy evaluation.",
+      "Data classification is required to feed accurate resource attributes into policy decisions."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q27",
+    "domain": 3,
+    "topic": "Need-to-Know Principle",
+    "q": "Two financial analysts hold identical system roles and privilege levels in a document management platform, yet one is restricted from viewing confidential acquisition files assigned exclusively to the other's client engagement. Which governance principle is being enforced?",
+    "options": [
+      "Need-to-know compartmentalization.",
+      "Non-repudiation.",
+      "Separation of duties.",
+      "Mandatory job rotation."
+    ],
+    "answer": 0,
+    "whyRight": "Need-to-know limits access strictly to specific data required for an individual's assigned tasks, even among peers with equivalent clearance or roles.",
+    "whyWrong": [
+      "Non-repudiation proves origin or action rather than restricting read visibility.",
+      "Separation of duties splits conflicting functions to prevent fraud, not peer data visibility.",
+      "Job rotation detects collusion and cross-trains staff rather than restricting project files."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q28",
+    "domain": 3,
+    "topic": "PAM & Just-in-Time",
+    "q": "An internal audit flags excessive standing administrative privileges across production cloud and server environments. Which Privileged Access Management (PAM) control MOST effectively reduces the attack surface?",
+    "options": [
+      "Renaming all administrator accounts to non-obvious usernames.",
+      "Restricting privileged logins strictly to standard business hours without elevation controls.",
+      "Implementing Just-in-Time (JIT) ephemeral privilege elevation with workflow approval and session recording.",
+      "Requiring administrators to change static privileged passwords every 30 days."
+    ],
+    "answer": 2,
+    "whyRight": "JIT eliminates persistent standing privileges by granting time-bound, auditable elevation only when justified, drastically reducing lateral-movement risk.",
+    "whyWrong": [
+      "Security through obscurity does not reduce the impact of compromised credentials.",
+      "Time restrictions alone leave full standing privileges active during business hours.",
+      "Frequent rotation still leaves standing privileged accounts exposed between cycles."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q29",
+    "domain": 3,
+    "topic": "Phishing-Resistant MFA",
+    "q": "Despite deploying SMS and push-notification multi-factor authentication, an enterprise suffers account takeovers via adversary-in-the-middle phishing proxies and MFA fatigue attacks. What is the BEST strategic remediation?",
+    "options": [
+      "Send monthly reminder emails telling employees not to approve unexpected prompts.",
+      "Transition high-risk and enterprise users to phishing-resistant FIDO2/WebAuthn authenticators.",
+      "Increase minimum password length from 12 to 20 characters.",
+      "Disable remote access for all employees permanently."
+    ],
+    "answer": 1,
+    "whyRight": "FIDO2/WebAuthn cryptographically binds authentication to the legitimate domain origin, neutralizing proxy replay and prompt-bombing attacks.",
+    "whyWrong": [
+      "Awareness helps but cannot reliably eliminate human error against sophisticated phishing.",
+      "Longer passwords are still captured verbatim by real-time phishing proxies.",
+      "Banning remote work is operationally unrealistic and misaligns with business needs."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q30",
+    "domain": 3,
+    "topic": "SSO Governance Value",
+    "q": "A board member questions a proposal to implement enterprise Single Sign-On (SSO), arguing it creates a dangerous single point of failure. What is the BEST managerial justification for proceeding with a properly architected SSO program?",
+    "options": [
+      "SSO removes the need for strong authentication on downstream business applications.",
+      "SSO eliminates all password-related help desk costs immediately without additional investment.",
+      "SSO prevents insider threats from viewing authorized applications.",
+      "SSO centralizes access enforcement, enables consistent phishing-resistant MFA, and ensures rapid enterprise-wide deprovisioning."
+    ],
+    "answer": 3,
+    "whyRight": "When engineered for resilience and strong MFA, centralized SSO dramatically lowers credential sprawl and accelerates offboarding revocation.",
+    "whyWrong": [
+      "SSO strengthens authentication upstream; it does not make strong auth unnecessary.",
+      "Cost savings require upfront integration investment and are secondary to risk governance.",
+      "SSO governs authentication, not authorized insider misuse."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q31",
+    "domain": 3,
+    "topic": "Federation Standards",
+    "q": "An organization integrates both legacy enterprise SaaS platforms and modern mobile applications with its identity provider. How should the Information Security Manager govern federation protocol standards?",
+    "options": [
+      "Mandate custom proprietary authentication code for every new application.",
+      "Permit each development team to store local password hashes independently.",
+      "Establish clear architectural standards aligning modern token-based protocols (such as OIDC) to APIs/mobile apps and SAML to enterprise web SaaS.",
+      "Force all legacy SaaS vendors to rewrite their platforms before integrating them."
+    ],
+    "answer": 2,
+    "whyRight": "Matching standardized protocols to appropriate architectural patterns ensures interoperability, security consistency, and maintainable governance.",
+    "whyWrong": [
+      "Proprietary authentication introduces flaws and increases maintenance risk.",
+      "Local password stores recreate credential sprawl and break centralized deprovisioning.",
+      "Demanding vendor rewrites is unrealistic and stalls business capabilities."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q32",
+    "domain": 3,
+    "topic": "JML Lifecycle Integration",
+    "q": "A compliance review discovers that departed contractors retained active SaaS and VPN accounts for weeks because procurement offboarding was not communicated to IT. What is the BEST systemic fix?",
+    "options": [
+      "Integrate authoritative HR and vendor management systems with IAM to automate joiner-mover-leaver (JML) provisioning and revocation.",
+      "Ask IT administrators to manually email procurement managers every Friday for updates.",
+      "Shorten VPN session timeouts from eight hours to one hour.",
+      "Require contractors to return corporate badges before receiving final payment."
+    ],
+    "answer": 0,
+    "whyRight": "Linking authoritative identity sources directly to IAM automates timely access revocation and eliminates manual handoff gaps.",
+    "whyWrong": [
+      "Manual weekly emails are error-prone and still leave multi-day exposure windows.",
+      "Session timeouts do not revoke active credentials or SaaS access.",
+      "Physical badge collection does not disable logical remote accounts."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q33",
+    "domain": 3,
+    "topic": "Access Recertification",
+    "q": "Metrics show that 99% of managers complete quarterly access recertifications within two minutes by approving every entitlement. What is the MOST effective action to restore governance integrity?",
+    "options": [
+      "Require managers to print and physically sign access spreadsheets.",
+      "Focus reviews on high-risk entitlements with clear business context, enforce default revocation on non-response, and audit approval quality.",
+      "Reduce recertification frequency to once every three years to reduce fatigue.",
+      "Transfer all access approval decisions from business managers to the IT help desk."
+    ],
+    "answer": 1,
+    "whyRight": "Risk-prioritized, contextualized reviews paired with accountability and quality audits combat rubber-stamping and restore meaningful oversight.",
+    "whyWrong": [
+      "Paper workflows add friction without improving decision accuracy.",
+      "Rare reviews allow severe privilege creep to persist undetected.",
+      "IT help desks lack business context to decide who needs specific data access."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q34",
+    "domain": 3,
+    "topic": "Break-Glass Accounts",
+    "q": "An enterprise maintains emergency 'break-glass' administrative accounts in case its primary cloud identity provider fails. Which governance requirement is MOST critical for these accounts?",
+    "options": [
+      "Sharing the credentials across the entire IT support team for fast availability.",
+      "Using the accounts weekly for routine maintenance to ensure they stay active.",
+      "Disabling logging on break-glass accounts to preserve emergency system performance.",
+      "Enforcing split custody or secure vaulting, immediate out-of-band alerting upon any use, periodic testing, and mandatory post-use credential rotation."
+    ],
+    "answer": 3,
+    "whyRight": "Strict custody, real-time alerting, and mandatory post-use rotation ensure emergency resilience without creating an unmonitored backdoor.",
+    "whyWrong": [
+      "Broad credential sharing destroys accountability and raises compromise risk.",
+      "Routine operational use violates emergency-only isolation and increases exposure.",
+      "Suppressing logs hides potential unauthorized takeover of top-tier accounts."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q35",
+    "domain": 3,
+    "topic": "Machine Identity Sprawl",
+    "q": "Rapid automation has created thousands of cloud service accounts and machine identities, many lacking documented owners or clear purposes. What should the Information Security Manager establish FIRST?",
+    "options": [
+      "A comprehensive non-human identity inventory requiring a named accountable owner, documented purpose, and lifecycle policy for every account.",
+      "A requirement that every service account use interactive human MFA prompts.",
+      "An immediate script deleting all service accounts older than six months.",
+      "A ban on all new automation projects across engineering."
+    ],
+    "answer": 0,
+    "whyRight": "Visibility and clear ownership are foundational before safely enforcing least privilege, rotation, or decommissioning without breaking production.",
+    "whyWrong": [
+      "Interactive human MFA is incompatible with unattended automated workloads.",
+      "Blind deletion risks taking down critical automated business workflows.",
+      "Halting automation conflicts with business agility without solving existing sprawl."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q36",
+    "domain": 3,
+    "topic": "Secrets Management",
+    "q": "Code repository scans repeatedly identify hardcoded database credentials and third-party API keys committed by developers. What is the BEST programmatic solution?",
+    "options": [
+      "Disable repository scanning so build pipelines finish faster.",
+      "Make all internal source code repositories read-only for developers.",
+      "Mandate centralized secrets management with short-lived dynamic credentials backed by automated pre-commit and CI scanning guardrails.",
+      "Fine developers financially each time a credential is detected in source control."
+    ],
+    "answer": 2,
+    "whyRight": "Providing an easy, governed secrets vault with automated guardrails eliminates static secrets at the source while enabling developer velocity.",
+    "whyWrong": [
+      "Disabling scans conceals active credential exposure rather than mitigating it.",
+      "Blocking code commits halts software delivery.",
+      "Punitive fines do not provide developers with secure architectural alternatives."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q37",
+    "domain": 3,
+    "topic": "Workload Identity",
+    "q": "An enterprise wants to eliminate static, long-lived cloud access keys used by CI/CD pipelines and cross-cloud workloads. Which architectural pattern BEST achieves this goal?",
+    "options": [
+      "Encrypting static keys inside shared team spreadsheets.",
+      "Restricting cloud deployments exclusively to manual console uploads.",
+      "Rotating static keys manually once per year.",
+      "Adopting workload identity federation issuing short-lived, cryptographically verified tokens."
+    ],
+    "answer": 3,
+    "whyRight": "Workload identity federation removes persistent secrets entirely by exchanging verifiable platform identities for short-lived scoped tokens.",
+    "whyWrong": [
+      "Shared spreadsheets still expose static credentials and lack auditability.",
+      "Manual deployments reduce reliability and contradict modern DevSecOps governance.",
+      "Annual manual rotation leaves a massive window of compromise."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q38",
+    "domain": 3,
+    "topic": "Shadow API Governance",
+    "q": "Independent product teams have exposed numerous undocumented microservices APIs directly to partners, bypassing authentication standards and monitoring. Which governance control is MOST effective?",
+    "options": [
+      "Rely exclusively on quarterly external port scans to spot open endpoints.",
+      "Mandate enterprise API cataloging and route external traffic through governed API gateways enforcing uniform authentication, authorization, and logging.",
+      "Require partners to sign waivers accepting API security risks.",
+      "Prohibit the use of APIs for all future partner integrations."
+    ],
+    "answer": 1,
+    "whyRight": "Centralized cataloging and gateway enforcement eliminate shadow APIs and ensure consistent policy compliance across decentralized teams.",
+    "whyWrong": [
+      "Quarterly scans are reactive and miss APIs deployed between assessment cycles.",
+      "Waivers do not protect enterprise data or satisfy regulatory obligations.",
+      "Banning APIs undermines modern digital business integration."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q39",
+    "domain": 3,
+    "topic": "API Authorization",
+    "q": "Security testing reveals that authenticated mobile app users can access other customers' account records simply by modifying resource identifiers in API calls. What is the PRIMARY programmatic control gap?",
+    "options": [
+      "Lack of enforced object-level authorization standards verifying user ownership on every API request.",
+      "Failure to obfuscate API endpoint URLs in client documentation.",
+      "Absence of password complexity requirements during account registration.",
+      "Insufficient TLS cipher strength on the external load balancer."
+    ],
+    "answer": 0,
+    "whyRight": "Broken object-level authorization occurs when systems verify authentication but fail to enforce per-object ownership rules in server-side logic.",
+    "whyWrong": [
+      "Obfuscating URLs is obscurity and does not prevent unauthorized data access.",
+      "Password rules govern authentication strength, not post-login authorization.",
+      "TLS protects data in transit but cannot stop authorized sessions from accessing unauthorized objects."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q40",
+    "domain": 3,
+    "topic": "Service Account Rotation",
+    "q": "Enforcing a 90-day manual password rotation policy on legacy application service accounts has triggered three major production outages this year. What is the BEST managerial action?",
+    "options": [
+      "Continue manual rotations on weekends without changing the process.",
+      "Share a single unchanging password across all legacy applications to simplify recovery.",
+      "Transition toward automated secrets rotation where supported, and apply documented compensating isolation and monitoring for legacy dependencies until modernized.",
+      "Exempt all service accounts from all security controls permanently."
+    ],
+    "answer": 2,
+    "whyRight": "Automation eliminates human outage risk, while formal compensating controls and modernization tracking manage legacy constraints responsibly.",
+    "whyWrong": [
+      "Repeating a broken manual process preserves reliability and availability risk.",
+      "Shared credentials expand blast radius and eliminate accountability.",
+      "Blanket permanent exemptions create unmonitored, high-impact risk."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q41",
+    "domain": 3,
+    "topic": "Cryptographic Use Cases",
+    "q": "An engineering lead proposes encrypting a multi-terabyte enterprise data warehouse directly with asymmetric public keys to simplify sharing. What is the BEST architectural guidance from the Information Security Manager?",
+    "options": [
+      "Approve the approach because asymmetric encryption is always faster for large volumes.",
+      "Use symmetric encryption for high-volume data protection and asymmetric cryptography for secure key exchange and digital signatures.",
+      "Replace encryption entirely with network firewalls to preserve query speed.",
+      "Use cryptographic hashing instead of encryption so data can be easily decrypted later."
+    ],
+    "answer": 1,
+    "whyRight": "Hybrid cryptography pairs symmetric efficiency for bulk data with asymmetric strength for key distribution and authentication.",
+    "whyWrong": [
+      "Asymmetric algorithms are computationally expensive and unsuitable for bulk data encryption.",
+      "Firewalls do not protect data at rest against storage or insider compromise.",
+      "Hashing is one-way and cannot be reversed to recover original business data."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q42",
+    "domain": 3,
+    "topic": "Internal Transit Encryption",
+    "q": "Internal applications transmit sensitive customer PII unencrypted across the corporate data center network because engineers assume internal network segments are trusted. What should the security manager recommend?",
+    "options": [
+      "Accept unencrypted internal traffic permanently because perimeter firewalls are present.",
+      "Move all sensitive databases onto a single flat subnet to simplify management.",
+      "Disable logging on internal switches so sensitive traffic is never recorded.",
+      "Mandate encryption in transit (such as TLS/mTLS) for sensitive internal communications aligned with data classification and Zero Trust principles."
+    ],
+    "answer": 3,
+    "whyRight": "Encrypting sensitive east-west traffic mitigates credential harvesting, eavesdropping, and lateral movement inside compromised networks.",
+    "whyWrong": [
+      "Perimeter defenses do not stop internal eavesdropping after an initial breach or insider action.",
+      "Flattening subnets increases blast radius rather than securing data flows.",
+      "Disabling logs reduces visibility without protecting data in transit."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q43",
+    "domain": 3,
+    "topic": "Encryption at Rest Limits",
+    "q": "A storage team argues that enabling storage-array full-disk encryption completely mitigates the risk of a rogue database administrator exfiltrating sensitive customer records. Why is this conclusion flawed?",
+    "options": [
+      "Storage-level encryption uses algorithms that cannot protect structured records.",
+      "Database administrators are legally prohibited from accessing storage arrays.",
+      "Full-disk encryption primarily protects against physical media theft, whereas authorized OS or database sessions still access decrypted data unless application- or column-level encryption with segregated keys is used.",
+      "Full-disk encryption only protects data while it travels across external networks."
+    ],
+    "answer": 2,
+    "whyRight": "Transparent disk encryption unlocks data while the system runs; mitigating privileged insider access requires higher-layer encryption and separated key custody.",
+    "whyWrong": [
+      "The limitation is architectural access scope, not algorithm compatibility with structured data.",
+      "Policy prohibitions alone do not constitute technical prevention against rogue insiders.",
+      "Disk encryption addresses data at rest, not data in transit."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q44",
+    "domain": 3,
+    "topic": "Certificate Lifecycle",
+    "q": "An e-commerce company suffered two revenue-impacting outages in one year due to unexpectedly expired TLS certificates. What is the BEST programmatic governance remedy?",
+    "options": [
+      "Implement centralized certificate discovery, automated lifecycle management, and advance expiration monitoring.",
+      "Issue self-signed certificates valid for 25 years to avoid renewals.",
+      "Track all enterprise certificates manually in a single shared spreadsheet.",
+      "Disable TLS on customer-facing portals during peak sales periods."
+    ],
+    "answer": 0,
+    "whyRight": "Centralized discovery and automated renewal eliminate human tracking failures and support shorter, more secure certificate lifespans.",
+    "whyWrong": [
+      "Long-lived self-signed certificates are untrusted by browsers and increase compromise exposure.",
+      "Manual spreadsheets inevitably drift out of sync in dynamic environments.",
+      "Disabling TLS exposes customer transactions and violates regulatory requirements."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q45",
+    "domain": 3,
+    "topic": "HSM Justification",
+    "q": "Finance questions the capital expense of Hardware Security Modules (HSMs) for protecting root Certificate Authority and payment-signing keys. What is the PRIMARY governance justification?",
+    "options": [
+      "HSMs eliminate the need for access control policies around payment applications.",
+      "HSMs provide tamper-resistant hardware boundaries, non-exportable key protection, and regulatory assurance for high-value root keys.",
+      "HSMs automatically patch operating system vulnerabilities across connected servers.",
+      "HSMs replace enterprise backup systems for financial databases."
+    ],
+    "answer": 1,
+    "whyRight": "Protecting root trust anchors inside validated, tamper-resistant hardware prevents key extraction and satisfies stringent assurance obligations.",
+    "whyWrong": [
+      "Strong logical and procedural access controls remain essential around HSM usage.",
+      "HSMs perform cryptographic operations and do not manage host patching.",
+      "HSMs safeguard cryptographic keys, not general database backups."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q46",
+    "domain": 3,
+    "topic": "Key Escrow Governance",
+    "q": "An enterprise rolls out mandatory encryption for business documents without implementing key recovery or escrow. What is the PRIMARY risk created by this omission?",
+    "options": [
+      "External attackers will gain faster access to encrypted files.",
+      "Encryption algorithms will automatically weaken over time.",
+      "Permanent unavailability of critical business or legally subpoenaed data if keys are lost or employees depart.",
+      "Digital signatures will lose non-repudiation guarantees."
+    ],
+    "answer": 2,
+    "whyRight": "While signing keys should never be escrowed, governed escrow for confidentiality keys prevents irreversible business data loss.",
+    "whyWrong": [
+      "Absence of escrow increases availability risk rather than easing attacker decryption.",
+      "Lack of escrow does not alter underlying cryptographic algorithm strength.",
+      "Escrowing signing keys actually undermines non-repudiation; confidentiality keys are what require recovery."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q47",
+    "domain": 3,
+    "topic": "Key Compromise Response",
+    "q": "An investigation indicates that a symmetric key encrypting archived regulated customer records may have been exposed to an unauthorized party. Which action is MOST critical after confirming exposure?",
+    "options": [
+      "Revoke the compromised key, re-encrypt affected records with a new key, and trigger formal breach impact assessment procedures.",
+      "Hide the exposure from legal counsel until technical re-encryption completes.",
+      "Continue using the key until its scheduled annual rotation date to avoid disruption.",
+      "Delete all archived customer records immediately regardless of legal retention mandates."
+    ],
+    "answer": 0,
+    "whyRight": "Immediate key revocation and re-encryption stop ongoing exposure, while incident/legal assessment addresses regulatory notification obligations.",
+    "whyWrong": [
+      "Withholding exposure from legal counsel risks missed mandatory breach notification windows.",
+      "Waiting for scheduled rotation leaves regulated records exposed indefinitely.",
+      "Destroying retained records can violate statutory retention and evidence preservation laws."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q48",
+    "domain": 3,
+    "topic": "Crypto-Agility",
+    "q": "Regulators and industry advisories warn that long-lived sensitive data faces future 'harvest now, decrypt later' quantum threats. What is the BEST strategic step an Information Security Manager should take today?",
+    "options": [
+      "Stop encrypting sensitive data until post-quantum hardware is universally deployed.",
+      "Defer all planning until quantum computers break existing production systems.",
+      "Replace all production cryptography immediately with unstandardized experimental algorithms.",
+      "Build an enterprise cryptographic inventory and embed crypto-agility into architecture standards to enable smooth migration to approved post-quantum algorithms."
+    ],
+    "answer": 3,
+    "whyRight": "Discovering where cryptography is used and designing systems for modular algorithm upgrades prepares the enterprise orderly and cost-effectively.",
+    "whyWrong": [
+      "Stopping encryption immediately exposes data to current conventional threats.",
+      "Waiting until compromise leaves long-retention data permanently exposed.",
+      "Unstandardized algorithms risk interoperability failures and undiscovered flaws."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q49",
+    "domain": 3,
+    "topic": "Shared Responsibility",
+    "q": "During an Infrastructure-as-a-Service (IaaS) migration, a business unit assumes the cloud provider handles guest OS patching and application-level access controls. What should the Information Security Manager do FIRST?",
+    "options": [
+      "File a formal breach-of-contract claim against the cloud provider.",
+      "Define and communicate a formal shared responsibility matrix clearly mapping internal versus provider control ownership.",
+      "Cancel the cloud migration and return all workloads to on-premises hardware.",
+      "Purchase cyber insurance to cover unpatched cloud servers."
+    ],
+    "answer": 1,
+    "whyRight": "Clarifying control ownership up front eliminates dangerous governance gaps where each party assumes the other is securing the layer.",
+    "whyWrong": [
+      "In IaaS models, guest OS and application controls are standard customer duties, not provider breaches.",
+      "Halting migration over a clarify-able governance gap disrupts business strategy.",
+      "Insurance does not substitute for basic operational control ownership."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q50",
+    "domain": 3,
+    "topic": "CSPM Governance",
+    "q": "A multi-cloud organization experiences repeated exposures caused by publicly readable storage buckets and overly permissive cloud network rules. Which capability is BEST suited to address this programmatically?",
+    "options": [
+      "Installing traditional perimeter web proxies only at headquarters.",
+      "Deploying physical biometric locks at corporate branch offices.",
+      "Implementing Cloud Security Posture Management (CSPM) for continuous configuration visibility, drift detection, and policy enforcement.",
+      "Performing manual annual screenshots of cloud consoles."
+    ],
+    "answer": 2,
+    "whyRight": "CSPM continuously monitors cloud control planes across accounts to detect and remediate configuration drift against security baselines.",
+    "whyWrong": [
+      "On-premises proxies cannot detect misconfigured cloud storage permissions.",
+      "Physical office locks do not govern public cloud control-plane settings.",
+      "Annual manual screenshots miss daily dynamic cloud configuration changes."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q51",
+    "domain": 3,
+    "topic": "CWPP vs. CSPM",
+    "q": "An executive asks why the program needs a Cloud Workload Protection Platform (CWPP) when Cloud Security Posture Management (CSPM) is already funded. What is the MOST accurate managerial distinction?",
+    "options": [
+      "Both tools perform identical functions and one should be immediately canceled.",
+      "CSPM is used exclusively for on-premises servers while CWPP is for SaaS email.",
+      "CWPP replaces identity governance while CSPM replaces firewalls.",
+      "CSPM governs cloud control-plane configurations and posture, whereas CWPP protects runtime workloads inside virtual machines, containers, and serverless functions."
+    ],
+    "answer": 3,
+    "whyRight": "CSPM and CWPP address complementary layers—cloud infrastructure configuration versus in-workload runtime defense.",
+    "whyWrong": [
+      "Treating them as duplicates leaves either cloud misconfigurations or runtime exploits unaddressed.",
+      "CSPM targets cloud infrastructure control planes, not legacy on-premises servers.",
+      "Neither tool replaces enterprise IAM or full network security."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q52",
+    "domain": 3,
+    "topic": "CASB Governance",
+    "q": "Business teams are adopting dozens of unsanctioned SaaS collaboration apps to share sensitive project files. What is the PRIMARY governance value of deploying a Cloud Access Security Broker (CASB)?",
+    "options": [
+      "Providing shadow SaaS discovery and enforcing consistent data protection, access, and compliance policies across cloud applications.",
+      "Automating hardware disposal for retired corporate data centers.",
+      "Replacing internal enterprise firewalls entirely.",
+      "Eliminating the need for vendor risk assessments before signing SaaS contracts."
+    ],
+    "answer": 0,
+    "whyRight": "CASBs bridge visibility and control gaps by discovering unsanctioned SaaS usage and extending DLP and governance policies to cloud data flows.",
+    "whyWrong": [
+      "CASBs govern cloud application usage, not physical hardware disposal.",
+      "CASBs complement rather than completely replace network security controls.",
+      "Due diligence and contractual controls remain necessary before approving SaaS vendors."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q53",
+    "domain": 3,
+    "topic": "IaC Guardrails",
+    "q": "Cloud misconfigurations continue to reach production despite manual pre-deployment review boards, causing bottlenecks and rework. Which approach provides the MOST scalable preventive governance?",
+    "options": [
+      "Allow unrestricted production deployments and fix misconfigurations only during annual audits.",
+      "Add three additional manual sign-off committees before every cloud change.",
+      "Embed automated policy-as-code guardrails into Infrastructure-as-Code (IaC) pipelines to block non-compliant templates before provisioning.",
+      "Prohibit engineering teams from using Infrastructure-as-Code tools."
+    ],
+    "answer": 2,
+    "whyRight": "Policy-as-code prevents insecure configurations early in automated pipelines, scaling compliance without slowing delivery.",
+    "whyWrong": [
+      "Waiting for annual audits leaves exposed cloud infrastructure vulnerable for months.",
+      "More manual committees worsen bottlenecks and encourage teams to bypass governance.",
+      "Banning IaC removes repeatability and increases manual configuration drift."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q54",
+    "domain": 3,
+    "topic": "Container Image Control",
+    "q": "Developers routinely pull unverified community container images directly from public registries into production clusters. Which programmatic control BEST mitigates this supply-chain risk?",
+    "options": [
+      "Requiring developers to visually inspect container files before deployment.",
+      "Enforcing curated private registries with automated vulnerability scanning, cryptographic image signing, and admission control policies.",
+      "Allowing public images in production if scanned once per year.",
+      "Disabling container logging so clusters run faster."
+    ],
+    "answer": 1,
+    "whyRight": "Curated registries paired with signing and admission policies ensure only vetted, trusted container artifacts can run in production.",
+    "whyWrong": [
+      "Manual visual inspection cannot reliably detect nested vulnerabilities or tampered layers.",
+      "Annual scans are far too infrequent for ephemeral container lifecycles.",
+      "Disabling logs impairs monitoring without addressing untrusted image ingestion."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q55",
+    "domain": 3,
+    "topic": "Kubernetes Multi-Tenancy",
+    "q": "To reduce cloud spending, IT proposes hosting both public marketing websites and regulated payment processing microservices on a single shared Kubernetes cluster. What is the PRIMARY governance concern?",
+    "options": [
+      "Shared control planes and weak workload isolation can allow a compromise in a low-trust app to impact regulated payment workloads.",
+      "Kubernetes clusters cannot host more than one application at a time.",
+      "Multi-tenancy eliminates the ability to collect container audit logs.",
+      "Shared clusters automatically disable TLS encryption for external users."
+    ],
+    "answer": 0,
+    "whyRight": "Mixing vastly different trust zones and regulatory scopes on one cluster expands compliance scope and cross-tenant blast radius.",
+    "whyWrong": [
+      "Kubernetes supports multi-app hosting, but risk isolation must match data sensitivity.",
+      "Audit logging remains available, though separation and isolation risks still dominate.",
+      "Cluster sharing does not inherently disable external TLS."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q56",
+    "domain": 3,
+    "topic": "EDR vs. XDR Strategy",
+    "q": "Security analysts struggle to piece together multi-stage intrusions because endpoint, email, identity, and cloud alerts sit in separate consoles. What is the PRIMARY strategic value of evolving from standalone EDR to Extended Detection and Response (XDR)?",
+    "options": [
+      "Guaranteeing zero false positives across all security alerts.",
+      "Replacing all preventive controls with purely detective monitoring.",
+      "Eliminating the need for skilled security analysts or incident response playbooks.",
+      "Correlating telemetry across multiple security domains to improve detection accuracy and accelerate coordinated containment."
+    ],
+    "answer": 3,
+    "whyRight": "XDR unifies cross-domain context, closing visibility gaps between silos and improving analyst prioritization and response speed.",
+    "whyWrong": [
+      "No detection platform can guarantee zero false positives.",
+      "Detection complements prevention; it never replaces preventive hygiene.",
+      "Human judgment and governed playbooks remain essential alongside XDR."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q57",
+    "domain": 3,
+    "topic": "MDM vs. MAM for BYOD",
+    "q": "Employees strongly oppose a Bring Your Own Device (BYOD) policy requiring full Mobile Device Management (MDM) with remote full-device wipe capability on personal smartphones. Which control BEST balances corporate data protection and employee privacy?",
+    "options": [
+      "Force full MDM enrollment without updating privacy disclosures or labor agreements.",
+      "Allow unrestricted corporate email downloads onto unmanaged personal phones.",
+      "Implement Mobile Application Management (MAM) containerization to isolate corporate data and enable selective enterprise wipe only.",
+      "Ban all mobile communication across the company."
+    ],
+    "answer": 2,
+    "whyRight": "MAM protects corporate apps and data inside managed containers while preserving employee privacy on personal content.",
+    "whyWrong": [
+      "Ignoring employee privacy and labor constraints causes legal pushback and shadow workarounds.",
+      "Uncontrolled downloads create severe data leakage and compliance risks.",
+      "Banning mobile access harms business agility and productivity."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q58",
+    "domain": 3,
+    "topic": "BYOD vs. COPE",
+    "q": "A regulated financial firm wants field advisors to have convenient mobile access with limited personal use, while retaining strict hardware encryption, full telemetry, and legal control over the physical handset. Which mobile model is BEST?",
+    "options": [
+      "Shared pool devices with no individual user logins.",
+      "Corporate-Owned, Personally Enabled (COPE).",
+      "Unrestricted Bring Your Own Device (BYOD).",
+      "Eliminating mobile devices in favor of public internet kiosks."
+    ],
+    "answer": 1,
+    "whyRight": "COPE preserves full corporate ownership, legal authority, and deep endpoint control while accommodating limited personal usability.",
+    "whyWrong": [
+      "Shared devices without individual logins break user accountability.",
+      "BYOD limits corporate legal and technical control over the personal hardware.",
+      "Public kiosks introduce extreme credential and data exposure risks."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q59",
+    "domain": 3,
+    "topic": "NAC Governance",
+    "q": "Visiting contractors and guests regularly connect unmanaged personal laptops to physical Ethernet ports in corporate conference rooms. Which control MOST effectively enforces network admission governance?",
+    "options": [
+      "Posting printed signs asking visitors not to plug into wall jacks.",
+      "Installing antivirus agents manually on every visitor's personal laptop.",
+      "Disabling Wi-Fi across all corporate buildings.",
+      "Network Access Control (NAC) verifying device identity and compliance posture before placing unmanaged endpoints into isolated guest segments."
+    ],
+    "answer": 3,
+    "whyRight": "NAC enforces automated authentication and posture checks at the network edge, preventing rogue devices from reaching internal segments.",
+    "whyWrong": [
+      "Signage relies purely on voluntary compliance and provides no technical enforcement.",
+      "Installing corporate software on third-party personal laptops creates legal and operational liability.",
+      "Disabling Wi-Fi does not address exposed physical Ethernet ports."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q60",
+    "domain": 3,
+    "topic": "DNS Filtering Governance",
+    "q": "An enterprise wants a low-friction network control layer that blocks connections to known malicious domains and command-and-control infrastructure across both headquarters and roaming endpoints. Which capability BEST fulfills this objective?",
+    "options": [
+      "Enterprise protective DNS filtering enforcing threat-intelligence policies across corporate resolvers and roaming clients.",
+      "Restricting employees to static IP addresses instead of domain names.",
+      "Blocking all outbound HTTPS traffic across the entire organization.",
+      "Manual weekly updates to local host files on every employee workstation."
+    ],
+    "answer": 0,
+    "whyRight": "Protective DNS provides broad, lightweight preventive blocking and telemetry early in the connection lifecycle across on-premises and remote users.",
+    "whyWrong": [
+      "Static IP browsing is operationally unworkable for modern cloud and web workflows.",
+      "Blocking all HTTPS halts legitimate business operations.",
+      "Manual host file updates cannot scale or keep pace with rapidly changing threat domains."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q61",
+    "domain": 3,
+    "topic": "Baseline Hardening",
+    "q": "An engineering team requests disabling several CIS Benchmark hardening controls on a production application server to resolve a performance issue. What is the BEST governance response?",
+    "options": [
+      "Remove CIS Benchmarks from all production servers to standardize performance.",
+      "Allow engineers to modify hardening baselines informally whenever performance degrades.",
+      "Require a formal exception documenting risk impact, compensating controls, risk-owner approval, and an expiration review date.",
+      "Reject the request outright without evaluating business impact or alternatives."
+    ],
+    "answer": 2,
+    "whyRight": "A formal, time-bound exception process balances operational performance needs with documented compensating controls and accountable risk ownership.",
+    "whyWrong": [
+      "Abandoning hardening baselines unnecessarily exposes the entire server fleet.",
+      "Informal changes cause unmonitored configuration drift and hidden exposure.",
+      "Rigid refusal without assessment undermines business alignment."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q62",
+    "domain": 3,
+    "topic": "Secure Provisioning",
+    "q": "To accelerate onboarding, a global company ships new laptops directly from a reseller to remote hires' homes. Which governance control BEST ensures devices start in a trusted, compliant state?",
+    "options": [
+      "Waiting until employees visit headquarters annually to harden their laptops.",
+      "Implementing zero-touch device enrollment tied to verified hardware identity that automatically applies hardened baselines, encryption, and endpoint security.",
+      "Shipping laptops pre-loaded with a single shared local administrator password.",
+      "Emailing a checklist asking new hires to configure firewall and encryption settings themselves."
+    ],
+    "answer": 1,
+    "whyRight": "Automated zero-touch provisioning enforces consistent security baselines and encryption before corporate data access is granted.",
+    "whyWrong": [
+      "Delaying hardening leaves remote devices exposed throughout the year.",
+      "Shared administrator passwords create widespread lateral-movement risk.",
+      "Relying on new hires to self-harden endpoints leads to inconsistent configurations."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q63",
+    "domain": 3,
+    "topic": "Hardware Decommissioning",
+    "q": "An enterprise is decommissioning a legacy financial server cluster scheduled for return to a leasing vendor. What MUST be verified BEFORE physical hardware removal begins?",
+    "options": [
+      "Legal data retention and archival compliance, credential and certificate revocation, asset inventory updates, and media sanitization planning.",
+      "That all historical audit logs stored on the servers have been permanently erased before retention review.",
+      "Only that the server racks have been powered down for 24 hours.",
+      "That the leasing vendor has already resold the hardware to another buyer."
+    ],
+    "answer": 0,
+    "whyRight": "Structured decommissioning ensures retained business records are preserved, active trusts are revoked, and sanitization is tracked before custody transfers.",
+    "whyWrong": [
+      "Erasing logs before checking legal retention requirements risks regulatory non-compliance.",
+      "Powering down servers does not protect stored data or revoke active identities.",
+      "Vendor resale status is irrelevant to internal data protection duties."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q64",
+    "domain": 3,
+    "topic": "Cryptographic Erasure",
+    "q": "A healthcare organization must return leased solid-state drives (SSDs) that stored sensitive patient records. Under NIST SP 800-88 guidance, when is cryptographic erasure an acceptable sanitization method?",
+    "options": [
+      "Never, because SSDs must always be physically shredded regardless of lease terms.",
+      "Whenever standard operating system file deletion has been performed.",
+      "Whenever the leasing company promises to reformat the drives upon receipt.",
+      "When strong, validated encryption continuously protected all user data on the media and every copy of the decryption key is verifiably destroyed."
+    ],
+    "answer": 3,
+    "whyRight": "Cryptographic erasure qualifies as a valid purge method when full-media encryption was properly enforced and all key material is sanitized.",
+    "whyWrong": [
+      "Physical shredding is required only when encryption/key sanitization cannot be assured or policy mandates destruction.",
+      "Standard file deletion leaves underlying data blocks recoverable.",
+      "Relying on vendor promises without verification transfers neither accountability nor data protection."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d3q65",
+    "domain": 3,
+    "topic": "Media Disposal Assurance",
+    "q": "An organization hires a third-party IT asset disposition (ITAD) vendor to physically destroy retired backup drives containing confidential client records. Which control is MOST critical for audit defensibility?",
+    "options": [
+      "Removing external asset stickers before handing the drives to the vendor.",
+      "Maintaining documented chain of custody, contractual alignment with NIST SP 800-88 disposal standards, and serialized certificates of destruction.",
+      "Selecting the disposal vendor offering the lowest per-pound recycling fee.",
+      "Accepting a verbal confirmation from the vendor's driver after pickup."
+    ],
+    "answer": 1,
+    "whyRight": "Chain of custody, recognized sanitization standards, and serialized destruction certificates provide verifiable evidence for regulators and auditors.",
+    "whyWrong": [
+      "Removing stickers hides ownership without protecting data stored on the drives.",
+      "Lowest cost does not assure compliant sanitization or prevent secondary data leakage.",
+      "Verbal confirmations provide zero defensible audit evidence."
+    ],
+    "source": "seed"
+  }
+]

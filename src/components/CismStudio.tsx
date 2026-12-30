@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BASE_QUESTIONS } from '@/data/baseQuestions';
+import { SEED_QUESTIONS } from '@/data/questions';
 import {
   bumpStreak,
   defaultState,
@@ -75,7 +75,7 @@ export function CismStudio() {
   }, []);
 
   const allQuestions = useMemo(
-    () => [...BASE_QUESTIONS, ...state.customQuestions],
+    () => [...SEED_QUESTIONS, ...state.customQuestions],
     [state.customQuestions]
   );
 

@@ -40,8 +40,10 @@ export function PracticeTab({
   const [selectedConfidence, setSelectedConfidence] = useState<ConfidenceLevel>('med');
   const [shuffleOrder, setShuffleOrder] = useState<string[] | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [searchQuery, setSearchQuery] = useState('');
 
   const filteredList = useMemo(() => {
+    const qLower = searchQuery.trim().toLowerCase();
     const base = questions.filter((q) => {
       if (domainFilter !== 'all' && String(q.domain) !== domainFilter) return false;
       const ans = state.answers[q.id];
@@ -49,13 +51,20 @@ export function PracticeTab({
       if (statusFilter === 'missed') return Boolean(ans && !ans.correct);
       if (statusFilter === 'blindspot') return Boolean(ans && !ans.correct && ans.confidence === 'high');
       if (statusFilter === 'flagged') return Boolean(state.flagged[q.id]);
+      if (qLower) {
+        return (
+          q.topic.toLowerCase().includes(qLower) ||
+          q.q.toLowerCase().includes(qLower) ||
+          q.id.toLowerCase().includes(qLower)
+        );
+      }
       return true;
     });
 
     if (!shuffleOrder) return base;
     const rank = new Map(shuffleOrder.map((id, idx) => [id, idx]));
     return [...base].sort((a, b) => (rank.get(a.id) ?? 999999) - (rank.get(b.id) ?? 999999));
-  }, [questions, domainFilter, statusFilter, state.answers, state.flagged, shuffleOrder]);
+  }, [questions, domainFilter, statusFilter, searchQuery, state.answers, state.flagged, shuffleOrder]);
 
   const safeIdx = filteredList.length > 0 ? Math.min(activeIndex, filteredList.length - 1) : 0;
   const currentQ = filteredList[safeIdx];
@@ -99,6 +108,17 @@ export function PracticeTab({
           <option value="blindspot">Blind Spots (High-Conf Miss)</option>
           <option value="flagged">Flagged for Review</option>
         </select>
+
+        <input
+          type="search"
+          value={searchQuery}
+          onChange={(e) => {
+            setSearchQuery(e.target.value);
+            setActiveIndex(0);
+          }}
+          placeholder="Search topic or keyword..."
+          className="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 min-w-[200px] flex-1 sm:flex-initial"
+        />
 
         <div className="ml-auto flex items-center gap-2">
           <span className="text-xs font-semibold text-slate-600 px-2.5 py-1 bg-slate-100 rounded-full">

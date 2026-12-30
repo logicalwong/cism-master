@@ -1,0 +1,802 @@
+[
+  {
+    "id": "d1q11",
+    "domain": 1,
+    "topic": "COBIT 2019 Cascade",
+    "q": "A global manufacturer adopts COBIT 2019 to align its information security program with executive priorities. Which mechanism within COBIT 2019 is PRIMARILY used to translate stakeholder needs into actionable security governance and management objectives?",
+    "options": [
+      "The Capability Maturity Model Integration (CMMI) scoring rubric",
+      "The technical control catalog within the Deliver, Service, and Support (DSS) domain",
+      "The COBIT Goals Cascade linking stakeholder drivers to enterprise, alignment, and governance objectives",
+      "The automated continuous monitoring dashboard deployed by IT operations"
+    ],
+    "answer": 2,
+    "whyRight": "The COBIT 2019 Goals Cascade systematically translates stakeholder drivers and needs into enterprise goals, then alignment goals, and finally specific governance and management objectives.",
+    "whyWrong": [
+      "Capability maturity scoring evaluates how well processes perform rather than translating stakeholder needs into objectives.",
+      "The DSS domain focuses on operational IT service delivery and security operations, not top-down strategic goal translation.",
+      "Continuous monitoring dashboards track operational telemetry rather than establishing strategic governance alignment."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q12",
+    "domain": 1,
+    "topic": "ISO/IEC 38500 EDM",
+    "q": "The Board of Directors discovers that regional business units have spun up dozens of unapproved cloud SaaS subscriptions containing customer data. Applying the ISO/IEC 38500 governance model, how should the Board exercise its mandate WITHOUT micromanaging IT operations?",
+    "options": [
+      "Evaluate current and future cloud use, direct management via clear policies and risk limits, and monitor conformance and performance.",
+      "Take direct administrative control of the cloud billing portal to approve every SaaS purchase personally.",
+      "Deploy a Cloud Access Security Broker (CASB) directly to block all uncategorized SaaS URLs immediately.",
+      "Delegate all governance oversight of cloud adoption to the individual software vendors through SLAs."
+    ],
+    "answer": 0,
+    "whyRight": "ISO/IEC 38500 defines corporate governance of IT through three core tasks—Evaluate, Direct, and Monitor (EDM)—keeping the Board focused on oversight and direction while management executes.",
+    "whyWrong": [
+      "Approving individual purchases crosses from governance into operational management and creates executive bottlenecks.",
+      "Configuring and deploying technical tools like a CASB is an operational management responsibility, not a Board function.",
+      "Governance accountability cannot be outsourced to third-party vendors via service level agreements."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q13",
+    "domain": 1,
+    "topic": "NIST CSF 2.0 Govern",
+    "q": "An enterprise transitioning from NIST CSF 1.1 to NIST CSF 2.0 asks why the framework elevated 'Govern (GV)' to a standalone, cross-cutting function. What is the BEST governance explanation?",
+    "options": [
+      "It replaces the Identify and Protect functions so organizations need fewer technical security controls.",
+      "It establishes mandatory federal penalties for organizations that fail to encrypt data at rest.",
+      "It serves exclusively as a checklist for SOC analysts to tune SIEM correlation rules.",
+      "It emphasizes that organizational context, risk strategy, roles, policies, and oversight must inform and direct all other cybersecurity functions."
+    ],
+    "answer": 3,
+    "whyRight": "NIST CSF 2.0 introduced Govern as a foundational cross-cutting function to ensure cybersecurity risk management decisions are grounded in business mission, executive oversight, supply-chain context, and clear accountability.",
+    "whyWrong": [
+      "Govern complements and directs Identify, Protect, Detect, Respond, and Recover rather than replacing them.",
+      "NIST CSF 2.0 is a voluntary risk management framework, not a statutory enforcement regime with federal fines.",
+      "SIEM rule tuning is a tactical detection activity, far removed from the strategic oversight scope of the Govern function."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q14",
+    "domain": 1,
+    "topic": "ISO 27001 Context",
+    "q": "A healthcare technology firm certified to ISO/IEC 27001 acquires a smaller analytics subsidiary and plans to expand its Information Security Management System (ISMS). According to ISO/IEC 27001 governance clauses, what must be determined FIRST?",
+    "options": [
+      "Which endpoint detection and response (EDR) agent to install on the subsidiary's laptops",
+      "Internal and external issues, interested parties' requirements, and the revised ISMS scope boundaries",
+      "The penetration testing schedule for the subsidiary's external web servers",
+      "The exact encryption key length required for the subsidiary's backup tapes"
+    ],
+    "answer": 1,
+    "whyRight": "ISO/IEC 27001 Clause 4 requires establishing the context of the organization—internal/external factors, stakeholder obligations, and clear scope boundaries—before planning risks or implementing controls.",
+    "whyWrong": [
+      "Selecting an EDR tool is a premature technical decision before understanding the subsidiary's risk context and scope.",
+      "Penetration testing is an assurance activity that follows scope definition and control implementation.",
+      "Cryptographic key standards belong to control implementation after scope and regulatory requirements are established."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q15",
+    "domain": 1,
+    "topic": "ISO 27001 Leadership",
+    "q": "During an ISO/IEC 27001 surveillance audit, the external auditor finds that executive leadership delegated the annual ISMS management review entirely to the SOC Lead and never reviewed security policy adequacy or resource allocation. Which governance deficiency does this MOST directly represent?",
+    "options": [
+      "Insufficient network segmentation between corporate and production zones",
+      "Failure to maintain real-time vulnerability scanning coverage",
+      "Lack of demonstrated top management leadership, commitment, and governance oversight",
+      "Inadequate incident containment playbooks for ransomware attacks"
+    ],
+    "answer": 2,
+    "whyRight": "ISO/IEC 27001 Clauses 5 and 9.3 mandate active top management leadership and periodic executive review of ISMS suitability, adequacy, and effectiveness—oversight that cannot be delegated solely to operational staff.",
+    "whyWrong": [
+      "Network segmentation is a technical architectural control unrelated to executive management review obligations.",
+      "Vulnerability scanning is an operational monitoring process rather than an executive governance review.",
+      "Ransomware playbooks belong to incident response operations rather than top management ISMS governance."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q16",
+    "domain": 1,
+    "topic": "Strategy Gap Analysis",
+    "q": "After validating the organization's five-year corporate strategy and risk appetite with executive leadership, what is the NEXT critical step for the Information Security Manager when formulating the information security strategy?",
+    "options": [
+      "Assess current security capabilities against the desired target state to identify maturity gaps.",
+      "Purchase next-generation firewalls to replace aging perimeter appliances immediately.",
+      "Write detailed step-by-step configuration procedures for cloud identity platforms.",
+      "Conduct a red-team social engineering exercise against the finance department."
+    ],
+    "answer": 0,
+    "whyRight": "Determining the gap between the current baseline and the desired future state enables the manager to define realistic strategic objectives, resource needs, and a sequenced roadmap.",
+    "whyWrong": [
+      "Acquiring hardware before completing a capability gap analysis risks misaligned spending and unmet strategic priorities.",
+      "Detailed configuration procedures are tactical operational documents created after strategy and standards are defined.",
+      "Targeted red-teaming tests specific operational resilience but does not provide a comprehensive enterprise capability baseline."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q17",
+    "domain": 1,
+    "topic": "Strategy Review Triggers",
+    "q": "A traditional brick-and-mortar retailer reviews its three-year information security strategy annually. Six months into the cycle, the Board approves a rapid pivot to direct-to-consumer e-commerce and acquisition of a cross-border logistics startup. What should the Information Security Manager do FIRST?",
+    "options": [
+      "Wait until the scheduled annual review so governance cadence remains consistent.",
+      "Block the e-commerce project until the current three-year security roadmap finishes.",
+      "Increase firewall logging retention from 90 days to 365 days across existing retail stores.",
+      "Initiate an out-of-cycle review and realignment of the information security strategy to reflect the new business model and risk profile."
+    ],
+    "answer": 3,
+    "whyRight": "Major business transformations, acquisitions, or operating-model shifts materially alter risk exposure and compliance obligations, requiring immediate out-of-cycle strategic realignment.",
+    "whyWrong": [
+      "Delaying alignment for six months leaves major new revenue channels and acquired assets exposed without strategic governance.",
+      "Blocking a Board-approved strategic pivot positions security as an obstacle rather than a risk-informed business enabler.",
+      "Extending store log retention is a narrow operational tweak that fails to address e-commerce and M&A strategic risks."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q18",
+    "domain": 1,
+    "topic": "Roadmap Prioritization",
+    "q": "An Information Security Manager has identified twelve strategic security initiatives for the upcoming fiscal year, but approved funding covers only four. What is the BEST basis for prioritizing the strategic roadmap?",
+    "options": [
+      "Selecting the four initiatives with the lowest purchase price so the budget stretches further",
+      "Prioritizing initiatives delivering the highest risk reduction, regulatory alignment, and business enablement while accounting for dependencies",
+      "Implementing whichever four vendor solutions the IT engineering team is most familiar with",
+      "Funding only perimeter defense tools because external breaches receive the most media attention"
+    ],
+    "answer": 1,
+    "whyRight": "Strategic prioritization must maximize enterprise value by balancing quantified risk reduction, mandatory compliance obligations, business enablement, and foundational architectural dependencies.",
+    "whyWrong": [
+      "Cheapest initiatives often fail to mitigate the organization's most material risks or meet regulatory deadlines.",
+      "Staff familiarity introduces bias and may overlook critical governance or architectural gaps.",
+      "Focusing solely on media-visible perimeter threats ignores insider, supply-chain, and identity risks."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q19",
+    "domain": 1,
+    "topic": "Business Enablement",
+    "q": "Product development leaders consistently bypass security reviews because they perceive information security as a late-stage bottleneck that delays product launches. How can the Information Security Manager MOST effectively reposition security strategy as a business enabler?",
+    "options": [
+      "Issue formal disciplinary warnings to product managers who miss security sign-off gates.",
+      "Eliminate all security reviews for revenue-generating products to maximize launch speed.",
+      "Integrate security requirements early into product planning and demonstrate how built-in trust accelerates enterprise customer sales and reduces rework.",
+      "Require developers to attend a weekly four-hour lecture on ISO 27001 clauses."
+    ],
+    "answer": 2,
+    "whyRight": "Embedding security early in the product lifecycle reduces costly late-stage redesigns while turning verifiable security posture into a competitive differentiator that speeds customer procurement.",
+    "whyWrong": [
+      "Punitive enforcement without fixing friction reinforces adversarial attitudes and encourages shadow workarounds.",
+      "Removing security oversight altogether exposes the enterprise to unacceptable legal, financial, and reputational harm.",
+      "Long generic compliance lectures waste developer time without addressing delivery workflow friction."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q20",
+    "domain": 1,
+    "topic": "Strategy vs Tactics",
+    "q": "During an executive review, the CFO questions why the newly drafted three-year Information Security Strategy omits specific SIEM vendor selections and endpoint patch cadence schedules. What is the BEST response from the Information Security Manager?",
+    "options": [
+      "A security strategy defines enduring business-aligned objectives and target capabilities independent of specific technologies, which belong in tactical roadmaps and operational standards.",
+      "The security team has not yet decided whether SIEM monitoring or patching is necessary for the organization.",
+      "Vendor names and patch schedules are classified operational secrets that cannot be shared with finance executives.",
+      "Regulatory auditors prohibit mentioning technology categories in any governance-related documentation."
+    ],
+    "answer": 0,
+    "whyRight": "An effective strategy remains technology-agnostic and durable over multiple years, setting strategic direction and capability goals while delegating product choices and schedules to tactical plans and standards.",
+    "whyWrong": [
+      "Implying core controls may be unnecessary misrepresents the distinction between strategic direction and operational execution.",
+      "Withholding operational planning details from the CFO undermines transparency and budget governance.",
+      "Auditors do not ban technology references; rather, good governance keeps strategy resilient against rapid tool churn."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q21",
+    "domain": 1,
+    "topic": "SABSA Traceability",
+    "q": "A financial institution adopts the Sherwood Applied Business Security Architecture (SABSA) methodology to strengthen security governance. What is the PRIMARY governance advantage of SABSA?",
+    "options": [
+      "It automatically generates firewall rules and Kubernetes YAML manifests from business emails.",
+      "It eliminates the need for risk assessments by prescribing a fixed checklist of mandatory controls.",
+      "It replaces corporate legal counsel in interpreting cross-border privacy legislation.",
+      "It ensures bidirectional traceability linking business drivers and risk attributes down to logical, physical, and component security controls."
+    ],
+    "answer": 3,
+    "whyRight": "SABSA is a business-driven, multi-layered architecture framework where every technical and operational control traces directly back to explicit business attributes and risk requirements.",
+    "whyWrong": [
+      "SABSA is an architectural methodology, not an automated infrastructure-as-code generation tool.",
+      "SABSA relies heavily on risk and opportunity analysis rather than static, one-size-fits-all control checklists.",
+      "Legal interpretation remains the responsibility of legal counsel, though legal requirements feed into SABSA's contextual layer."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q22",
+    "domain": 1,
+    "topic": "TOGAF Security Integration",
+    "q": "An enterprise uses the TOGAF Architecture Development Method (ADM) to modernize its core banking systems. At which point should information security governance requirements FIRST be embedded to avoid costly architectural rework?",
+    "options": [
+      "During Implementation Governance, right after developers finish coding the core modules",
+      "During the Preliminary Phase and Architecture Vision, when principles, stakeholders, and business drivers are defined",
+      "During Post-Deployment Maintenance, once production traffic patterns stabilize",
+      "During Vendor Contracting, solely as a generic indemnity clause"
+    ],
+    "answer": 1,
+    "whyRight": "Embedding security principles and governance boundaries in the Preliminary Phase and Architecture Vision ensures security shapes business, data, application, and technology architectures from inception.",
+    "whyWrong": [
+      "Waiting until code completion forces expensive retrofitting and schedule delays.",
+      "Post-deployment security bolting leaves systemic architectural flaws exposed in production.",
+      "Contractual indemnity shifts limited financial liability but does not embed security into enterprise architecture."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q23",
+    "domain": 1,
+    "topic": "Architecture Review Board",
+    "q": "A regional marketing division wants to purchase a standalone SaaS customer-analytics platform that does not support the enterprise Single Sign-On (SSO) standard. What is the MOST appropriate governance mechanism to handle this request?",
+    "options": [
+      "Submit the proposal to the Architecture Review Board for risk evaluation, compensating control design, and time-bound exception sign-off by an accountable business owner.",
+      "Allow the division to buy the SaaS platform quietly as long as users choose 16-character local passwords.",
+      "Modify the enterprise security standard immediately to remove SSO requirements for all SaaS applications.",
+      "Have the SOC monitor the vendor's login page manually every morning for suspicious activity."
+    ],
+    "answer": 0,
+    "whyRight": "Routing non-standard proposals through the Architecture Review Board and formal exception governance ensures risks are analyzed, compensating controls are enforced, accountability is documented, and exceptions expire.",
+    "whyWrong": [
+      "Informal approval creates shadow IT, weakens enterprise identity governance, and lacks formal risk ownership.",
+      "Weakening an enterprise-wide standard for a single edge case degrades overall organizational security posture.",
+      "Manual daily SOC checks are unscalable, error-prone, and do not substitute for architectural governance."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q24",
+    "domain": 1,
+    "topic": "Architectural Consolidation",
+    "q": "Following three acquisitions, a conglomerate operates four separate identity directories, inconsistent encryption standards, and undocumented API integrations. What is the PRIMARY governance benefit of aligning information security with Enterprise Architecture?",
+    "options": [
+      "It guarantees that acquired subsidiaries will never experience a zero-day software exploit.",
+      "It transfers full operational responsibility for IT budgets to the Information Security Manager.",
+      "It establishes reusable security patterns, reduces structural complexity and attack surface, and enables consistent policy enforcement.",
+      "It removes the requirement to perform periodic user access recertifications."
+    ],
+    "answer": 2,
+    "whyRight": "Enterprise Architecture alignment rationalizes redundant systems into standardized, repeatable security patterns, simplifying governance oversight and measurably reducing complexity-driven risk.",
+    "whyWrong": [
+      "No architectural framework can guarantee immunity from zero-day vulnerabilities.",
+      "Enterprise architecture guides technology coherence; it does not transfer IT budget ownership to InfoSec.",
+      "Periodic access governance remains necessary even within a consolidated identity architecture."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q25",
+    "domain": 1,
+    "topic": "Business Attributes Profile",
+    "q": "When introducing SABSA to senior IT leaders, the CIO asks why the security architect begins by defining business attributes such as 'trusted,' 'resilient,' and 'legally compliant' rather than immediately selecting technical controls. What is the BEST explanation?",
+    "options": [
+      "SABSA prohibits the use of technical controls until the final year of an architecture program.",
+      "Business attributes are legally required phrasing in all ISO/IEC 27001 certification audits.",
+      "Defining soft attributes avoids spending budget on expensive security hardware and cloud services.",
+      "Business attributes translate stakeholder value into measurable requirements that justify proportional technical and operational controls."
+    ],
+    "answer": 3,
+    "whyRight": "SABSA Business Attributes capture what the business truly needs to succeed and attach measurable metrics, ensuring every downstream control is proportional and demonstrably linked to business value.",
+    "whyWrong": [
+      "SABSA integrates technical controls thoroughly across its physical and component layers once requirements are clear.",
+      "ISO/IEC 27001 does not mandate SABSA-specific business attribute terminology.",
+      "The goal is optimal, justified investment rather than arbitrarily avoiding necessary technical spending."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q26",
+    "domain": 1,
+    "topic": "Committee Composition",
+    "q": "An organization's Information Security Steering Committee consists exclusively of the CISO, IT Infrastructure Director, Network Manager, and SOC Lead. What is the MOST significant governance weakness in this membership structure?",
+    "options": [
+      "The committee has too many members to schedule monthly meetings efficiently.",
+      "Excluding senior business unit, legal, HR, and risk representatives undermines business alignment, cross-functional buy-in, and enterprise accountability.",
+      "The SOC Lead lacks sufficient coding skills to evaluate enterprise firewall architectures.",
+      "IT Infrastructure should never participate in security governance discussions."
+    ],
+    "answer": 1,
+    "whyRight": "An IT-only steering committee operates in a technical silo; effective governance requires cross-functional executive representation from business lines, legal, privacy, HR, finance, and risk.",
+    "whyWrong": [
+      "Four technical members is actually narrow in perspective rather than excessively large.",
+      "Coding proficiency is not a prerequisite for strategic governance committee participation.",
+      "IT Infrastructure provides vital operational feasibility input alongside—not instead of—business stakeholders."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q27",
+    "domain": 1,
+    "topic": "Committee Deadlock",
+    "q": "The Information Security Steering Committee is deadlocked over whether to delay a high-revenue product launch due to an unresolved high-severity data-privacy flaw that exceeds approved risk appetite. What should the Information Security Manager do NEXT?",
+    "options": [
+      "Escalate the documented risk analysis, business impact, and mitigation options to executive leadership or the Board Risk Committee per the committee charter.",
+      "Unilaterally revoke production deployment credentials to force the product team to comply.",
+      "Approve the launch immediately to maintain good working relationships with revenue leaders.",
+      "Table the issue indefinitely until the next quarterly steering committee meeting."
+    ],
+    "answer": 0,
+    "whyRight": "When a risk exceeds established tolerance and the steering committee cannot reach consensus, formal escalation to higher executive or Board authority ensures an accountable, risk-informed business decision.",
+    "whyWrong": [
+      "Unilateral technical sabotage bypasses governance authority and can trigger severe operational and organizational fallout.",
+      "Accepting risk above organizational appetite without executive authorization violates governance boundaries.",
+      "Deferring a live launch decision allows unapproved risk exposure to proceed or stalls business execution without resolution."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q28",
+    "domain": 1,
+    "topic": "Committee Agenda",
+    "q": "Business unit vice presidents have stopped attending the monthly Information Security Steering Committee because sessions routinely turn into two-hour debates over server patching tickets and IDS false positives. What is the BEST corrective action?",
+    "options": [
+      "Make attendance mandatory and report absent vice presidents to HR for non-compliance.",
+      "Disband the steering committee and replace it with an automated weekly email digest.",
+      "Refocus the committee agenda on strategic risk decisions, policy approvals, investments, and KRIs while delegating operational tuning to a technical working group.",
+      "Provide a basic networking tutorial before each meeting so business leaders understand IDS alerts."
+    ],
+    "answer": 2,
+    "whyRight": "Executive committees stay engaged when agendas focus on strategic decisions, business risk trade-offs, resource allocation, and governance oversight, leaving operational mechanics to specialized working groups.",
+    "whyWrong": [
+      "Forcing attendance without fixing an irrelevant operational agenda deepens executive disengagement.",
+      "Replacing interactive governance decision-making with one-way emails eliminates cross-functional accountability.",
+      "Training executives on IDS alert mechanics misdiagnoses the problem—they need business risk context, not SOC training."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q29",
+    "domain": 1,
+    "topic": "Committee Charter",
+    "q": "The VP of Global Sales refuses to enforce a newly ratified Bring Your Own Device (BYOD) security policy, arguing that no Sales representative attended the Steering Committee meeting where it was approved. Which governance artifact MOST effectively prevents this dispute?",
+    "options": [
+      "An updated Mobile Device Management (MDM) technical configuration baseline",
+      "A monthly newsletter summarizing recent mobile malware trends",
+      "An employee handbook footnote reminding staff to read intranet announcements",
+      "An executive-approved Steering Committee Charter defining quorum rules, voting rights, binding decision authority, and enterprise scope"
+    ],
+    "answer": 3,
+    "whyRight": "A formal Steering Committee Charter endorsed by senior leadership explicitly establishes quorum requirements, decision-making authority, and binding applicability across all business units.",
+    "whyWrong": [
+      "MDM technical baselines enforce controls but do not resolve disputes over governance legitimacy and policy authority.",
+      "Threat newsletters build awareness but carry no formal governance decision authority.",
+      "Intranet reminders do not establish committee quorum rules or binding enterprise authority."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q30",
+    "domain": 1,
+    "topic": "Steering vs CAB",
+    "q": "Which of the following decisions MOST appropriately belongs to the Information Security Steering Committee rather than an IT Change Advisory Board (CAB)?",
+    "options": [
+      "Approving a Saturday maintenance window to apply a critical database security patch",
+      "Establishing enterprise risk tolerance and acceptable-use governance boundaries for third-party generative AI platforms",
+      "Authorizing a temporary firewall rule opening port 443 for a new marketing landing page",
+      "Validating rollback scripts for an upcoming Active Directory domain controller upgrade"
+    ],
+    "answer": 1,
+    "whyRight": "Defining enterprise risk tolerance and cross-functional policy boundaries for emerging technologies like generative AI is a strategic governance decision suited for the Steering Committee.",
+    "whyWrong": [
+      "Scheduling production patch maintenance windows is a standard IT change management activity handled by the CAB.",
+      "Approving routine firewall rule changes belongs to operational change management and security operations.",
+      "Reviewing technical rollback scripts is an operational change assurance task performed by IT engineering and the CAB."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q31",
+    "domain": 1,
+    "topic": "Cross-Border Transfers",
+    "q": "A European Union fintech firm plans to centralize customer support analytics in a cloud region located outside the European Economic Area (EEA). Before any personal data is transferred, what is the PRIMARY governance action required?",
+    "options": [
+      "Collaborate with Legal and the Data Protection Officer to verify lawful transfer mechanisms, complete a Transfer Impact Assessment, and define supplementary safeguards.",
+      "Compress and encrypt the CSV files with a shared password and upload them directly to the cloud bucket.",
+      "Ask the cloud provider's sales representative to confirm verbally that the platform is GDPR compliant.",
+      "Anonymize only customer last names while retaining full email addresses and national ID numbers."
+    ],
+    "answer": 0,
+    "whyRight": "Under GDPR Chapter V, cross-border transfers require a valid legal mechanism (such as an adequacy decision or Standard Contractual Clauses) supported by a Transfer Impact Assessment and appropriate technical/organizational safeguards.",
+    "whyWrong": [
+      "Ad-hoc encryption without a lawful transfer basis, TIA, and formal data processing agreements violates GDPR transfer rules.",
+      "Verbal vendor assurances have zero legal standing and do not fulfill controller due diligence obligations.",
+      "Removing only last names while keeping emails and national IDs leaves data directly identifiable—not legally anonymized."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q32",
+    "domain": 1,
+    "topic": "DORA and NIS2 Governance",
+    "q": "A European financial entity relies heavily on a cloud ERP vendor classified as a critical ICT third-party service provider under the EU Digital Operational Resilience Act (DORA). What is the MOST critical governance implication for the entity's management body?",
+    "options": [
+      "Once the cloud contract is signed, regulatory accountability for operational resilience transfers entirely to the cloud vendor.",
+      "The entity only needs to review the vendor's marketing whitepaper once every five years.",
+      "The management body retains direct accountability for ICT risk oversight, third-party resilience testing, exit strategies, and regulatory incident reporting.",
+      "Internal IT administrators must physically inspect the cloud provider's data centers weekly."
+    ],
+    "answer": 2,
+    "whyRight": "Regulations like DORA and NIS2 explicitly hold the management body accountable for approving and overseeing ICT risk management, critical third-party concentration risk, exit plans, and mandatory reporting—accountability cannot be outsourced.",
+    "whyWrong": [
+      "Operational tasks can be outsourced, but legal and governance accountability always remains with the regulated entity.",
+      "Marketing materials provide no independent assurance and fall far short of continuous third-party risk governance.",
+      "Weekly physical inspections of hyperscale data centers are impractical and not required; assurance uses audits, certifications, and contractual rights."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q33",
+    "domain": 1,
+    "topic": "AI Regulatory Governance",
+    "q": "Human Resources intends to procure an automated AI resume-screening tool for hiring candidates across the EU and California. From a regulatory and information security governance perspective, what should the Information Security Manager advocate FIRST?",
+    "options": [
+      "Run a vulnerability scan against the vendor's public marketing website.",
+      "Require the AI vendor to rewrite its machine-learning model in an open-source language.",
+      "Allow HR to pilot the tool with live applicant resumes immediately to evaluate hiring speed.",
+      "Initiate a joint legal, privacy, and risk governance review to classify the AI system's regulatory risk tier, data rights obligations, and required human oversight prior to procurement."
+    ],
+    "answer": 3,
+    "whyRight": "Employment-screening AI is classified as high-risk under frameworks such as the EU AI Act and triggers automated decision-making rights under GDPR and CCPA/CPRA, requiring upfront cross-functional governance review before acquisition or data ingestion.",
+    "whyWrong": [
+      "Scanning a marketing website fails to assess AI model governance, lawful data processing, bias controls, or regulatory classification.",
+      "Open-sourcing proprietary vendor algorithms is unrealistic and does not satisfy statutory AI governance obligations.",
+      "Piloting with live applicant personal data before legal and risk review creates immediate regulatory exposure."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q34",
+    "domain": 1,
+    "topic": "Unified Compliance Mapping",
+    "q": "A publicly traded omnichannel retailer must demonstrate ongoing compliance with SOX Section 404 IT General Controls, PCI DSS 4.0, and CCPA/CPRA privacy rules, causing severe audit fatigue across IT teams. What is the BEST governance solution?",
+    "options": [
+      "Hire separate, isolated IT operations teams dedicated solely to each regulation.",
+      "Establish a unified Common Controls Framework mapping overlapping requirements so controls are tested once and evidenced across multiple regulations.",
+      "Ask external auditors to waive PCI DSS 4.0 requirements because SOX controls already exist.",
+      "Rotate compliance focus so only one regulation is maintained per fiscal year."
+    ],
+    "answer": 1,
+    "whyRight": "A Common Controls Framework harmonizes overlapping legal and regulatory mandates (such as access control, logging, and change management), enabling 'test once, comply many' efficiency and consistent assurance.",
+    "whyWrong": [
+      "Siloed compliance teams multiply operating costs and create inconsistent, conflicting security baselines.",
+      "Auditors cannot waive mandatory cardholder or statutory requirements simply because another framework is audited.",
+      "Skipping mandatory compliance obligations in alternating years exposes the company to penalties and payment processing suspension."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q35",
+    "domain": 1,
+    "topic": "HIPAA Third-Party Governance",
+    "q": "A U.S. hospital network selects a cloud billing vendor that will store and process electronic Protected Health Information (ePHI). Which governance requirement is MANDATORY before transmitting any ePHI to the vendor?",
+    "options": [
+      "Executing a formal Business Associate Agreement (BAA) defining permitted ePHI uses, required safeguards, and breach reporting obligations alongside risk due diligence.",
+      "Purchasing a cyber-insurance rider that covers vendor mistakes in place of a written contract.",
+      "Providing the vendor's support engineers with shared hospital domain administrator credentials.",
+      "Publishing the vendor's network topology diagram on the hospital's public patient portal."
+    ],
+    "answer": 0,
+    "whyRight": "Under HIPAA, covered entities must execute a Business Associate Agreement (BAA) establishing legally binding privacy, security, and breach-notification responsibilities before disclosing PHI to a business associate.",
+    "whyWrong": [
+      "Cyber insurance mitigates some financial impact after an incident but cannot substitute for a legally mandated BAA.",
+      "Granting shared domain admin access violates least privilege, accountability, and HIPAA technical safeguards.",
+      "Exposing vendor architecture publicly increases attack surface without fulfilling contractual governance obligations."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q36",
+    "domain": 1,
+    "topic": "Board Fiduciary Duty",
+    "q": "After a destructive ransomware attack halts operations for two weeks, shareholders file a derivative lawsuit alleging directors ignored multiple internal audit reports warning of unaddressed critical cyber vulnerabilities. Which corporate governance principle is MOST directly at issue?",
+    "options": [
+      "Segregation of duties between database administrators and application developers",
+      "The principle of least privilege for service accounts",
+      "The Board's fiduciary duty of care requiring informed, good-faith oversight and reasonable due diligence over material risks",
+      "The vendor's service level agreement uptime guarantee"
+    ],
+    "answer": 2,
+    "whyRight": "Fiduciary duty of care obligates directors to act in an informed, prudent manner and maintain good-faith reporting and oversight systems for mission-critical enterprise risks such as cybersecurity.",
+    "whyWrong": [
+      "Segregation of duties is an internal operational control, not the statutory legal standard governing director liability.",
+      "Least privilege is a technical access control principle rather than a corporate board fiduciary duty.",
+      "Vendor SLA guarantees address contractual uptime remedies, not shareholder claims regarding Board oversight."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q37",
+    "domain": 1,
+    "topic": "Executive Risk Dashboard",
+    "q": "The Audit Committee requests a concise quarterly cybersecurity dashboard to support board-level oversight. Which set of indicators is MOST appropriate for this audience?",
+    "options": [
+      "Raw packet drop counts, weekly antivirus signature updates, and total helpdesk password resets",
+      "A full spreadsheet of 4,200 open medium-severity CVEs sorted by IP address",
+      "Individual SOC analyst shift schedules and average alert triage clicks per ticket",
+      "Enterprise cyber risk exposure relative to approved risk appetite, KRI threshold breaches, regulatory compliance status, and strategic roadmap progress"
+    ],
+    "answer": 3,
+    "whyRight": "Board committees require decision-oriented governance metrics—risk trends against appetite, early-warning KRIs, compliance exposure, and strategic initiative delivery—to fulfill oversight duties.",
+    "whyWrong": [
+      "Raw operational volume metrics lack business context and do not indicate whether enterprise risk is acceptable.",
+      "Unfiltered CVE inventories overwhelm directors with technical noise rather than synthesized risk impact.",
+      "SOC workforce mechanics are operational management details inappropriate for Board-level governance."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q38",
+    "domain": 1,
+    "topic": "Board Cyber Oversight",
+    "q": "An external governance review concludes that an organization's Audit Committee lacks the cybersecurity literacy needed to challenge management's risk assumptions effectively. What is the BEST governance remedy?",
+    "options": [
+      "Stop presenting cybersecurity topics to the Board altogether to avoid confusion.",
+      "Provide structured executive cyber-risk briefings, clarify committee charter oversight mandates, and recruit cyber-literate directors or independent advisors.",
+      "Enroll Audit Committee members in a hands-on Linux kernel exploitation bootcamp.",
+      "Delegate the Board's oversight duty completely to the external penetration testing vendor."
+    ],
+    "answer": 1,
+    "whyRight": "Strengthening board oversight combines business-contextual cyber education, explicit charter clarity, and access to independent cyber expertise on or advising the Board.",
+    "whyWrong": [
+      "Removing cyber reporting from the Board agenda breaches fiduciary oversight expectations and regulatory standards.",
+      "Deep technical exploit training is irrelevant to directors' strategic risk-oversight responsibilities.",
+      "A Board cannot abdicate its fiduciary oversight responsibilities to an external testing contractor."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q39",
+    "domain": 1,
+    "topic": "Transparent Board Reporting",
+    "q": "Two days before a quarterly Audit Committee meeting, the CIO instructs the CISO to remove a newly discovered, material access-control deficiency in the financial reporting ERP from the Board briefing deck until IT can fix it next quarter. What should the CISO do?",
+    "options": [
+      "Report the material risk transparently to the Audit Committee along with interim compensating controls and a realistic remediation timeline.",
+      "Remove the finding as requested to preserve departmental harmony and avoid embarrassing IT leadership.",
+      "Leak the deficiency anonymously to financial journalists to force immediate remediation.",
+      "Downgrade the severity rating from critical to informational so it falls below Board reporting thresholds."
+    ],
+    "answer": 0,
+    "whyRight": "Governance integrity requires honest, timely escalation of material risks—especially those affecting financial reporting—so the Audit Committee can exercise informed oversight and verify remediation.",
+    "whyWrong": [
+      "Suppressing material risks misleads the Board and exposes the organization and executives to severe regulatory and legal liability.",
+      "Unauthorized public leaks violate confidentiality duties and bypass internal governance escalation channels.",
+      "Artificially manipulating risk ratings undermines risk management credibility and conceals material exposure."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q40",
+    "domain": 1,
+    "topic": "Board Investment Framing",
+    "q": "The Board of Directors defers funding for a multi-year Zero Trust Architecture initiative because directors view the proposal as an expensive IT wish list with unclear business returns. How should the Information Security Manager BEST revise the proposal?",
+    "options": [
+      "Add twenty more pages of micro-segmentation protocol diagrams and vendor benchmark charts.",
+      "Reduce the scope to free open-source tools regardless of whether they meet enterprise reliability requirements.",
+      "Quantify expected reduction in probable financial loss, operational downtime, and cyber-insurance cost while linking milestones to strategic business growth.",
+      "Warn directors that refusing funding guarantees an immediate nationwide breach headline."
+    ],
+    "answer": 2,
+    "whyRight": "Boards evaluate capital allocation through business value, financial risk reduction, resilience, and strategic enablement—translating technical architecture into measurable economic impact drives approval.",
+    "whyWrong": [
+      "More technical protocol detail worsens the disconnect between engineering jargon and executive decision criteria.",
+      "Cutting corners with unsupported tools can introduce operational instability and hidden total cost of ownership.",
+      "Sensationalized fear appeals (FUD) erode executive trust when unsupported by credible risk quantification."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q41",
+    "domain": 1,
+    "topic": "Three Lines First Line",
+    "q": "Under the IIA Three Lines Model, which organizational group holds PRIMARY responsibility for designing, implementing, and operating day-to-day security controls within customer-facing business applications?",
+    "options": [
+      "Internal Audit (Third Line)",
+      "External Statutory Auditors",
+      "The Board Audit Committee",
+      "Business and IT Operational Management (First Line)"
+    ],
+    "answer": 3,
+    "whyRight": "In the Three Lines Model, First Line management owns operational processes and the direct execution and maintenance of internal controls that manage risk in delivering products and services.",
+    "whyWrong": [
+      "Internal Audit provides independent assurance (Third Line) and must not own operational controls.",
+      "External auditors provide independent attestation outside the internal Three Lines structure.",
+      "The Board Audit Committee exercises governance oversight rather than operating application controls."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q42",
+    "domain": 1,
+    "topic": "Second vs Third Line",
+    "q": "To reduce audit costs, executive management asks the Information Security Manager—who authored the security standards and oversees security monitoring—to perform the formal independent annual assurance audit of the security program. Why is this a governance flaw?",
+    "options": [
+      "It compromises independence and objectivity because the Second Line cannot provide truly independent assurance over controls it helped design or oversee.",
+      "Information Security Managers are prohibited by law from reading system audit logs.",
+      "Annual assurance audits can only be conducted by the Chief Financial Officer.",
+      "Security standards do not require periodic independent evaluation once approved by the steering committee."
+    ],
+    "answer": 0,
+    "whyRight": "Self-review impairs objectivity; under the Three Lines Model, independent assurance over both First and Second Line effectiveness must be delivered by the Third Line (Internal Audit) or qualified external assessors.",
+    "whyWrong": [
+      "InfoSec managers routinely review logs for operational oversight; the issue is audit independence, not log access.",
+      "Assurance audits are conducted by independent internal or external audit professionals, not the CFO.",
+      "Ongoing independent assurance is essential to validate that approved governance standards operate effectively."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q43",
+    "domain": 1,
+    "topic": "Reporting Line Mitigation",
+    "q": "In a mid-sized enterprise, structural constraints keep the CISO reporting administratively to the Chief Information Officer (CIO). What is the BEST compensating governance mechanism to mitigate potential conflicts of interest?",
+    "options": [
+      "Prevent the CISO from communicating with any executive outside the IT department.",
+      "Establish a direct dotted-line reporting channel and scheduled private sessions between the CISO and the Board Audit/Risk Committee or CEO.",
+      "Move the CISO's desk into the legal department while keeping all reporting unchanged.",
+      "Require the CIO to pre-approve and edit every risk metric before anyone else views it."
+    ],
+    "answer": 1,
+    "whyRight": "When administrative reporting to the CIO cannot be immediately changed, direct functional access and private executive sessions with the Board committee or CEO protect independent risk escalation.",
+    "whyWrong": [
+      "Isolating the CISO within IT intensifies the conflict of interest and blocks enterprise risk visibility.",
+      "Physical seating changes do nothing to establish formal independent escalation authority.",
+      "Allowing the CIO to filter or edit risk disclosures institutionalizes the exact conflict governance aims to prevent."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q44",
+    "domain": 1,
+    "topic": "Third Line Independence",
+    "q": "Following a critical audit finding on cloud misconfigurations, the Chief Audit Executive (CAE) offers to have Internal Audit staff author the company's new Cloud Security Policy and configure AWS IAM guardrails to speed remediation. Why should senior management decline this offer?",
+    "options": [
+      "Internal auditors never have sufficient technical knowledge to understand cloud IAM.",
+      "Cloud providers automatically prohibit internal auditors from viewing IAM documentation.",
+      "Assuming management control-design and implementation duties impairs Internal Audit's independence when auditing those controls later.",
+      "Remediation speed is irrelevant once an audit report has already been published."
+    ],
+    "answer": 2,
+    "whyRight": "Third Line independence requires Internal Audit to avoid assuming management responsibilities; authoring policies or configuring controls creates a self-review conflict during future audits.",
+    "whyWrong": [
+      "Many IT auditors possess deep cloud skills; the restriction is a governance independence principle, not a skill assumption.",
+      "Cloud providers do not ban auditors from reviewing documentation; the boundary is internal governance separation.",
+      "Timely remediation matters greatly, but it must be executed by First and Second Line teams—not the Third Line."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q45",
+    "domain": 1,
+    "topic": "Second Line Role",
+    "q": "A business unit director argues that because the enterprise recently hired a dedicated Information Security team, business leaders are no longer responsible for cybersecurity risks in their customer portals. How does the Three Lines Model clarify this misunderstanding?",
+    "options": [
+      "The business director is correct; Second Line security teams absorb all financial and legal liability for business applications.",
+      "The Third Line Internal Audit team owns day-to-day portal risk whenever a security team exists.",
+      "Neither the business nor InfoSec owns portal risk because customers accept all risk upon login.",
+      "The Second Line provides frameworks, advisory support, challenge, and monitoring, while First Line business management retains primary ownership of operational risks."
+    ],
+    "answer": 3,
+    "whyRight": "In the Three Lines Model, the Second Line (InfoSec/Risk/Compliance) enables, guides, monitors, and challenges risk management, but First Line management always retains primary ownership of risks in its business operations.",
+    "whyWrong": [
+      "Second Line teams cannot absorb operational ownership or legal accountability away from business executives.",
+      "Internal Audit provides independent assurance, never day-to-day operational risk ownership.",
+      "User terms of service do not absolve the enterprise from regulatory and fiduciary risk ownership."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q46",
+    "domain": 1,
+    "topic": "Data Owner Authority",
+    "q": "A database administrator receives an urgent ticket from a marketing analyst requesting bulk read access to employee payroll tables and escalates the ticket to the Information Security Manager for approval. Who holds the formal governance authority to approve this access and determine data classification?",
+    "options": [
+      "The Database Administrator (Data Custodian)",
+      "The designated Data Owner (e.g., VP of Human Resources or Payroll Executive)",
+      "The Information Security Manager",
+      "The Helpdesk Team Lead"
+    ],
+    "answer": 1,
+    "whyRight": "The Data Owner—a senior business leader accountable for the information asset—defines classification, acceptable use, and authorizes user access based on business need-to-know.",
+    "whyWrong": [
+      "Data Custodians implement technical access and backups according to the Data Owner's instructions; they do not authorize business access.",
+      "The Information Security Manager establishes access policies and governance oversight, not individual payroll data approvals.",
+      "Helpdesk leads route service tickets but lack ownership authority over sensitive HR/payroll assets."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q47",
+    "domain": 1,
+    "topic": "RACI Single Accountability",
+    "q": "While reviewing a RACI matrix for the enterprise security exception governance process, the Information Security Manager notices that three different vice presidents are listed as 'A' (Accountable) for approving high-risk exceptions. What is the PRIMARY governance defect?",
+    "options": [
+      "Each governance activity must have exactly one Accountable role; multiple 'A' designations diffuse ownership and create conflicting or stalled decisions.",
+      "A RACI matrix must assign 'A' only to non-management technical staff.",
+      "Every executive in the company must be marked 'R' (Responsible) before anyone can be 'A'.",
+      "RACI matrices are only valid for software engineering sprints and should not be used in security governance."
+    ],
+    "answer": 0,
+    "whyRight": "A core governance rule of RACI accountability is that every task or decision has one—and only one—Accountable (A) owner who holds final sign-off and answerability, preventing ambiguity and finger-pointing.",
+    "whyWrong": [
+      "Accountability belongs to roles with appropriate management authority, not exclusively non-management technicians.",
+      "Multiple roles can be Responsible (R), Consulted (C), or Informed (I), and executives need not be Responsible to be Accountable.",
+      "RACI matrices are a foundational governance tool across enterprise security, risk, and compliance programs."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q48",
+    "domain": 1,
+    "topic": "Data Custodian Role",
+    "q": "An enterprise ERP platform stores financial, procurement, and HR datasets. Who is PRIMARILY responsible for executing policy-mandated encryption configurations, automated daily backups, and operating system patch schedules on the underlying servers?",
+    "options": [
+      "The Data Owner",
+      "The Board Audit Committee",
+      "The Data / System Custodian (IT Infrastructure and Operations)",
+      "The External Financial Auditor"
+    ],
+    "answer": 2,
+    "whyRight": "Custodians are technical personnel (typically IT operations/DBAs/sysadmins) tasked with day-to-day safeguarding, maintenance, backup, and technical control implementation per Data Owner requirements and security standards.",
+    "whyWrong": [
+      "Data Owners define classification and protection requirements but do not execute low-level server patching or backup jobs.",
+      "The Audit Committee oversees enterprise risk governance rather than operating technical infrastructure.",
+      "External auditors evaluate control effectiveness independently and never operate production IT systems."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q49",
+    "domain": 1,
+    "topic": "Risk Owner Acceptance",
+    "q": "A high-severity vulnerability is discovered in a legacy billing platform two days before quarter-end financial close, and patching immediately risks halting revenue invoicing. Who holds the proper authority to formally accept the temporary residual risk?",
+    "options": [
+      "The vulnerability management analyst who ran the scan",
+      "The external penetration tester who validated the exploit",
+      "The software vendor's technical account manager",
+      "The designated Risk Owner (senior business executive accountable for the billing process), within approved risk appetite and with compensating controls"
+    ],
+    "answer": 3,
+    "whyRight": "Only a designated Risk Owner—a senior business leader with authority over the affected business process and budget—can formally accept residual risk on behalf of the enterprise, typically for a time-bound period with compensating controls.",
+    "whyWrong": [
+      "Security analysts identify and assess vulnerabilities; they lack business authority to accept enterprise financial risk.",
+      "External testers report technical exposures and hold no internal risk-acceptance authority.",
+      "Vendors cannot accept operational or regulatory risk on behalf of the client organization."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q50",
+    "domain": 1,
+    "topic": "Ultimate Accountability",
+    "q": "A major data breach occurs due to an unpatched internet-facing web server managed by a decentralized business unit. From a corporate governance perspective, who bears ULTIMATE accountability for information security across the enterprise?",
+    "options": [
+      "The junior systems administrator who missed the patch cycle",
+      "Senior executive management and the Board of Directors",
+      "The third-party vulnerability scanning tool vendor",
+      "The Information Security Manager alone"
+    ],
+    "answer": 1,
+    "whyRight": "While execution and program management are delegated across operational teams and the InfoSec Manager, ultimate accountability for enterprise information security governance and risk always resides with senior management and the Board of Directors.",
+    "whyWrong": [
+      "Operational staff are responsible for assigned tasks, but ultimate enterprise accountability sits at the executive and Board level.",
+      "Tool vendors provide software capabilities and do not hold corporate governance accountability for the client's security posture.",
+      "The Information Security Manager directs and advises the program, but cannot assume the Board's and executive leadership's ultimate fiduciary accountability."
+    ],
+    "source": "seed"
+  }
+]

@@ -1,0 +1,802 @@
+[
+  {
+    "id": "d1q51",
+    "domain": 1,
+    "topic": "Policy Hierarchy Structure",
+    "q": "A multinational bank's board-approved Information Security Policy specifies exact TLS cipher suites, OS patch versions, and firewall port rules, forcing quarterly board revisions whenever technology changes. Which action should the Information Security Manager recommend FIRST?",
+    "options": [
+      "Delegate board policy approval authority to the network engineering team to speed up updates",
+      "Abstract high-level strategic intent in the policy and relocate technical specifications to mandatory standards and baselines",
+      "Convert the Information Security Policy into a non-binding guideline so IT teams can adapt configurations freely",
+      "Automate quarterly board agenda submissions so technical updates are approved through a standing consent vote"
+    ],
+    "answer": 1,
+    "whyRight": "Policies should remain high-level, technology-agnostic statements of management intent that change infrequently, while technical requirements belong in mandatory standards and baselines that can be updated rapidly under operational governance.",
+    "whyWrong": [
+      "Delegating board authority to engineering removes executive governance oversight and violates separation between strategic direction and technical execution.",
+      "Downgrading a mandatory policy to a non-binding guideline removes enforceability and weakens regulatory compliance posture.",
+      "Automating frequent board votes treats the symptom rather than fixing the flawed policy hierarchy and wastes board attention on operational minutiae."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q52",
+    "domain": 1,
+    "topic": "Policy Review Triggers",
+    "q": "An organization conducts formal annual reviews of its information security policy suite. Which event MOST strongly warrants an unscheduled, out-of-cycle policy review?",
+    "options": [
+      "Routine replacement of an endpoint detection vendor with an equivalent platform",
+      "A 12 percent increase in blocked phishing attempts reported by the SOC",
+      "Turnover of two mid-level security analysts within the vulnerability management team",
+      "Expansion into a new geographic market subject to strict cross-border data localization laws"
+    ],
+    "answer": 3,
+    "whyRight": "Material changes to the business model, regulatory environment, or legal obligations directly impact governance commitments and risk appetite, requiring immediate out-of-cycle policy review.",
+    "whyWrong": [
+      "Swapping equivalent security tools may require updating operational procedures or baselines, not high-level corporate policy.",
+      "Fluctuations in blocked phishing volume reflect operational threat activity handled by monitoring controls rather than a policy deficiency.",
+      "Routine staff turnover impacts operational capacity and access provisioning procedures rather than executive policy mandates."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q53",
+    "domain": 1,
+    "topic": "Policy Stakeholder Buy-In",
+    "q": "When drafting a new enterprise Data Classification Policy, what is the PRIMARY reason the Information Security Manager should engage business unit leaders before submitting the policy for executive approval?",
+    "options": [
+      "To validate operational feasibility and foster business ownership of classification responsibilities",
+      "To transfer legal accountability for data breaches away from the security department",
+      "To finalize automated DLP regex rules before publishing the policy document",
+      "To satisfy external auditors who require unanimous departmental voting records"
+    ],
+    "answer": 0,
+    "whyRight": "Engaging business leaders early ensures the policy aligns with real workflows, avoids unworkable mandates that spur workarounds, and builds genuine accountability among data owners.",
+    "whyWrong": [
+      "Security governance never aims to dodge accountability; legal accountability rests with the enterprise and executive leadership regardless of drafting input.",
+      "Technical DLP rule authoring is a downstream implementation task that follows, rather than precedes, policy alignment.",
+      "Auditors expect evidence of formal governance review and executive approval, not unanimous departmental votes."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q54",
+    "domain": 1,
+    "topic": "Policy Sunsetting Governance",
+    "q": "After decommissioning its on-premises mainframe and migrating all workloads to cloud platforms, a company wants to retire its legacy Mainframe Security Policy. Which approach BEST reflects sound policy lifecycle governance?",
+    "options": [
+      "Delete all copies of the policy from the document repository immediately so staff are not confused",
+      "Leave the policy active indefinitely in case a future audit requests legacy mainframe controls",
+      "Formally approve retirement, communicate superseding cloud governance, and archive the policy per legal retention schedules",
+      "Reassign the retired policy as a voluntary guideline until the next three-year review cycle"
+    ],
+    "answer": 2,
+    "whyRight": "Proper sunsetting requires formal governance approval to eliminate conflicting directives, clear communication of replacement policies, and controlled archival to support historical audits or litigation lookbacks.",
+    "whyWrong": [
+      "Permanently deleting historical policies destroys audit evidence needed to demonstrate what controls governed data during prior periods.",
+      "Leaving obsolete policies active creates audit findings for non-compliance with controls that no longer apply and causes staff confusion.",
+      "Converting a retired policy for nonexistent infrastructure into a guideline adds clutter without providing relevant guidance."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q55",
+    "domain": 1,
+    "topic": "Exception Approval Authority",
+    "q": "A manufacturing division requests a six-month exception to the enterprise encryption standard for a legacy shop-floor server that cannot support TLS 1.3. Who MUST provide formal sign-off to accept the residual risk of this exception?",
+    "options": [
+      "The system administrator responsible for maintaining the legacy server",
+      "The internal audit director verifying policy compliance",
+      "The designated business risk owner with authority commensurate with the residual risk level",
+      "The Information Security Manager who authored the encryption standard"
+    ],
+    "answer": 2,
+    "whyRight": "Risk acceptance is a business decision; only an accountable business/risk owner with delegated authority matching the severity of the residual risk can formally approve a policy exception.",
+    "whyWrong": [
+      "System administrators are custodians executing technical operations and lack business authority to accept enterprise risk.",
+      "Internal audit must remain independent and cannot approve operational risk exceptions without compromising assurance objectivity.",
+      "The Information Security Manager advises on risk and validates compensating controls, but does not own business risk and should not unilaterally accept it."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q56",
+    "domain": 1,
+    "topic": "Compensating Control Exceptions",
+    "q": "Before recommending approval of a temporary policy exception for a revenue-critical application that lacks multifactor authentication, what should the Information Security Manager require FIRST?",
+    "options": [
+      "A documented risk assessment, compensating controls reducing residual risk to acceptable levels, and a fixed expiration date",
+      "Immediate deployment of a web application firewall regardless of whether it mitigates credential theft",
+      "A written pledge from the application vendor to add multifactor authentication in a future release",
+      "Permanent exclusion of the application from quarterly vulnerability scanning to avoid repeat findings"
+    ],
+    "answer": 0,
+    "whyRight": "Effective exception governance requires quantifying the exposure, applying targeted compensating controls (such as network segmentation or enhanced monitoring) to bring residual risk within tolerance, and bounding the exception with a clear expiration and remediation plan.",
+    "whyWrong": [
+      "Installing an arbitrary technical tool without assessing whether it actually mitigates the specific authentication risk is a classic tool-trap response.",
+      "A vendor roadmap promise does not mitigate current exposure or establish interim controls or formal risk ownership.",
+      "Excluding an excepted asset from monitoring blinds management to active threats and compounds residual risk."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q57",
+    "domain": 1,
+    "topic": "Perpetual Exception Creep",
+    "q": "Reviewing the policy exception register, a newly hired CISM notices that 35 percent of active exceptions have been renewed four or more consecutive times over two years without remediation progress. What is the BEST governance response?",
+    "options": [
+      "Revoke all expired exceptions immediately and disconnect the non-compliant systems from the network",
+      "Extend the standard exception renewal window from six months to two years to reduce administrative burden",
+      "Require technical teams to write longer justification memos for each subsequent renewal request",
+      "Escalate the systemic remediation backlog to the executive risk committee to fund fixes or reassess unrealistic policies"
+    ],
+    "answer": 3,
+    "whyRight": "Chronic renewals indicate either an underfunded remediation backlog or policies misaligned with business reality; escalating to executive governance enables strategic decisions on capital investment, architectural modernization, or policy calibration.",
+    "whyWrong": [
+      "Unilaterally disconnecting business systems without executive risk evaluation can cause severe operational disruption exceeding the security risk itself.",
+      "Lengthening renewal intervals masks governance decay and institutionalizes unmitigated risk rather than resolving root causes.",
+      "Adding paperwork without executive accountability or funding decisions creates bureaucratic friction without reducing exposure."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q58",
+    "domain": 1,
+    "topic": "Exception Lifecycle Tracking",
+    "q": "An approved policy exception is 30 days from expiration, and the business unit reports that its replacement platform is delayed by another quarter. Which action aligns BEST with mature exception governance?",
+    "options": [
+      "Allow the exception to roll over automatically because the original business justification has not changed",
+      "Reassess residual risk under current threat conditions, verify compensating controls remain effective, and require formal executive re-approval",
+      "Close the exception ticket in the GRC system and log an informal reminder for the next quarter",
+      "Replace the policy exception with a permanent baseline waiver approved solely by the IT project manager"
+    ],
+    "answer": 1,
+    "whyRight": "Threat landscapes, asset values, and compensating control effectiveness evolve over time; extending an exception requires a fresh risk review, verification of compensating controls, and renewed formal sign-off at the appropriate authority level.",
+    "whyWrong": [
+      "Automatic rollovers defeat time-bound governance and allow unmanaged risk to persist unnoticed as threats change.",
+      "Informal tracking breaks auditability and leaves the organization operating outside policy without documented risk acceptance.",
+      "Permanent waivers granted by an IT project manager bypass risk-owner accountability and remove incentive to remediate."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q59",
+    "domain": 1,
+    "topic": "KGI vs KPI vs KRI",
+    "q": "An executive steering committee asks for a Key Goal Indicator (KGI) to verify whether the enterprise identity governance program is achieving its intended strategic objective. Which metric BEST qualifies as a KGI?",
+    "options": [
+      "Zero unauthorized access incidents involving terminated employee accounts during the fiscal year",
+      "Average time taken by the IT service desk to close an access revocation ticket",
+      "Percentage of business applications lacking automated HR-to-IAM deprovisioning connectors",
+      "Number of user access review reminders sent to department managers per quarter"
+    ],
+    "answer": 0,
+    "whyRight": "A KGI is a lagging outcome metric that measures whether a governance goal was actually achieved—in this case, preventing unauthorized access by former personnel.",
+    "whyWrong": [
+      "Average ticket closure time measures operational process efficiency, making it a Key Performance Indicator (KPI) rather than a KGI.",
+      "Lack of automated connectors indicates exposure to future deprovisioning errors, making it a leading Key Risk Indicator (KRI).",
+      "Count of reminder emails sent is an activity volume measure that shows neither process effectiveness nor strategic outcome."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q60",
+    "domain": 1,
+    "topic": "Board Metric Relevance",
+    "q": "During a quarterly board briefing, the CISO presents slides highlighting '14.8 million firewall blocks' and '92,000 phishing emails quarantined.' Board members question what this means for the business. How should the security manager redesign future reporting?",
+    "options": [
+      "Add granular SIEM alert breakdowns and intrusion detection signature counts to provide technical depth",
+      "Present raw vulnerability scan totals per subnet alongside CVSS base score distributions",
+      "Align reporting to business-risk outcomes, risk-appetite status, and control effectiveness against critical business processes",
+      "Replace quantitative data entirely with qualitative traffic-light colors to keep slides concise"
+    ],
+    "answer": 2,
+    "whyRight": "Boards need decision-oriented, outcome-based governance metrics that tie security posture directly to enterprise risk appetite, critical business capabilities, and strategic objectives rather than raw operational noise.",
+    "whyWrong": [
+      "Adding more low-level SIEM and IDS volumes compounds the vanity-metric problem and fails to answer how business risk is changing.",
+      "Raw subnet vulnerability counts without business criticality or exploitability context overwhelm directors without informing governance decisions.",
+      "Removing quantitative evidence leaves traffic-light ratings subjective and unsubstantiated, undermining board confidence and accountability."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q61",
+    "domain": 1,
+    "topic": "KRI Threshold Governance",
+    "q": "What is the PRIMARY governance value of defining escalating tolerance thresholds on Key Risk Indicators (KRIs) tracked by senior management?",
+    "options": [
+      "To calculate exact annualized loss expectancy for cyber insurance underwriting",
+      "To provide early warning signals that trigger proactive risk mitigation before enterprise risk appetite is breached",
+      "To benchmark SOC analyst productivity during individual annual performance appraisals",
+      "To replace periodic internal audits with automated compliance attestations"
+    ],
+    "answer": 1,
+    "whyRight": "KRIs serve as leading indicators; pre-defined warning and action thresholds enable management to intervene proactively as risk trends upward, before an incident or appetite breach occurs.",
+    "whyWrong": [
+      "KRIs monitor shifting risk exposure over time rather than calculating actuarial ALE figures for insurance policies.",
+      "Using risk indicators to grade individual SOC analyst productivity conflates enterprise risk monitoring with HR performance KPIs.",
+      "KRIs complement independent assurance by providing continuous risk visibility, but they cannot replace formal audit verification."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q62",
+    "domain": 1,
+    "topic": "Preventing Metric Gaming",
+    "q": "After leadership ties IT managers' annual bonuses strictly to 'closing 98% of critical vulnerabilities within 15 days,' the security manager discovers teams are reclassifying critical flaws as medium severity and excluding staging servers from scans. What governance flaw caused this behavior?",
+    "options": [
+      "Failure to deploy an automated patch orchestration tool across staging environments",
+      "Lack of real-time vulnerability dashboards visible to external auditors",
+      "Setting an overly aggressive 15-day SLA instead of a 30-day industry benchmark",
+      "Incentivizing a single narrow operational KPI without independent verification or balanced risk-outcome oversight"
+    ],
+    "answer": 3,
+    "whyRight": "When compensation hinges on an unverified, single-dimensional KPI, perverse incentives emerge (Goodhart's Law); governance metrics must be balanced, independently validated, and tied to verifiable risk reduction.",
+    "whyWrong": [
+      "Automated patching may speed remediation, but it does not address the governance incentive structure driving deliberate scope manipulation.",
+      "External auditor visibility occurs periodically and does not correct flawed internal performance incentives.",
+      "Changing the SLA from 15 to 30 days still leaves the same perverse incentive to manipulate classifications whenever deadlines approach."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q63",
+    "domain": 1,
+    "topic": "Tone From The Top",
+    "q": "A Chief Revenue Officer repeatedly refuses to enroll in mandatory phishing simulations and demands an exemption from laptop full-disk encryption, citing executive convenience. What is the GREATEST governance risk of granting this request?",
+    "options": [
+      "The security team will incur extra helpdesk tickets configuring a custom laptop image",
+      "Endpoint management dashboards will show 99.9 percent instead of 100 percent compliance",
+      "The company may violate software licensing terms with its encryption vendor",
+      "Visible executive non-compliance erodes tone from the top and legitimizes policy bypasses across the workforce"
+    ],
+    "answer": 3,
+    "whyRight": "Security culture depends heavily on visible executive commitment ('tone from the top'); when senior leaders exempt themselves for convenience, employees perceive security policies as optional theater, undermining governance enterprise-wide.",
+    "whyWrong": [
+      "Helpdesk effort is a minor operational inconvenience compared to the systemic cultural damage of executive non-compliance.",
+      "A fractional drop in a dashboard percentage is cosmetic and misses the profound organizational and behavioral impact.",
+      "Exempting a device from encryption does not typically breach vendor license terms, though it elevates data exposure risk."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q64",
+    "domain": 1,
+    "topic": "Psychological Safety Culture",
+    "q": "Post-incident reviews reveal that three employees clicked malicious links in recent months but hid the mistakes for days out of fear of disciplinary termination under a strict 'zero-tolerance' HR policy. Which governance adjustment will MOST effectively reduce future dwell time?",
+    "options": [
+      "Increase disciplinary penalties to deter employees from clicking suspicious links",
+      "Shift toward a non-punitive, psychologically safe reporting culture that rewards prompt self-reporting of suspected errors",
+      "Deploy stricter email quarantine rules so employees no longer need to recognize phishing",
+      "Publish names of employees who fail phishing tests on the company intranet to foster peer accountability"
+    ],
+    "answer": 1,
+    "whyRight": "Human error is inevitable; fostering psychological safety and a just culture encourages immediate reporting of accidental clicks, dramatically compressing detection and containment timelines while reserving discipline for malicious or reckless conduct.",
+    "whyWrong": [
+      "Harsher punishment drives mistakes further underground, lengthening attacker dwell time and increasing breach severity.",
+      "Email filtering is a valuable technical control, but no filter catches 100% of social engineering; relying solely on technology ignores human-layer detection.",
+      "Public shaming destroys trust, creates resentment toward security, and further suppresses voluntary incident reporting."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q65",
+    "domain": 1,
+    "topic": "Organizational Change Management",
+    "q": "Following an abrupt rollout of strict Data Loss Prevention (DLP) blocking rules, sales and R&D teams begin using personal cloud drives to share work files with partners. Which managerial action BEST addresses the root cause?",
+    "options": [
+      "Block all personal cloud domains at the proxy and issue formal warning letters to offending staff",
+      "Disable DLP blocking globally until the next annual budget cycle",
+      "Apply organizational change management by engaging business workflows, communicating rationale, and provisioning secure, friction-aware collaboration channels",
+      "Conduct a mandatory two-hour policy compliance webinar for all sales and R&D staff"
+    ],
+    "answer": 2,
+    "whyRight": "Shadow workarounds arise when security controls break legitimate business workflows without change management; effective governance pairs clear communication of purpose with usable, approved alternatives designed alongside users.",
+    "whyWrong": [
+      "Purely blocking and punishing drives users toward even less visible workarounds (such as personal mobile messaging) without solving their legitimate business need.",
+      "Disabling DLP entirely leaves sensitive data exposed rather than balancing control effectiveness with operational usability.",
+      "A mandatory lecture fails to fix broken collaboration workflows that motivated employees to bypass DLP in the first place."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q66",
+    "domain": 1,
+    "topic": "Measuring Security Culture",
+    "q": "An organization achieves 100 percent completion on its annual security awareness e-learning module, yet security incidents caused by misconfigurations and unvetted SaaS adoption keep rising. Which indicator BEST measures genuine improvement in security culture?",
+    "options": [
+      "Increased rate of business teams proactively consulting security early in project design and voluntarily reporting near-misses",
+      "Faster average completion time on the annual compliance training quiz",
+      "Higher attendance at executive town hall meetings where security is mentioned",
+      "Reduction in the total number of security policies published on the intranet"
+    ],
+    "answer": 0,
+    "whyRight": "True security culture is evidenced by observable behaviors—such as proactive engagement during project inception and voluntary near-miss reporting—rather than passive compliance completion metrics.",
+    "whyWrong": [
+      "Faster quiz completion often signals employees clicking rapidly through modules to check a box rather than internalizing secure behaviors.",
+      "General town hall attendance measures broad event participation, not whether employees apply security principles in daily decisions.",
+      "Policy document count reflects documentation structure, not behavioral adoption or cultural maturity."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q67",
+    "domain": 1,
+    "topic": "Resisting Executive Pressure",
+    "q": "Two days before a board audit committee meeting, the CIO instructs the Information Security Manager to remove a critical access-control deficiency from the governance report so an upcoming product launch is not delayed. Under the ISACA Code of Professional Ethics, what should the manager do FIRST?",
+    "options": [
+      "Remove the finding temporarily and add it back into next quarter's report once the product launches",
+      "Refuse to alter the factual finding, explain the ethical and governance obligation to present accurate risk data, and escalate to the audit committee if pressure persists",
+      "Resign immediately and report the CIO directly to external industry regulators",
+      "Downgrade the finding from critical to informational so both the CIO and compliance rules appear satisfied"
+    ],
+    "answer": 1,
+    "whyRight": "The ISACA Code of Professional Ethics requires practitioners to perform duties with objectivity, due diligence, and truthfulness, informing appropriate parties of material facts; refusing to suppress findings and using established independent escalation channels protects governance integrity.",
+    "whyWrong": [
+      "Concealing a material deficiency misleads the board and violates ethical duties of honesty and full disclosure.",
+      "Jumping straight to resignation and external regulatory disclosure without first addressing the issue internally and via the audit committee bypasses proper corporate governance channels.",
+      "Artificially downgrading severity still misrepresents material risk to decision-makers and compromises professional integrity."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q68",
+    "domain": 1,
+    "topic": "Assurance Independence",
+    "q": "To save consulting fees prior to a regulatory examination, executive management asks the Information Security Manager to perform the formal independent audit of a Zero Trust architecture that the manager personally designed and deployed. How should the manager respond?",
+    "options": [
+      "Decline to perform the formal audit due to an objectivity conflict and recommend an independent internal auditor or qualified third-party assessor",
+      "Perform the audit while documenting a disclaimer in the executive summary noting the manager's prior involvement",
+      "Delegate the audit sign-off to a junior engineer reporting directly to the Information Security Manager",
+      "Conduct the audit using an automated compliance scanner so human bias is eliminated"
+    ],
+    "answer": 0,
+    "whyRight": "Reviewing one's own operational design creates an irreconcilable conflict of interest (self-review threat) that invalidates assurance independence; governance requires an independent internal or external assessor.",
+    "whyWrong": [
+      "A disclaimer discloses a conflict of interest but does not remediate the lack of independence required for a formal regulatory audit.",
+      "A direct subordinate lacks organizational independence because their performance evaluation depends on the manager whose design is being audited.",
+      "Automated scanners cannot assess governance design, policy alignment, or architectural trade-offs and do not cure an organizational conflict of interest."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q69",
+    "domain": 1,
+    "topic": "Whistleblowing Governance",
+    "q": "A company wants to strengthen its ethics and whistleblowing framework so employees can safely report suspected cover-ups of data breaches or compliance violations. Which design feature is MOST critical for governance effectiveness?",
+    "options": [
+      "Requiring employees to submit complaints in writing to their direct line manager first",
+      "Routing all ethics reports exclusively to the Chief Information Officer for initial technical triage",
+      "Restricting whistleblowing submissions to verified breaches exceeding a $100,000 financial threshold",
+      "Providing an independent, anonymous, non-retaliatory reporting channel with escalation authority to the Audit Committee or Board"
+    ],
+    "answer": 3,
+    "whyRight": "An effective whistleblowing mechanism must bypass potentially implicated management chains through independent intake, protect anonymity, strictly prohibit retaliation, and report to independent board oversight such as the Audit Committee.",
+    "whyWrong": [
+      "Forcing reports through direct line managers fails whenever management itself is implicated in the cover-up and chills reporting.",
+      "Routing exclusively to the CIO creates a severe conflict of interest if IT or executive leadership is responsible for the concealed violation.",
+      "Setting high financial thresholds discourages early reporting of serious ethical or regulatory violations whose full impact is not yet quantified."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q70",
+    "domain": 1,
+    "topic": "Ethical Compliance Integrity",
+    "q": "While reviewing a third-party customer questionnaire, a CISM discovers that a sales vice president deliberately attested that customer databases are encrypted at rest and annually penetration-tested, even though neither control is implemented. What is the MOST appropriate action?",
+    "options": [
+      "Quietly schedule a penetration test next month so the attestation eventually becomes true without alarming the customer",
+      "Send an email to the customer directly retracting the sales vice president's statement without consulting internal leadership",
+      "Document the discrepancy, immediately escalate to legal counsel and executive governance to correct the misrepresentation, and initiate remediation",
+      "Note the issue in the internal risk register for review during the next annual compliance audit"
+    ],
+    "answer": 2,
+    "whyRight": "Knowingly allowing fraudulent security attestations exposes the enterprise to legal liability, regulatory sanctions, and breach of contract while violating the ISACA Code of Professional Ethics; prompt escalation to legal and executive governance ensures lawful correction and remediation.",
+    "whyWrong": [
+      "Quietly trying to catch up later leaves an active material misrepresentation unaddressed and makes the manager complicit in deception.",
+      "Unilaterally contacting external customers without legal and executive coordination can create unauthorized admissions and breach corporate communication protocols.",
+      "Waiting for an annual audit allows ongoing contractual fraud and unmitigated customer risk to persist for months."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q71",
+    "domain": 1,
+    "topic": "Pre-Close M&A Diligence",
+    "q": "A healthcare enterprise plans to acquire a fast-growing digital diagnostics startup. What is the PRIMARY objective of involving the Information Security Manager during pre-close M&A due diligence?",
+    "options": [
+      "To migrate the target company's identity directory into the parent enterprise Active Directory before signing",
+      "To deploy the acquiring company's EDR agent onto all startup endpoints during negotiations",
+      "To identify material security liabilities, regulatory gaps, and integration costs to inform deal valuation, contract terms, or go/no-go decisions",
+      "To rewrite the target company's operational runbooks to match parent ITIL formatting"
+    ],
+    "answer": 2,
+    "whyRight": "Pre-close due diligence uncovers hidden breaches, non-compliance liabilities, architectural debt, and remediation expenses so executives can adjust valuation, negotiate escrow/indemnities, or walk away before assuming legal ownership.",
+    "whyWrong": [
+      "Connecting or migrating directories before legal close violates gun-jumping restrictions and exposes the acquirer to unassessed risks.",
+      "Installing security tools on a separate legal entity's assets prior to closing is premature and operationally/legally inappropriate.",
+      "Formatting operational runbooks is a minor post-close integration activity with negligible impact on deal risk."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q72",
+    "domain": 1,
+    "topic": "Post-Merger Integration Order",
+    "q": "One week after closing an acquisition, business executives press IT to immediately establish a full site-to-site VPN connecting the newly acquired company's corporate network to the parent enterprise backbone. What should the Information Security Manager recommend FIRST?",
+    "options": [
+      "Perform a baseline security risk assessment and establish segmented interim controls before granting network trust",
+      "Approve the unrestricted VPN connection immediately to realize Day-1 business synergies",
+      "Require the acquired subsidiary to achieve full ISO 27001 certification before allowing any email exchange",
+      "Decommission the acquired company's firewalls and route all its internet traffic through parent proxies"
+    ],
+    "answer": 0,
+    "whyRight": "Unassessed acquired networks frequently harbor latent compromises or weak controls; assessing baseline posture and enforcing segmented interim connectivity protects the parent enterprise while safely enabling priority business workflows.",
+    "whyWrong": [
+      "Granting immediate flat network trust risks lateral movement of undetected malware or attackers directly into core parent assets.",
+      "Demanding full ISO 27001 certification before basic collaboration creates unreasonable business paralysis when risk-based interim segmentation is available.",
+      "Ripping out existing firewalls prior to understanding the subsidiary's architecture and threat posture creates visibility blind spots and outage risk."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q73",
+    "domain": 1,
+    "topic": "Divestiture Carve-Out Governance",
+    "q": "A conglomerate is divesting a regional retail subsidiary that shares an ERP instance and identity provider with the parent company under a 12-month Transition Service Agreement (TSA). Which governance control is MOST critical prior to legal separation?",
+    "options": [
+      "Granting the buyer's IT team permanent global administrator access to the shared ERP to speed transition",
+      "Archiving all subsidiary security logs permanently without sharing incident visibility with the divested unit",
+      "Terminating the parent company's cyber insurance coverage for the subsidiary on the announcement date",
+      "Defining explicit data segregation boundaries, TSA security/incident obligations, access revocation milestones, and exit verification criteria"
+    ],
+    "answer": 3,
+    "whyRight": "Commingled infrastructure during a divestiture creates acute confidentiality and compliance risks; formal TSA governance must codify logical separation, shared security responsibilities, breach notification SLAs, and verifiable cutover/access revocation.",
+    "whyWrong": [
+      "Giving an external buyer global admin rights over a commingled ERP exposes the parent company's retained proprietary and regulated data.",
+      "Withholding incident visibility during a TSA violates shared operational security duties and impairs regulatory breach notification timelines.",
+      "Canceling coverage at announcement—before legal close—leaves the parent exposed to financial loss while it still owns the subsidiary."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q74",
+    "domain": 1,
+    "topic": "Harmonizing Governance Post-M&A",
+    "q": "A heavily regulated financial institution acquires an agile fintech firm whose culture values rapid daily releases and minimal formal documentation. How should the Information Security Manager govern policy integration?",
+    "options": [
+      "Allow the fintech to operate indefinitely under its own informal practices so innovation is never slowed",
+      "Develop a risk-prioritized harmonization roadmap that enforces non-negotiable regulatory baselines immediately while adapting governance workflows to preserve agility",
+      "Impose the parent bank's legacy waterfall change-advisory board on all fintech code deployments on Day 1",
+      "Outsource the fintech's security governance to an external law firm until cultural differences disappear"
+    ],
+    "answer": 1,
+    "whyRight": "Post-merger governance must satisfy regulatory mandates and enterprise risk appetite immediately for high-risk exposures while using phased, fit-for-purpose controls (like automated DevSecOps guardrails) that protect the commercial value of the acquisition.",
+    "whyWrong": [
+      "Exempting a subsidiary indefinitely creates regulatory non-compliance and weakens parent-level enterprise risk governance.",
+      "Forcing rigid legacy bureaucracy overnight destroys the acquired firm's competitive agility and triggers talent attrition and control bypasses.",
+      "Outsourcing governance does not resolve strategic cultural integration and abdicates internal management accountability."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q75",
+    "domain": 1,
+    "topic": "Shadow AI Governance",
+    "q": "Network monitoring reveals that software developers and financial analysts are pasting proprietary source code and customer records into unapproved public generative AI web tools. What is the BEST strategic governance response?",
+    "options": [
+      "Establish an AI Acceptable Use Policy, pair risk-based data controls with employee education, and sponsor an approved enterprise-safe AI platform",
+      "Permanently ban all artificial intelligence use across the enterprise and discipline any employee accessing AI domains",
+      "Deploy SSL decryption exclusively on developer subnets while leaving executive and finance traffic unmonitored",
+      "Wait until international AI regulations are fully finalized before defining internal usage boundaries"
+    ],
+    "answer": 0,
+    "whyRight": "Shadow AI is driven by strong business productivity demand; effective governance combines clear acceptable-use boundaries and technical guardrails with an approved, privacy-preserving enterprise AI alternative that safely enables the business.",
+    "whyWrong": [
+      "Blanket bans without safe alternatives drive employees to use personal devices and mobile hotspots, worsening visibility and competitive disadvantage.",
+      "Exempting finance and executive users ignores major sources of confidential financial, strategic, and personal data leakage.",
+      "Delaying internal governance while sensitive IP and customer PII are actively exposed violates due care and current privacy laws."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q76",
+    "domain": 1,
+    "topic": "Third-Party AI Oversight",
+    "q": "Human resources proposes adopting a SaaS recruiting platform that uses embedded third-party generative AI models to screen job applicants. Which governance requirement is MOST critical before contract execution?",
+    "options": [
+      "Verifying the vendor's GPU cluster vendor and model parameter count",
+      "Requiring the vendor to open-source its proprietary model weights to the enterprise security team",
+      "Establishing contractual guarantees on data isolation, zero training reuse of enterprise data, bias/accuracy validation, and human oversight accountability",
+      "Confirming the SaaS web interface uses the company's corporate branding and SSO theme"
+    ],
+    "answer": 2,
+    "whyRight": "High-impact AI in hiring introduces privacy, IP leakage, regulatory (e.g., employment discrimination/AI Act), and reliability risks; governance requires contractual data protection, independent bias/performance assurance, and clear human-in-the-loop accountability.",
+    "whyWrong": [
+      "Hardware specs and parameter counts do not address legal, ethical, privacy, or algorithmic fairness risks.",
+      "Demanding proprietary model weights from commercial SaaS vendors is unrealistic and less effective than contractual assurance, auditing, and outcome testing.",
+      "UI branding is cosmetic and unrelated to model risk governance."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q77",
+    "domain": 1,
+    "topic": "Board AI Risk Oversight",
+    "q": "The Board of Directors asks the CISO for a semi-annual briefing on the company's enterprise AI adoption program. Which information is MOST valuable for fulfilling the board's governance mandate?",
+    "options": [
+      "Prompt-engineering templates and fine-tuning hyperparameters used by internal data scientists",
+      "Enterprise AI inventory categorized by risk tier, alignment with corporate risk appetite, regulatory exposure, and accountability controls",
+      "A comparison of token inference latency across major cloud foundation model providers",
+      "Individual developer API key rotation logs from the engineering sandbox environment"
+    ],
+    "answer": 1,
+    "whyRight": "Boards exercise strategic oversight by understanding where high-risk AI is deployed across the enterprise, whether residual risks stay within corporate appetite, how regulatory obligations are met, and who holds executive accountability.",
+    "whyWrong": [
+      "Hyperparameters and prompt templates are low-level engineering artifacts inappropriate for board-level governance.",
+      "Inference latency is an operational performance detail for architecture teams rather than a board governance concern.",
+      "Sandbox API key logs represent tactical operational hygiene rather than strategic oversight information."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q78",
+    "domain": 1,
+    "topic": "AI Lifecycle Accountability",
+    "q": "A retail bank deploys an internally developed machine learning model to automate credit-line adjustments, and six months later customer complaints indicate skewed approvals across demographics. Which foundational governance control was MOST likely missing?",
+    "options": [
+      "Web application firewall rules blocking automated SQL injection against the model portal",
+      "Annual disaster recovery failover testing of the model's Kubernetes cluster",
+      "Quarterly penetration testing of the data science team's source code repository",
+      "Formal model ownership with ongoing post-deployment monitoring for data drift, bias, and defined intervention thresholds"
+    ],
+    "answer": 3,
+    "whyRight": "AI models degrade and shift behavior as real-world inputs evolve; effective model risk governance assigns accountable owners and mandates continuous post-deployment monitoring for drift, fairness, and accuracy with clear rollback triggers.",
+    "whyWrong": [
+      "WAF rules defend against web-layer injection attacks but do not detect statistical drift or demographic bias in model decisions.",
+      "DR failover ensures infrastructure availability, not algorithmic fairness or output integrity.",
+      "Repository penetration testing secures code storage but cannot identify biased predictions emerging from shifting production data."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q79",
+    "domain": 1,
+    "topic": "Outsourcing Accountability Rule",
+    "q": "A logistics company outsources its entire customer portal and security operations center to a reputable managed service provider (MSP). Following a ransomware breach at the MSP that exposes customer personal data, who retains ultimate accountability to regulators and customers?",
+    "options": [
+      "The managed service provider exclusively, because it operated the servers and SOC",
+      "The cloud infrastructure host beneath the MSP's platform",
+      "The logistics company's cyber insurance carrier covering third-party incidents",
+      "The logistics company's executive management and board of directors"
+    ],
+    "answer": 3,
+    "whyRight": "A foundational CISM governance principle is that operational execution can be outsourced, but legal, regulatory, and fiduciary accountability can NEVER be transferred away from the contracting organization's leadership.",
+    "whyWrong": [
+      "While the MSP may face contractual liability or indemnities, regulators hold the data controller (the logistics company) accountable for protecting its customers' data.",
+      "The underlying IaaS host is responsible only for its layer of infrastructure security, not the logistics company's customer governance obligations.",
+      "Insurance transfers a portion of financial loss, not legal or governance accountability."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q80",
+    "domain": 1,
+    "topic": "Cloud Shared Responsibility",
+    "q": "During a rapid migration of core databases to an Infrastructure-as-a-Service (IaaS) cloud provider, project managers assume the cloud vendor handles OS patching, database encryption keys, and IAM least-privilege policies. What should the Information Security Manager establish FIRST?",
+    "options": [
+      "A mandate to cancel cloud migration and keep all databases on premises",
+      "A formal cloud governance responsibility matrix (RACI) mapped explicitly to the provider's shared responsibility model before production cutover",
+      "An automated script to copy on-premises firewall rules directly into cloud security groups",
+      "A request asking the cloud provider to assume full operational ownership of customer IAM roles"
+    ],
+    "answer": 1,
+    "whyRight": "Misunderstanding cloud shared responsibility is a primary driver of cloud breaches; clarifying exact provider-versus-customer duties in a governance RACI before go-live prevents unowned control gaps in OS patching, IAM, and data protection.",
+    "whyWrong": [
+      "Halting a strategic business initiative unnecessarily fails to act as a business enabler when clear governance solves the control gap.",
+      "Blindly replicating legacy firewall rules ignores cloud-native IAM, key management, and patching responsibilities.",
+      "Public IaaS providers will not assume ownership of customer IAM governance or guest OS configuration."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q81",
+    "domain": 1,
+    "topic": "Joint-Venture Governance",
+    "q": "Two aerospace manufacturers with differing national regulatory frameworks form a 50/50 joint venture (JV) to co-develop avionics software using shared intellectual property. Which governance artifact is MOST essential at JV inception?",
+    "options": [
+      "A formal joint security governance charter defining decision rights, unified baseline controls, IP/data ownership, incident notification, and exit separation rules",
+      "A unified SIEM deployment ingesting logs from both parent companies' corporate networks",
+      "An informal agreement allowing each parent's engineers to follow their home company's security policies",
+      "A single shared administrator account managed alternately by each partner every six months"
+    ],
+    "answer": 0,
+    "whyRight": "Joint ventures face dual-parent authority conflicts and sensitive IP commingling; an upfront governance charter establishes binding decision rights, harmonized regulatory baselines, incident coordination, and clean separation mechanics.",
+    "whyWrong": [
+      "Ingesting both parent companies' unrelated corporate logs into one SIEM violates confidentiality boundaries and puts technology ahead of governance.",
+      "Allowing contradictory home-company policies creates dangerous compliance gaps and ambiguous accountability.",
+      "Shared administrator accounts violate individual accountability and non-repudiation fundamentals."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q82",
+    "domain": 1,
+    "topic": "Fourth-Party Sub-Processor Risk",
+    "q": "A financial firm relies on a critical SaaS payroll provider that quietly subcontracts data analytics and backup hosting to two unvetted fourth-party vendors. Which contractual governance measure BEST mitigates this supply-chain exposure?",
+    "options": [
+      "Running weekly external port scans against the fourth-party vendors' public IP addresses",
+      "Requiring the payroll provider to maintain an internal risk register without disclosure requirements",
+      "Mandating contractual flow-down security obligations, prior notification/approval of critical sub-processors, and independent assurance or right-to-audit clauses",
+      "Purchasing a higher-tier cyber insurance policy specifically naming the payroll provider"
+    ],
+    "answer": 2,
+    "whyRight": "Governance over fourth-party concentration and security risk requires binding contractual flow-down clauses ensuring sub-processors meet equivalent standards, transparency/approval rights over material subcontractors, and verifiable assurance.",
+    "whyWrong": [
+      "Scanning third- or fourth-party infrastructure without authorization may be illegal and reveals nothing about internal governance or data handling.",
+      "An undisclosed internal vendor risk register provides zero visibility or assurance to the contracting organization.",
+      "Insurance addresses post-breach financial recovery rather than preventing unauthorized sub-processor exposure."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q83",
+    "domain": 1,
+    "topic": "Security Business Cases",
+    "q": "The CISO's proposal for a $2.5 million Privileged Access Management (PAM) program was rejected last year because executives saw it as an expensive IT upgrade. What will MOST strengthen the resubmitted business case?",
+    "options": [
+      "Highlighting alarming media headlines about recent ransomware attacks in unrelated industries",
+      "Quantifying how PAM reduces material business risk to within corporate appetite, supports regulatory compliance, and enables strategic cloud expansion",
+      "Including a 60-page technical comparison of password vaulting cryptographic algorithms",
+      "Reducing the budget request by removing training and operational support costs to make the price appear lower"
+    ],
+    "answer": 1,
+    "whyRight": "Executives approve investments tied to business outcomes; framing PAM around quantifiable risk reduction, regulatory obligations, and strategic enablement directly demonstrates enterprise value.",
+    "whyWrong": [
+      "Fear, uncertainty, and doubt (FUD) erodes CISO credibility and fails to show organization-specific return or risk alignment.",
+      "Deep cryptographic details overwhelm business decision-makers without justifying capital allocation.",
+      "Hiding training and support costs misrepresents true Total Cost of Ownership and sets the deployment up for operational failure."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q84",
+    "domain": 1,
+    "topic": "Total Cost of Ownership",
+    "q": "When evaluating two security orchestration platforms delivering equivalent risk reduction, Vendor A's software license costs 40 percent less than Vendor B's, but Vendor A requires two additional full-time engineers, custom API integrations, and costly annual upgrades. Which financial lens should guide the selection?",
+    "options": [
+      "Initial Year-1 capital expenditure so the project stays under the current quarter's threshold",
+      "Vendor market share growth rate over the past 12 months",
+      "Gross license discount percentage negotiated by procurement",
+      "Multi-year Total Cost of Ownership (TCO) incorporating staffing, integration, training, maintenance, and decommissioning costs"
+    ],
+    "answer": 3,
+    "whyRight": "TCO captures the full lifecycle economic impact—including hidden operational labor, integration, maintenance, and exit costs—ensuring security investments are genuinely cost-effective over time.",
+    "whyWrong": [
+      "Focusing only on Year-1 CapEx ignores recurring OpEx staffing and maintenance burdens that quickly exceed initial savings.",
+      "Vendor market share is a secondary viability factor and does not measure the true financial cost to the enterprise.",
+      "A large percentage discount off an arbitrary list price is meaningless if total lifecycle operating costs are substantially higher."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q85",
+    "domain": 1,
+    "topic": "ROSI Interpretation Limits",
+    "q": "A security manager calculates a 180 percent Return on Security Investment (ROSI) for a proposed email security control and presents it to the CFO. What is the MOST important governance caveat the manager should communicate alongside the ROSI figure?",
+    "options": [
+      "ROSI guarantees a direct 180 percent increase in quarterly corporate net revenue",
+      "ROSI replaces the need to consider legal mandates or corporate risk appetite",
+      "ROSI represents estimated cost avoidance reliant on probabilistic loss and mitigation assumptions, and should be weighed alongside qualitative risk appetite",
+      "ROSI is only valid when the annualized loss expectancy is verified by an external financial audit"
+    ],
+    "answer": 2,
+    "whyRight": "Unlike commercial ROI, ROSI measures estimated loss avoidance derived from uncertain inputs (ALE and control efficacy); transparent executives use it as a structured decision aid alongside risk appetite and strategic priorities, not as a hard revenue forecast.",
+    "whyWrong": [
+      "Security controls primarily prevent losses rather than generating direct revenue inflows; claiming guaranteed profit undermines credibility with finance.",
+      "Regulatory requirements and ethical/reputational risk tolerances may mandate controls even when pure ROSI calculations are low or uncertain.",
+      "External financial auditors do not certify probabilistic cybersecurity ALE estimates."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q86",
+    "domain": 1,
+    "topic": "Budget Prioritization & Opportunity Cost",
+    "q": "With a fixed $3 million annual security capital budget and $7 million in requested security initiatives across four divisions, how should the Information Security Manager prioritize funding allocations?",
+    "options": [
+      "Fund initiatives delivering the highest risk reduction per dollar to bring above-appetite risks within organizational risk tolerance",
+      "Divide the $3 million equally across all four divisions to maintain political harmony",
+      "Allocate the full budget to achieving zero risk on the single highest-revenue application",
+      "Prioritize initiatives sponsored by the executives with the largest departmental budgets"
+    ],
+    "answer": 0,
+    "whyRight": "Under constrained capital, sound governance accounts for opportunity cost by directing limited funds where marginal risk reduction best closes gaps exceeding corporate risk appetite.",
+    "whyWrong": [
+      "Equal division ignores differing risk profiles and underfunds critical enterprise exposures while overfunding low-risk divisions.",
+      "Zero risk is unattainable and economically irrational; chasing perfection on one system leaves critical vulnerabilities unaddressed elsewhere.",
+      "Political influence rather than risk severity misaligns security spending with enterprise risk management objectives."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q87",
+    "domain": 1,
+    "topic": "Hybrid Federated Governance",
+    "q": "A global holding company operates 14 semi-autonomous subsidiaries across banking, healthcare, and e-commerce in 20 countries. Which security governance structure BEST balances enterprise-wide risk oversight with local regulatory and operational agility?",
+    "options": [
+      "A purely centralized model where headquarters executes every firewall rule change and access request globally",
+      "A purely decentralized model where each subsidiary independently sets its own policies and risk appetite with no corporate reporting",
+      "A hybrid federated model combining centralized enterprise policies, minimum baselines, and oversight with decentralized operational execution and local adaptation",
+      "An outsourced model transferring all governance committee duties to regional managed security vendors"
+    ],
+    "answer": 2,
+    "whyRight": "A federated/hybrid governance model provides consistent enterprise standards, risk aggregation, and board visibility from the center while empowering local units to execute controls tailored to regional laws and business workflows.",
+    "whyWrong": [
+      "Pure centralization creates severe operational bottlenecks and struggles to accommodate diverse sector and regional legal requirements.",
+      "Pure decentralization prevents enterprise-wide risk visibility, duplicates spending, and creates inconsistent baselines across the group.",
+      "Governance oversight and accountability cannot be delegated to external vendors."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q88",
+    "domain": 1,
+    "topic": "BISO Strategic Role",
+    "q": "In a large federated enterprise, what is the PRIMARY governance value of establishing Business Information Security Officer (BISO) roles embedded within major lines of business?",
+    "options": [
+      "Translating enterprise security governance into business-unit context while surfacing unit-specific risks and strategic initiatives back to corporate security",
+      "Replacing business unit executives as the formal risk owners for all departmental applications",
+      "Performing hands-on Tier-1 SOC alert triage exclusively for their assigned division",
+      "Authoring independent corporate security policies that override global enterprise standards"
+    ],
+    "answer": 0,
+    "whyRight": "BISOs act as strategic liaisons in a federated model, aligning corporate security strategy with business-unit realities and ensuring leadership hears business risk context early in strategic planning.",
+    "whyWrong": [
+      "Business unit leaders retain risk ownership; BISOs advise and coordinate rather than absorbing business risk accountability.",
+      "Hands-on Tier-1 alert triage is an operational SOC duty that wastes the strategic governance role of a BISO.",
+      "BISOs align local operations with enterprise baselines rather than overriding global governance standards."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q89",
+    "domain": 1,
+    "topic": "Decentralized Model Risks",
+    "q": "An enterprise operates a fully decentralized security governance model across six regional divisions that share a unified corporate brand and executive board. What is the GREATEST strategic drawback of this model?",
+    "options": [
+      "Excessive standardization that slows local product innovation",
+      "Inability of regional IT teams to understand local business unit schedules",
+      "Over-concentration of security staffing in corporate headquarters",
+      "Inconsistent baseline protection, duplicated control investments, and lack of consolidated visibility into enterprise-wide risk"
+    ],
+    "answer": 3,
+    "whyRight": "Purely decentralized models suffer from fragmented standards ('weakest link' exposure affecting the shared corporate brand), redundant tool/staff spending, and inability to present a coherent enterprise risk picture to the board.",
+    "whyWrong": [
+      "Excessive rigidity and over-standardization are typical drawbacks of purely centralized models, not decentralized ones.",
+      "Close alignment with local business schedules is an advantage, not a drawback, of decentralized teams.",
+      "Headquarters staff concentration occurs in centralized governance structures, not fully decentralized ones."
+    ],
+    "source": "seed"
+  },
+  {
+    "id": "d1q90",
+    "domain": 1,
+    "topic": "Security Champions Governance",
+    "q": "A technology company launches a volunteer Security Champions network across 30 agile product squads, but participation collapses after six months. Which governance measure is MOST effective for sustaining the program without diluting accountability?",
+    "options": [
+      "Transferring formal security risk sign-off authority from the CISO to squad-level champions",
+      "Establishing a formal role charter with manager-approved dedicated time, continuous enablement, and clear boundaries distinguishing advisory support from formal governance approval",
+      "Mandating that every developer serve as a Security Champion on a rotating weekly basis",
+      "Replacing the enterprise security architecture team entirely with product-squad champions"
+    ],
+    "answer": 1,
+    "whyRight": "Champions programs fail when treated as unresourced side work; formalizing expectations, securing protected capacity from line managers, providing ongoing training, and keeping formal risk sign-off within governance channels ensures sustainable impact.",
+    "whyWrong": [
+      "Delegating formal risk acceptance to squad-level engineers creates conflicts of interest with delivery deadlines and dilutes enterprise governance.",
+      "Forced weekly rotation prevents champions from building domain competence, relationships, or continuity.",
+      "Eliminating central security architecture removes enterprise-wide oversight and independent design governance."
+    ],
+    "source": "seed"
+  }
+]
