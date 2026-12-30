@@ -1,10 +1,13 @@
 # CISM Master — Daily Revision Studio
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-cism--master.vercel.app-2563EB?style=flat&logo=vercel)](https://cism-master.vercel.app)
 [![CI — Validate, Lint & Build](https://github.com/logicalwong/cism-master/actions/workflows/ci.yml/badge.svg)](https://github.com/logicalwong/cism-master/actions/workflows/ci.yml)
 ![Next.js 15](https://img.shields.io/badge/Next.js-15-black?logo=next.js)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)
 ![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%2B%20RLS-3FCF8E?logo=supabase&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
+
+> **Live App:** https://cism-master.vercel.app
 
 A full-stack, AI-assisted exam preparation platform built specifically for the **ISACA CISM (Certified Information Security Manager) — Nov 3, 2026 Exam Content Outline**.
 
