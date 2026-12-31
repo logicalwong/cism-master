@@ -72,6 +72,8 @@ Return ONLY a single raw JSON object (no markdown fences, no extra prose) with t
 }
 Ensure whyWrong contains EXACTLY 3 entries corresponding in exact index order to the 3 options that are NOT answer.`;
 
+export const maxDuration = 60;
+
 export async function POST(request: Request) {
   const rate = checkRateLimit(`genq:${getClientIdentifier(request)}`, 20, 10 * 60 * 1000);
   if (!rate.allowed) {

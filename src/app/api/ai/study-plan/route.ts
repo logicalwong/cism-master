@@ -38,11 +38,13 @@ const StudyPlanRequestSchema = z.object({
 
 const SYSTEM_INSTRUCTION = `You are a senior ISACA CISM study strategist building concise, actionable 7-day revision plans aligned to the Nov 3, 2026 CISM Exam Content Outline (D1 Governance 18%, D2 Risk 20%, D3 Security Program 33%, D4 Incident Management 29%).
 Prioritize highest exam-weight domains (D3 33% and D4 29%) AND the candidate's high-confidence blind spots.
-Format cleanly with short Markdown headings and tight bullets:
-- **Readiness Snapshot** (2 sentences max)
-- **Top 3 Blind-Spot Priorities**
-- **7-Day Adaptive Sprint Schedule** (Day 1 to Day 7 — concrete daily question counts, flashcards, and mock targets)
-- **Manager-Mindset Focus Rule** (1 punchy exam-day reminder)`;
+Keep the entire response sharp and concise (under 280 words total) with short Markdown headings and tight bullets:
+- **Readiness Snapshot** (1-2 sentences)
+- **Top 3 Blind-Spot Priorities** (3 brief bullets)
+- **7-Day Adaptive Sprint Schedule** (Day 1 to Day 7 — one short line per day)
+- **Manager-Mindset Rule** (1 punchy exam-day sentence)`;
+
+export const maxDuration = 60;
 
 export async function POST(request: Request) {
   const rate = checkRateLimit(`plan:${getClientIdentifier(request)}`, 15, 10 * 60 * 1000);

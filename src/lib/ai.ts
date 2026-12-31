@@ -28,10 +28,12 @@ export interface AiCallResult {
 const DEFAULT_OPENROUTER_MODEL = process.env.OPENROUTER_MODEL?.trim() || 'openrouter/free';
 const DEFAULT_GEMINI_MODEL = process.env.GEMINI_MODEL?.trim() || 'gemini-helium';
 
-const FREE_FALLBACK_MODELS = [
-  'meta-llama/llama-3.3-70b-instruct:free',
-  'google/gemma-3-27b-it:free',
-  'mistralai/mistral-small-3.1-24b-instruct:free',
+// Verified fast, active OpenRouter free models (used when OPENROUTER_MODEL is openrouter/free or :free)
+const VERIFIED_FREE_MODELS = [
+  'nvidia/nemotron-3-ultra-550b-a55b:free',
+  'nvidia/nemotron-3.5-super-vl:free',
+  'z-ai/glm-5.3:free',
+  'google/gemma-4-26b-a4b-it:free',
   'openrouter/free',
 ];
 
@@ -100,10 +102,7 @@ async function callSingleOpenRouterModel(
   useJsonFormat: boolean
 ): Promise<{ text: string; model: string; retryableError?: string }> {
   const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
-
-  // Use a generous token ceiling so reasoning-capable models routed by openrouter/free
-  // have room to finish internal thinking AND emit the visible answer in `content`.
-  const maxTokens = Math.max(opts.maxOutputTokens ?? 1600, 2500);
+  const maxTokens = Math.max(opts.maxOutputTokens ?? 1200, 1800);
 
   const body: Record<string, unknown> = {
     model,
@@ -119,30 +118,37 @@ async function callSingleOpenRouterModel(
     body.response_format = { type: 'json_object' };
   }
 
-  const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      'Content-Type': 'application/json',
-      'HTTP-Referer': appUrl,
-      'X-Title': 'CISM Master - Daily Revision Studio',
-    },
-    body: JSON.stringify(body),
-  });
+  let res: Response;
+  try {
+    res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+      method: 'POST',
+      signal: AbortSignal.timeout(35000),
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+        'HTTP-Referer': appUrl,
+        'X-Title': 'CISM Master - Daily Revision Studio',
+      },
+      body: JSON.stringify(body),
+    });
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : 'Request timed out';
+    return { text: '', model, retryableError: `${model}: ${msg}` };
+  }
 
   const payload = (await res.json().catch(() => null)) as OpenRouterPayload | null;
 
   if (!res.ok) {
     const errMsg = payload?.error?.message || `OpenRouter HTTP ${res.status}`;
-    // Retry without response_format if the selected upstream model rejects json_object
+    // Retry without response_format if this specific upstream model rejects json_object
     if (res.status === 400 && useJsonFormat && opts.jsonMode) {
       return callSingleOpenRouterModel(apiKey, model, opts, false);
     }
-    // Auth / insufficient credits errors shouldn't be masked by fallbacks
+    // Auth / billing errors should surface directly
     if (res.status === 401 || res.status === 402 || res.status === 403) {
       throw new Error(errMsg);
     }
-    return { text: '', model, retryableError: errMsg };
+    return { text: '', model, retryableError: `${model}: ${errMsg}` };
   }
 
   const text = extractOpenRouterText(payload);
@@ -151,7 +157,7 @@ async function callSingleOpenRouterModel(
     return {
       text: '',
       model: payload?.model || model,
-      retryableError: `Model ${payload?.model || model} returned empty content (${finishReason})`,
+      retryableError: `${payload?.model || model} returned empty content (${finishReason})`,
     };
   }
 
@@ -165,10 +171,15 @@ async function callOpenRouter(opts: AiCallOptions): Promise<AiCallResult> {
   const apiKey = process.env.OPENROUTER_API_KEY!.trim();
   const primary = DEFAULT_OPENROUTER_MODEL;
 
-  const candidates =
-    primary === 'openrouter/free' || primary.endsWith(':free')
-      ? [...new Set([primary, ...FREE_FALLBACK_MODELS])]
-      : [primary];
+  let candidates: string[];
+  if (primary === 'openrouter/free') {
+    // Prefer verified fast free models before falling back to openrouter/free auto-router
+    candidates = [...VERIFIED_FREE_MODELS];
+  } else if (primary.endsWith(':free')) {
+    candidates = [...new Set([primary, ...VERIFIED_FREE_MODELS])];
+  } else {
+    candidates = [primary];
+  }
 
   let lastErr = 'OpenRouter returned an empty response. Please try again.';
 

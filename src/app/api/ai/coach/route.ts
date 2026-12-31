@@ -37,6 +37,8 @@ Keep answers sharp, practical, and structured with clear short paragraphs or bul
 3. Exam Rule of Thumb (one crisp sentence they can reuse on exam day)
 Never fabricate ISACA copyright quotes; focus on managerial reasoning and principles.`;
 
+export const maxDuration = 60;
+
 export async function POST(request: Request) {
   const rate = checkRateLimit(`coach:${getClientIdentifier(request)}`, 30, 10 * 60 * 1000);
   if (!rate.allowed) {
